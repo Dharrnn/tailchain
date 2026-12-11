@@ -1,0 +1,256 @@
+// The public store's worker (spec 08 §2-§6): Relate 1.6.0 WASM, loaded from data/demo.json.gz in phases (the hero's
+// day and aircraft first, in one transaction), then the other days autocommitted while the page is already live.
+// No static ./lib/ imports: the modules are revalidated, then imported dynamically (a stale cached engine.mjs with a
+// newer worker.js once killed the worker before its first message).
+import init, { RelateDb } from './vendor/relate-wasm/relate.js';
+import { isWasmTrap } from './vendor/relate-wasm/trap.js';
+
+const LIBS = ['./lib/engine.mjs', './lib/cypher.mjs'];
+let engine, cypher;
+const libs = Promise.all(LIBS.map((u) => fetch(new URL(u, import.meta.url), { cache: 'no-cache' }).catch(() => {})))
+  .then(() => Promise.all([import('./lib/engine.mjs'), import('./lib/cypher.mjs')]))
+  .then(([e, c]) => { engine = e; cypher = c; });
+
+const post = (m) => self.postMessage(m);
+const state = { db: null, plan: null, reach: null, done: [], full: false, failed: null, dead: null, opened: null,
+  texts: new Map(), loaded: 0, total: 0, t0: 0 };
+let waiters = [];
+
+// ---- query texts: web/queries/<name>.cypher first, then the shared queries/<name>.cypher ------------------------
+async function textOf(name) {
+  if (!/^[a-z_0-9]+$/.test(name)) throw new Error(`not a query name: ${name}`);
+  if (state.texts.has(name)) return state.texts.get(name);
+  for (const dir of ['./queries/', '../queries/']) {
+    const r = await fetch(new URL(`${dir}${name}.cypher`, import.meta.url), { cache: 'no-cache' }).catch(() => null);
+    if (r?.ok) {
+      const t = await r.text();
+      state.texts.set(name, t);
+      return t;
+    }
+  }
+  throw new Error(`No query file ${name}.cypher in web/queries/ or queries/`);
+}
+
+// ---- readiness: a message waits only for the phases holding the legs it can read ----------------------------------
+function ready(name, params) {
+  if (state.full) return true;
+  if (!state.plan || !state.done[0]) return false;
+  const legs = name ? state.reach(name, params) : null;
+  if (legs === null) return false;
+  return legs.every((id) => { const p = state.plan.phaseOf.get(id); return p == null || state.done[p]; });
+}
+function waitFor(name, params) {
+  if (state.failed) return Promise.reject(new Error(state.failed));
+  if (ready(name, params)) return Promise.resolve(0);
+  const t = performance.now();
+  return new Promise((resolve, reject) => waiters.push({ name, params, resolve: () => resolve(performance.now() - t), reject }));
+}
+function wake() {
+  const keep = [];
+  for (const w of waiters) (ready(w.name, w.params) ? w.resolve() : keep.push(w));
+  waiters = keep;
+}
+
+// ---- loading -------------------------------------------------------------------------------------------------------
+async function fetchDemo(dataUrl) {
+  let r = await fetch(new URL(`${dataUrl}.gz`, import.meta.url));
+  if (r.status === 404) r = await fetch(new URL(dataUrl, import.meta.url));
+  if (!r.ok) throw new Error(`could not download ${dataUrl}.gz (HTTP ${r.status})`);
+  const total = Number(r.headers.get('content-length')) || 0;
+  const reader = r.body.getReader();
+  const parts = [];
+  let got = 0, lastPost = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value);
+    got += value.byteLength;
+    if (performance.now() - lastPost > 200) {
+      lastPost = performance.now();
+      progress(`Downloading the demo graph (75k legs)… ${total ? Math.round((100 * got) / total) + '%' : `${(got / 1e6).toFixed(1)} MB`}`, 'download', 0);
+    }
+  }
+  let bytes = new Blob(parts);
+  const head = new Uint8Array(await bytes.slice(0, 2).arrayBuffer());
+  if (head[0] === 0x1f && head[1] === 0x8b) bytes = await new Response(bytes.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
+  progress('Reading the demo graph…', 'download', 0);
+  return JSON.parse(await bytes.text());
+}
+
+let lastProgress = 0;
+function progress(message, phase, pct, force = false) {
+  const now = performance.now();
+  if (!force && now - lastProgress < 250) return;
+  lastProgress = now;
+  post({ type: 'progress', message, phase, loaded: state.loaded, total: state.total, pct });
+}
+
+const pctOf = () => (state.total ? Math.round((100 * state.loaded) / state.total) : 0);
+function readyMsg(phase) {
+  const phases = state.plan.phases.map((p, i) => ({ name: p.name, label: p.label, legs: p.legs.length, done: Boolean(state.done[i]) }));
+  post({ type: 'ready', phase, core: Boolean(state.done[0]), full: state.full, phases, loaded: state.loaded,
+    total: state.total, store: 'memory', kept: false, readOnly: false, legs: state.plan.rows.length,
+    dates: state.demo?.meta?.dates ?? [], meta: state.demo?.meta ?? null, ms: Math.round(performance.now() - state.t0) });
+}
+
+const yieldNow = () => new Promise((r) => setTimeout(r, 0));
+
+async function load(dataUrl) {
+  state.t0 = performance.now();
+  progress('Downloading the demo graph (75k legs)…', 'download', 0, true);
+  const demo = await fetchDemo(dataUrl);
+  state.demo = demo;
+  const plan = engine.planLoad(demo);
+  state.plan = plan;
+  state.reach = engine.reacher(demo, plan.rows);
+  const db = new RelateDb();
+  state.db = db;
+  const all = plan.phases.map((_, i) => engine.phaseSteps(demo, plan, i));
+  const dec = engine.decisionSteps(demo);
+  state.total = [...all.flat(), ...dec].reduce((s, x) => s + x.n, 0);
+  // Phase 0: one transaction, run to its commit with no awaits (a read inside an open load transaction fails it).
+  const p0 = plan.phases[0];
+  progress(`Loading ${p0.label} first (${p0.legs.length.toLocaleString('en-US')} legs with everything linked to them)…`, 'hero', 0, true);
+  db.begin();
+  try {
+    for (const s of all[0]) {
+      s.fn(db);
+      state.loaded += s.n;
+      progress(`Loading ${p0.label} first (${p0.legs.length.toLocaleString('en-US')} legs with everything linked to them)… ${pctOf()}%`, 'hero', pctOf());
+    }
+    engine.run(db, engine.META_CREATE, { version: engine.storeKey(demo.meta ?? {}), dates: demo.meta?.dates ?? [], legs: plan.rows.length });
+    db.commit();
+  } catch (err) {
+    try { db.rollback(); } catch { /* failed already */ }
+    throw err;
+  }
+  state.done[0] = true;
+  readyMsg('hero');
+  wake();
+  // The other days, autocommitted statement by statement, yielding so the page's reads interleave.
+  try {
+    for (let i = 1; i < plan.phases.length; i++) {
+      let t = performance.now();
+      for (const s of all[i]) {
+        s.fn(db);
+        state.loaded += s.n;
+        progress(`Live: ${p0.label}. Loading ${plan.phases[i].label} (${pctOf()}% of the graph written)…`, plan.phases[i].name, pctOf());
+        if (performance.now() - t > 50) { await yieldNow(); t = performance.now(); }
+      }
+      state.done[i] = true;
+      readyMsg(plan.phases[i].name);
+      wake();
+      await yieldNow();
+    }
+    let t = performance.now();
+    for (const s of dec) {
+      s.fn(db);
+      state.loaded += s.n;
+      progress(`Live: every day. Loading TailChain's decisions (${pctOf()}% of the graph written)…`, 'decisions', pctOf());
+      if (performance.now() - t > 50) { await yieldNow(); t = performance.now(); }
+    }
+    engine.run(db, engine.META_COMPLETE);
+    state.full = true;
+    readyMsg('decisions');
+    wake();
+  } catch (err) {
+    state.failed = `The rest of the graph did not load (${err.message}); reload the page to try again.`;
+    for (const w of waiters) w.reject(new Error(state.failed));
+    waiters = [];
+    throw err;
+  }
+}
+
+// ---- messages ------------------------------------------------------------------------------------------------------
+function fail(err) {
+  if (isWasmTrap(err) || /recursive use of an object/.test(err?.message ?? '')) {
+    if (!state.dead) {
+      state.dead = 'The Relate engine in this page stopped (a WASM trap) and cannot answer any more; reload the page.';
+      post({ type: 'dead', message: state.dead });
+    }
+    return state.dead;
+  }
+  return err?.message ?? String(err);
+}
+
+const median = (xs) => { const s = [...xs].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
+
+const handlers = {
+  async open(m) {
+    if (!state.opened) {
+      state.opened = (async () => {
+        await init({ module_or_path: new URL('./vendor/relate-wasm/relate_bg.wasm', import.meta.url) });
+        load(m.dataUrl ?? 'data/demo.json').catch((err) => {
+          const message = fail(err);
+          state.failed ??= message;
+          for (const w of waiters) w.reject(new Error(state.failed));
+          waiters = [];
+          post({ type: 'loadfailed', message });
+        });
+      })();
+    }
+    // answer `open` as soon as phase 0 is live
+    await new Promise((resolve, reject) => {
+      const tick = () => (state.done[0] ? resolve() : state.failed ? reject(new Error(state.failed)) : setTimeout(tick, 30));
+      tick();
+    });
+    return { mode: 'memory', readOnly: false, legs: state.plan.rows.length, dates: state.demo.meta?.dates ?? [], meta: state.demo.meta, ready: true };
+  },
+  async query(m) {
+    const text = await textOf(m.name);
+    const waited = await waitFor(m.name, m.params);
+    const r = engine.query(state.db, text, m.params);
+    return { rows: r.rows, columns: r.columns, ms: r.ms, waited: Math.round(waited) };
+  },
+  async profile(m) {
+    const text = await textOf(m.name);
+    const waited = await waitFor(m.name, m.params);
+    const p = cypher.profileText(text);
+    const runs = [];
+    let env;
+    for (let i = 0; i < (m.runs ?? 5); i++) {
+      env = JSON.parse(state.db.execute(p, JSON.stringify(m.params ?? {})));
+      if (env.error) throw new Error(env.error);
+      runs.push(env.elapsed_ms);
+    }
+    return { ms: median(runs), runs, waited: Math.round(waited), plan: cypher.planLines(env.plan), rows: (env.rows ?? []).length };
+  },
+  async text(m) {
+    return { text: await textOf(m.name) };
+  },
+  async classify(m) {
+    await waitFor('airports', {});
+    return cypher.classify(state.db, m.text);
+  },
+  async cypher(m) {
+    const waited = await waitFor(null, null);
+    state.db.setStatementTimeout(15000);
+    try {
+      const r = cypher.runReadOnly(state.db, m.text);
+      return { ...r, readOnly: false, waited: Math.round(waited) };
+    } finally {
+      state.db.setStatementTimeout(0);
+    }
+  },
+};
+
+self.onmessage = async (ev) => {
+  const m = ev.data;
+  try {
+    await libs;
+  } catch (err) {
+    post({ id: m.id, error: `This page's code did not load in the worker (${err.message}); reload the page.` });
+    return;
+  }
+  if (state.dead) { post({ id: m.id, error: state.dead }); return; }
+  try {
+    const h = handlers[m.type];
+    if (!h) throw new Error(`unknown message ${m.type}`);
+    if (m.type !== 'open' && !state.opened) throw new Error('The store is not open yet.');
+    if (m.type !== 'open') await state.opened;
+    const out = await h(m);
+    post({ id: m.id, ok: true, ...out });
+  } catch (err) {
+    post({ id: m.id, error: fail(err) });
+  }
+};

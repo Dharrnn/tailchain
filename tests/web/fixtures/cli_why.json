@@ -1,0 +1,343 @@
+{
+ "note": "Recorded from the Python CLI: PYTHONPATH=. .venv/bin/python -m tailchain.cli why <leg> --json (on the demo store); the page must give the same decision, summary, root, chain and confidence.",
+ "cases": {
+  "2026-09-21:OH:5376:DCA": {
+   "decision": "not_controllable",
+   "summary": "OH5376 DCA→GRR arrived +140 min late; it started 3 flights back (8 h 51 min earlier, scheduled) on OH5626 RDU→DCA: an air-traffic (NAS) delay of 202 min, so it was not the airline's own delay (BTS: NAS).",
+   "root": {
+    "leg_id": "2026-09-21:OH:5626:RDU",
+    "cause": "NAS",
+    "minutes": 202,
+    "hops_back": 3,
+    "cancel_code": null,
+    "span_min": 531
+   },
+   "chain": [
+    {
+     "leg_id": "2026-09-21:OH:5626:RDU",
+     "role": "root",
+     "arr_delay": 202,
+     "bts": "agrees",
+     "passed_min": 186,
+     "added": null
+    },
+    {
+     "leg_id": "2026-09-21:OH:5501:DCA",
+     "role": "inherited",
+     "arr_delay": 193,
+     "bts": "agrees",
+     "passed_min": 193,
+     "added": null
+    },
+    {
+     "leg_id": "2026-09-21:OH:5501:ALB",
+     "role": "inherited",
+     "arr_delay": 168,
+     "bts": "agrees",
+     "passed_min": 156,
+     "added": null
+    },
+    {
+     "leg_id": "2026-09-21:OH:5376:DCA",
+     "role": "asked",
+     "arr_delay": 140,
+     "bts": "agrees",
+     "passed_min": null,
+     "added": null
+    }
+   ],
+   "confidence": "high",
+   "needs_judgment": false,
+   "end": null,
+   "rules": {
+    "hard": "bts-codes-v1",
+    "soft": "slack-aware",
+    "agree": true,
+    "hard_root": {
+     "leg_id": "2026-09-21:OH:5626:RDU",
+     "cause": "NAS",
+     "hops_back": 3
+    }
+   }
+  },
+  "2026-09-20:DL:1018:FLL": {
+   "decision": "controllable",
+   "summary": "DL1018 FLL→RDU arrived +377 min late; it started 2 flights back (7 h 53 min earlier, scheduled) on DL1279 TPA→RDU: a carrier (airline) delay of 392 min, so it was the airline's own delay.",
+   "root": {
+    "leg_id": "2026-09-20:DL:1279:TPA",
+    "cause": "carrier",
+    "minutes": 392,
+    "hops_back": 2,
+    "cancel_code": null,
+    "span_min": 473
+   },
+   "chain": [
+    {
+     "leg_id": "2026-09-20:DL:1279:TPA",
+     "role": "root",
+     "arr_delay": 409,
+     "bts": "agrees",
+     "passed_min": 409,
+     "added": null
+    },
+    {
+     "leg_id": "2026-09-20:DL:1038:RDU",
+     "role": "inherited",
+     "arr_delay": 400,
+     "bts": "agrees",
+     "passed_min": 400,
+     "added": null
+    },
+    {
+     "leg_id": "2026-09-20:DL:1018:FLL",
+     "role": "asked",
+     "arr_delay": 377,
+     "bts": "agrees",
+     "passed_min": null,
+     "added": null
+    }
+   ],
+   "confidence": "high",
+   "needs_judgment": false,
+   "end": null,
+   "rules": {
+    "hard": "bts-codes-v1",
+    "soft": "slack-aware",
+    "agree": true,
+    "hard_root": {
+     "leg_id": "2026-09-20:DL:1279:TPA",
+     "cause": "carrier",
+     "hops_back": 2
+    }
+   }
+  },
+  "2026-09-21:DL:3161:ATL": {
+   "decision": "not_controllable",
+   "summary": "DL3161 ATL→DFW arrived +141 min late; it started 3 flights back (11 h 54 min earlier, scheduled) on DL1795 PHL→ATL: an air-traffic (NAS) delay of 61 min, so it was not the airline's own delay (BTS: NAS) (+85 min added on DL2799 BWI→ATL, BTS: NAS 74, carrier 8).",
+   "root": {
+    "leg_id": "2026-09-21:DL:1795:PHL",
+    "cause": "NAS",
+    "minutes": 61,
+    "hops_back": 3,
+    "cancel_code": null,
+    "span_min": 714
+   },
+   "chain": [
+    {
+     "leg_id": "2026-09-21:DL:1795:PHL",
+     "role": "root",
+     "arr_delay": 61,
+     "bts": "agrees",
+     "passed_min": 61,
+     "added": null
+    },
+    {
+     "leg_id": "2026-09-21:DL:2799:ATL",
+     "role": "inherited",
+     "arr_delay": 49,
+     "bts": "agrees",
+     "passed_min": 31,
+     "added": null
+    },
+    {
+     "leg_id": "2026-09-21:DL:2799:BWI",
+     "role": "inherited",
+     "arr_delay": 116,
+     "bts": "agrees",
+     "passed_min": 109,
+     "added": {
+      "minutes": 85,
+      "bts": "NAS 74, carrier 8"
+     }
+    },
+    {
+     "leg_id": "2026-09-21:DL:3161:ATL",
+     "role": "asked",
+     "arr_delay": 141,
+     "bts": "agrees",
+     "passed_min": null,
+     "added": null
+    }
+   ],
+   "confidence": "high",
+   "needs_judgment": false,
+   "end": null,
+   "rules": {
+    "hard": "bts-codes-v1",
+    "soft": "slack-aware",
+    "agree": true,
+    "hard_root": {
+     "leg_id": "2026-09-21:DL:1795:PHL",
+     "cause": "NAS",
+     "hops_back": 3
+    }
+   }
+  },
+  "2026-09-21:YX:3459:IAD": {
+   "decision": "untraceable",
+   "summary": "YX3459 IAD→PWM arrived +178 min late; BTS codes 178 min of it late aircraft, but the inbound YX3522 PWM→IAD arrived -5 min (under 15 late), so the trace ends there and this data cannot say whether the airline caused it.",
+   "root": null,
+   "chain": [
+    {
+     "leg_id": "2026-09-21:YX:3459:IAD",
+     "role": "asked",
+     "arr_delay": 178,
+     "bts": "disagrees",
+     "passed_min": null,
+     "added": null
+    }
+   ],
+   "confidence": "low",
+   "needs_judgment": true,
+   "end": "inbound_uncoded",
+   "rules": {
+    "hard": "bts-codes-v1",
+    "soft": "slack-aware",
+    "agree": true,
+    "hard_root": null
+   }
+  },
+  "2026-09-21:AA:1008:DFW": {
+   "decision": "untraceable",
+   "summary": "AA1008 DFW→ATL arrived +323 min late; BTS codes 287 min of it late aircraft, but no earlier leg on this aircraft is in the data, so the trace ends there and this data cannot say whether the airline caused it (BTS also codes 26 min NAS delay on this flight itself).",
+   "root": null,
+   "chain": [
+    {
+     "leg_id": "2026-09-21:AA:1008:DFW",
+     "role": "asked",
+     "arr_delay": 323,
+     "bts": "disagrees",
+     "passed_min": null,
+     "added": null
+    }
+   ],
+   "confidence": "low",
+   "needs_judgment": true,
+   "end": "no_link",
+   "rules": {
+    "hard": "bts-codes-v1",
+    "soft": "slack-aware",
+    "agree": true,
+    "hard_root": null
+   }
+  },
+  "2026-09-19:AA:1873:SLC": {
+   "decision": "controllable",
+   "summary": "AA1873 SLC→ORD was cancelled; it started on this flight itself: cancelled (BTS code A, carrier), so it was the airline's own delay.",
+   "root": {
+    "leg_id": "2026-09-19:AA:1873:SLC",
+    "cause": "carrier",
+    "minutes": null,
+    "hops_back": 0,
+    "cancel_code": "A",
+    "span_min": 0
+   },
+   "chain": [
+    {
+     "leg_id": "2026-09-19:AA:1873:SLC",
+     "role": "asked",
+     "arr_delay": null,
+     "bts": "none",
+     "passed_min": null,
+     "added": null
+    }
+   ],
+   "confidence": "high",
+   "needs_judgment": false,
+   "end": null,
+   "rules": {
+    "hard": "bts-codes-v1",
+    "soft": "slack-aware",
+    "agree": true,
+    "hard_root": {
+     "leg_id": "2026-09-19:AA:1873:SLC",
+     "cause": "carrier",
+     "hops_back": 0
+    }
+   }
+  },
+  "2026-09-19:AA:1148:PHX": {
+   "decision": "not_late",
+   "summary": "AA1148 PHX→ORD was diverted: BTS records no arrival delay for it, nothing to explain.",
+   "root": null,
+   "chain": [
+    {
+     "leg_id": "2026-09-19:AA:1148:PHX",
+     "role": "asked",
+     "arr_delay": null,
+     "bts": "none",
+     "passed_min": null,
+     "added": null
+    }
+   ],
+   "confidence": "high",
+   "needs_judgment": false,
+   "end": null,
+   "rules": {
+    "hard": "bts-codes-v1",
+    "soft": "slack-aware",
+    "agree": true,
+    "hard_root": null
+   }
+  },
+  "2026-09-21:OH:5626:RDU": {
+   "decision": "not_controllable",
+   "summary": "OH5626 RDU→DCA arrived +202 min late; it started on this flight itself: an air-traffic (NAS) delay of 202 min, so it was not the airline's own delay (BTS: NAS).",
+   "root": {
+    "leg_id": "2026-09-21:OH:5626:RDU",
+    "cause": "NAS",
+    "minutes": 202,
+    "hops_back": 0,
+    "cancel_code": null,
+    "span_min": 0
+   },
+   "chain": [
+    {
+     "leg_id": "2026-09-21:OH:5626:RDU",
+     "role": "asked",
+     "arr_delay": 202,
+     "bts": "none",
+     "passed_min": null,
+     "added": null
+    }
+   ],
+   "confidence": "high",
+   "needs_judgment": false,
+   "end": null,
+   "rules": {
+    "hard": "bts-codes-v1",
+    "soft": "slack-aware",
+    "agree": true,
+    "hard_root": {
+     "leg_id": "2026-09-21:OH:5626:RDU",
+     "cause": "NAS",
+     "hops_back": 0
+    }
+   }
+  },
+  "2026-09-21:OH:5395:DCA": {
+   "decision": "not_late",
+   "summary": "OH5395 DCA→CLE arrived -17 min: not late (under 15 min), nothing to explain.",
+   "root": null,
+   "chain": [
+    {
+     "leg_id": "2026-09-21:OH:5395:DCA",
+     "role": "asked",
+     "arr_delay": -17,
+     "bts": "none",
+     "passed_min": null,
+     "added": null
+    }
+   ],
+   "confidence": "high",
+   "needs_judgment": false,
+   "end": null,
+   "rules": {
+    "hard": "bts-codes-v1",
+    "soft": "slack-aware",
+    "agree": true,
+    "hard_root": null
+   }
+  }
+ }
+}

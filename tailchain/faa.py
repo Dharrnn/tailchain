@@ -34,6 +34,8 @@ FAA_PAUSE_S = 2
 EARTH_NM = 3440.065
 CRAWL_DAYS = [f"2026-09-{d}" for d in range(17, 24)]
 STORE_DATES = [f"2026-09-{d}" for d in range(19, 24)]
+# the spec's demo bundle holds the legs of 19..22 (75,447) plus one on the 23rd
+LEG_DATES = [f"2026-09-{d}" for d in range(19, 23)]
 
 INDEX_URL = ("https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All"
              "&date={day}&airflow=true&stop=true&gStop=true&gDelay=true&route=true&other=true")
@@ -462,7 +464,8 @@ def _props(a):
 def main():
     crawl_faa()
     legs = [json.loads(l) for l in open(LEGS)]
-    demo = [l for l in legs if l["date"] in STORE_DATES]
+    leg_dates = sys.argv[1].split(",") if len(sys.argv) > 1 else LEG_DATES
+    demo = [l for l in legs if l["date"] in leg_dates]
     airports = load_airports()
     codes = sorted({x for l in demo for x in (l["origin"], l["dest"])})
     artcc_of, names = load_nasr_artcc(codes)

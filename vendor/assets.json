@@ -1,0 +1,154 @@
+{
+  "Relate.Net.1.6.0.nupkg": {
+    "sha256": "783f08f423e5edf94ac4b338526a67d1367a539a237a2a5a54b5745fa130ce4f",
+    "size": 59885483
+  },
+  "Relate.Net.1.6.0.snupkg": {
+    "sha256": "2c5b3a4a80fa2ce507dd34cbc1af62de71879543574ec98a02cc37edb31b29ac",
+    "size": 26143
+  },
+  "RelateFFI.xcframework.zip": {
+    "sha256": "01904630f5c7d8b807cbe6af4fc6442af543f3c3dd37821a7fd8a30b64c4a7b6",
+    "size": 464308725
+  },
+  "THIRDPARTY-NOTICES.md": {
+    "sha256": "18e62e9db55d2e251d2953b9c603ad25b54fad9d800a139cfa78d47c09358bfd",
+    "size": 54733
+  },
+  "relate-1.6.0-linux-aarch_64.jar": {
+    "sha256": "483181b72a48c0bf30f0932bc2e280a8708c2873060f447c849ab66332e1f42f",
+    "size": 10862160
+  },
+  "relate-1.6.0-linux-x86_64.jar": {
+    "sha256": "5155decaebe14c9978962c895dac1a622c34024b295dab759f0d9c7d9c0a55d1",
+    "size": 11846810
+  },
+  "relate-1.6.0-osx-aarch_64.jar": {
+    "sha256": "fafb63b0dc9732ec347116236283937620850db29184b0be53e642a6971c9cce",
+    "size": 11256558
+  },
+  "relate-1.6.0-osx-x86_64.jar": {
+    "sha256": "f05d707371419eb071488ae1e5c32a26750118accec725b4ffdcd1637e439dcc",
+    "size": 12191808
+  },
+  "relate-1.6.0-windows-x86_64.jar": {
+    "sha256": "19edf9233f8ed8aedb3a8bd60862272417949929dc3cc0038a3a522949f7a8a1",
+    "size": 12065644
+  },
+  "relate-1.6.0.jar": {
+    "sha256": "1959517709042fac49d83cb92b02a2822d2e21ad9219b071d213fd721c6ea112",
+    "size": 57944664
+  },
+  "relate-apt-repo-amd64.tar.gz": {
+    "sha256": "9395e8a38ed96392b083a57213842d64086f96d2ab52c1eb458520a70a5ca94e",
+    "size": 12058602
+  },
+  "relate-apt-repo-arm64.tar.gz": {
+    "sha256": "05d9c265b2e7b00b6c8540b7c060158b8395f1b6b98ff869f3daae9bd3b52545",
+    "size": 11325615
+  },
+  "relate-darwin-amd64": {
+    "sha256": "05503052e16476c746db4a63d755fb904e1cb8b174142854749a63a2eecf89fb",
+    "size": 42901488
+  },
+  "relate-darwin-arm64": {
+    "sha256": "95e71a754ec01b482e787b3e8ebc79eb2849683978412a7f03515dec5680f16b",
+    "size": 38138832
+  },
+  "relate-ffi-aarch64-apple-darwin.tar.gz": {
+    "sha256": "28cf8b970f6ecd55ddd5787af2faa90bc256d2c543dac2945d5a533481aa168c",
+    "size": 104021736
+  },
+  "relate-ffi-aarch64-linux-android.tar.gz": {
+    "sha256": "2b8b311a150c4a551a6a41ac3869c150f4d8a36957d12fbf69d99db2a25606ac",
+    "size": 10881672
+  },
+  "relate-ffi-aarch64-unknown-linux-gnu.tar.gz": {
+    "sha256": "efcb5f66d7722438a45e765c13a9ce50c147573f76b82b2a066d17ea03546f5d",
+    "size": 32703454
+  },
+  "relate-ffi-x86_64-apple-darwin.tar.gz": {
+    "sha256": "8bc749fdd7bf5e2083870aa12b0aa0334c918f60808c2d68240d10828718afa2",
+    "size": 105296258
+  },
+  "relate-ffi-x86_64-linux-android.tar.gz": {
+    "sha256": "763593430e5065b8c6f199cf78bce9a21172d32b2e56e0c900727062eb371eb3",
+    "size": 11857852
+  },
+  "relate-ffi-x86_64-pc-windows-msvc.tar.gz": {
+    "sha256": "6d22e3fbd024e5415979889984042179b21bd945058991542d2f44f2239a26f5",
+    "size": 110783489
+  },
+  "relate-ffi-x86_64-unknown-linux-gnu.tar.gz": {
+    "sha256": "76922089e81b702c1fc55dea80ea8a8bcbf517949b86853c3a73073a19ae90fc",
+    "size": 34435199
+  },
+  "relate-linux-amd64": {
+    "sha256": "b4c5e0884d93d4ecc4af15e4e618dc3750814c7861f021aa60dcf13b7ff90c93",
+    "size": 46189408
+  },
+  "relate-linux-arm64": {
+    "sha256": "166cdc73305e44ec147217394dba749cb5d70b38be22118ade14ad6459ca4193",
+    "size": 42033768
+  },
+  "relate-relate-1.6.0.tgz": {
+    "sha256": "b07c414043dce4a671b9ce05fce68b7a73f2d015773a032e6ec6adf7dcd4e396",
+    "size": 37413
+  },
+  "relate-relate-darwin-arm64-1.6.0.tgz": {
+    "sha256": "58ef8015b0565c74491065acb5840088ba2f6d8037c05c399f1d57087e79259c",
+    "size": 11586035
+  },
+  "relate-relate-darwin-x64-1.6.0.tgz": {
+    "sha256": "2590d44572be376236264c61d82d72c5d09db52defdcb0ce283e1de9f6f6e4d9",
+    "size": 12274347
+  },
+  "relate-relate-linux-arm64-1.6.0.tgz": {
+    "sha256": "3035099b49e5ea7b432717489c84c0f87a9af1673a79e5dc07edb1044ffc63d1",
+    "size": 11210749
+  },
+  "relate-relate-linux-x64-1.6.0.tgz": {
+    "sha256": "79187086c66650e8399d9f5c44e9b7ebcee01b673ba755ff3986e45f3f3bbf71",
+    "size": 11944088
+  },
+  "relate-relate-wasm-1.6.0.tgz": {
+    "sha256": "f1b1f5c012ba84a78f1dd0e19900f4112ce271c1a9e24d4b3c427afb593bf65d",
+    "size": 3488943
+  },
+  "relate-relate-win32-x64-1.6.0.tgz": {
+    "sha256": "8c6adcdb9a44b536dc5d4a78a24ecae7844e76abf8afd7fd9b8e84a59a180a2d",
+    "size": 12357921
+  },
+  "relate-rpm-repo.tar.gz": {
+    "sha256": "3773eb293f981ea662dcae7c78702d3188162c4e1fa35238472deca55726bb39",
+    "size": 12023611
+  },
+  "relate-windows-amd64.exe": {
+    "sha256": "1c0d660395a977741d90779481a255c396a6bff8f0288136a1b9637e5bf41d19",
+    "size": 44269248
+  },
+  "relate_db-1.6.0-cp39-abi3-macosx_10_12_x86_64.whl": {
+    "sha256": "d2c6f8e14dac275214d35dec4e72100a2d3368dddacdfb0c7e99486131bff317",
+    "size": 13185469
+  },
+  "relate_db-1.6.0-cp39-abi3-macosx_11_0_arm64.whl": {
+    "sha256": "91b99d0d72f37fb76faff5d93dd7cb9767987da945c3a2817dc810b12dd80c8f",
+    "size": 12252938
+  },
+  "relate_db-1.6.0-cp39-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl": {
+    "sha256": "c1c6cb3302603332b143637b3f1fb7131b420ea6cff926abe6252064d6e58bb2",
+    "size": 12934972
+  },
+  "relate_db-1.6.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": {
+    "sha256": "303f616148e134159bbfd300ef27103ffc6660539b9fa86add4cec05c02c6d73",
+    "size": 13604850
+  },
+  "relate_db-1.6.0-cp39-abi3-win_amd64.whl": {
+    "sha256": "8190439c987cd8bfb4ef117ad7155d28371714d80f5093ad0f895eac36fce92a",
+    "size": 13386612
+  },
+  "relate_db-1.6.0.tar.gz": {
+    "sha256": "153f0229b196c9dbb7835aab901d0899e2cbdaa5f675cbd127ce71bd9a270782",
+    "size": 7347365
+  }
+}

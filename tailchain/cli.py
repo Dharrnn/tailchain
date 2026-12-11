@@ -123,6 +123,21 @@ def cmd_why(args):
     return 0
 
 
+def cmd_build(args):
+    if args.month != "2026-09" or not args.demo:
+        raise SystemExit("build: this rebuild builds the demo bundle only: tailchain build --month 2026-09 --demo")
+    from tailchain import demo
+    demo.main(str(DEMO))
+    print(f"built {_rel(DEMO)}")
+    return 0
+
+
+def cmd_decisions(args):
+    from tailchain import decisions
+    print(decisions.run(args.store, args.computed_at))
+    return 0
+
+
 # ---------------------------------------------------------------- entry
 
 def main(argv=None):
@@ -139,6 +154,15 @@ def main(argv=None):
     w.add_argument("leg")
     w.add_argument("--date")
     w.set_defaults(fn=cmd_why)
+
+    b = sub.add_parser("build", help="build the demo bundle from the raw September files (04 §3)")
+    b.add_argument("--month", required=True)
+    b.add_argument("--demo", action="store_true")
+    b.set_defaults(fn=cmd_build)
+    d = sub.add_parser("decisions", help="write Decision nodes into a store (04 §4)")
+    d.add_argument("--store", required=True)
+    d.add_argument("--computed-at")
+    d.set_defaults(fn=cmd_decisions)
 
     try:
         from tailchain import commands

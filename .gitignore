@@ -7,3 +7,6 @@ stores/
 __pycache__/
 .DS_Store
 data/derived/legs_*.jsonl
+tools/
+
+tools/

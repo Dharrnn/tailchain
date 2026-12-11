@@ -50,7 +50,7 @@ def subset(parts, dates=DEMO_DATES, faa=None):
                 banks=banks, departs_in=dep_in, arrives_in=arr_in, faa=faa)
 
 
-def main(out="bundles/demo.rl"):
+def main(out="bundles/demo.rl", computed_at="2026-12-10"):
     carriers = build.load_carriers(RAW / "ref" / "unique_carriers.csv")
     parts = month_parts()
     faa_path = Path("data/derived/faa_demo.json")
@@ -58,6 +58,8 @@ def main(out="bundles/demo.rl"):
     sub = subset(parts, faa=faa)
     counts = store.write_store(Path(out), carriers=carriers, **sub)
     print(json.dumps(counts, indent=1))
+    from tailchain import decisions
+    print(decisions.run(out, computed_at))
     print(f"built {out}")
 
 
