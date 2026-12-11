@@ -4,7 +4,8 @@
 - **Last reviewed:** 2026-12-11
 - **Owner:** Dharrnn
 
-Paste each section into the matching Devpost field. Every number below is reproduced by the repository
+Paste each section into the matching Devpost field; "Does the graph help agents? Measured" goes at the end of
+"What it does". Every number below is reproduced by the repository
 (`./judge.sh`, the tests, `results/`).
 
 ## Project name
@@ -53,6 +54,22 @@ What it found in five real days (19-23 Sep 2026): of the 654,733 minutes BTS fil
 24% back to the airline's own delays and 36% to air traffic, weather or security; for 40% the data cannot tell. 203
 delays of three hours or more trace back to the airline's own delay behind a "late aircraft" label.
 
+## Does the graph help agents? Measured
+
+On 24 late flights that BTS codes "late aircraft", scored against the independent BTS-codes rule (n = 24, one run each,
+Claude Sonnet, $3.12 in total; transcripts re-grade without a key):
+
+- with only the flight's own record (what a flight-status API gives): **13 / 24**;
+- with only the raw Relate graph through Relate's own MCP (`read_cypher`) and TailChain's stored verdicts removed:
+  **18 / 24**, the agent writing its own Cypher walk along `NEXT_ON_TAIL` in 23 of 24 runs;
+- with the raw graph including TailChain's stored `Decision` nodes: **24 / 24**, the agent finding and citing them.
+
+The links lift the agent from 13 to 18; the judgments stored in the graph take it to 24.
+
+The carry rule behind every answer, checked against what happened: when it says an inbound aircraft passes 15+ minutes
+into the next flight, that flight leaves 15+ minutes late 93.4% of the time, against 58.0% for "the inbound was late"
+(66,435 legs; descriptive, after the fact).
+
 ## How it uses Relate
 
 - **One single-file store**, `bundles/demo.rl` (18 MB, committed): 75,448 legs, 67,072 `NEXT_ON_TAIL`, aircraft,
@@ -86,22 +103,6 @@ delays of three hours or more trace back to the airline's own delay behind a "la
   queries; Your trips is a private Relate store per traveller in the tab; an ontology applies 217 constraints to a
   copy of the store.
 
-## Does the graph help agents? Measured
-
-On 24 late flights that BTS codes "late aircraft", scored against the independent BTS-codes rule (n = 24, one run each,
-Claude Sonnet, $3.12 in total; transcripts re-grade without a key):
-
-- with only the flight's own record (what a flight-status API gives): **13 / 24**;
-- with only the raw Relate graph through Relate's own MCP (`read_cypher`) and TailChain's stored verdicts removed:
-  **18 / 24**, the agent writing its own Cypher walk along `NEXT_ON_TAIL` in 23 of 24 runs;
-- with the raw graph including TailChain's stored `Decision` nodes: **24 / 24**, the agent finding and citing them.
-
-The links lift the agent from 13 to 18; the judgments stored in the graph take it to 24.
-
-The carry rule behind every answer, checked against what happened: when it says an inbound aircraft passes 15+ minutes
-into the next flight, that flight leaves 15+ minutes late 93.4% of the time, against 58.0% for "the inbound was late"
-(66,435 legs; descriptive, after the fact).
-
 ## How we built it
 
 - **Data, all real and public:** BTS On-Time Reporting and Marketing Carrier files, FAA ATCSCC advisories, IEM hourly
@@ -109,7 +110,7 @@ into the next flight, that flight leaves 15+ minutes late 93.4% of the time, aga
 - **Python (standard library + `relate-db` 1.6.0)** for the build, the walk, the CLI and the MCP server; **static ES
   modules** with vendored Relate WASM for the page (no build step); 83+ Cypher statements loaded by name by both.
 - **Trust:** `./judge.sh` verifies the Relate 1.6.0 release signature against Neo4j's key, installs from hash-pinned
-  wheels and passes its checks in 5-15 seconds on a fresh clone; CI runs it with 182 Python and 93 node tests,
+  wheels and passes its checks in 5-15 seconds on a fresh clone; CI runs it with 184 Python and 93 node tests,
   which hold the browser's answers to the Python answers word for word.
 - **Every month verified:** all 18 BTS files for January-September match their pinned SHA-256s, and each month
   reproduces the design's per-month counts (5,298,995 legs); the committed graph holds the demo days.
@@ -121,6 +122,18 @@ into the next flight, that flight leaves 15+ minutes late 93.4% of the time, aga
 Local clock times across time zones and midnight; deciding when delay is really passed on (learned minimum turns per
 carrier and airport, from 19,903 real turns); and honesty: when an aircraft's previous leg does not connect, or the
 inbound was on time, TailChain says the data cannot tell instead of guessing.
+
+Known limitations, stated in the README too:
+
+- **Five days of data.** The parser reads any BTS month, but the committed graph covers only 19-23 Sep 2026.
+- **The data often cannot tell.** For 40% of "late aircraft" minutes the trace ends at a leg BTS also codes late
+  aircraft.
+- **A flight's own minutes don't root the walk while it also carries 15+ late-aircraft minutes.** AA2976 has 511
+  carrier minutes of its own and is still marked "cannot tell". The answer names those minutes, and the ledger's agents
+  overrode the verdict.
+- **The live watcher's 817 alerts need it running alongside the replay.** Started on a finished replay, it reports
+  742.
+- **A small eval.** It is 24 flights, one run each, one model.
 
 ## Accomplishments we're proud of
 

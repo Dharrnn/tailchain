@@ -283,7 +283,7 @@ PYTHONPATH=. .venv/bin/python -m unittest discover -s tests
 npm test
 ```
 
-The Python suite has 182 tests (about 3 minutes). The node suite has 93 (about 40 s; 92 run on a fresh clone, see below; no `npm install` needed: it uses the vendored WASM); it holds
+The Python suite has 184 tests (about 3 minutes). The node suite has 93 (about 40 s; 92 run on a fresh clone, see below; no `npm install` needed: it uses the vendored WASM); it holds
 the browser's answers to the Python answers field by field. One rail test needs the raw Digitraffic week and skips
 without it.
 
@@ -326,7 +326,7 @@ example. Licences and attributions: [`DATA_LICENSES.md`](DATA_LICENSES.md).
 | Criterion (points) | Where to see it |
 |---|---|
 | Relate and connected context (30) | the walk and the QPP on `NEXT_ON_TAIL`; FAA programs, weather and hub banks linked to each leg; the judgment ledger and `precedents`; the page running Relate WASM; two MCP servers on one file |
-| Functionality and completeness (25) | CLI, MCP server and page give the same answer word for word; `judge.sh`; 182 Python and 93 node tests |
+| Functionality and completeness (25) | CLI, MCP server and page give the same answer word for word; `judge.sh`; 184 Python and 93 node tests |
 | Usefulness (20) | same official reason, opposite answers; 203 three-hour delays behind "late aircraft" traced to the airline's own delay; a traveller can ask by ticket number; an agent with only the raw graph answers 18/24, with the stored verdicts 24/24, vs 13/24 from the flight's own record |
 | Documentation and reproducibility (15) | this README; every answer ends with a `verify` command; signed pins; real data with licences |
 | Creativity (10) | delay blame as a graph walk; the same Cypher on Finnish trains; agents citing earlier judgments |
@@ -340,6 +340,19 @@ example. Licences and attributions: [`DATA_LICENSES.md`](DATA_LICENSES.md).
   September.
 - **Not in this build:** the FAA aircraft registry (its server refuses scripted downloads), so there is no same-model
   tail-swap what-if; and no delay forecast model, so the MCP server does not offer `at_risk`.
+- **The data often cannot tell:** for 40% of the "late aircraft" minutes the trace ends at a leg BTS also codes late
+  aircraft, or at a break in the aircraft's rotation. TailChain then says "the data cannot tell" instead of guessing.
+- **A leg's own minutes do not root the walk while it carries 15+ late-aircraft minutes.** AA2976 (21 Sep) has 511
+  carrier minutes of its own and is still `untraceable`. The summary names those minutes, and in the Judgment
+  Ledger two agents overrode the verdict by citing them.
+- **The live watcher's numbers need it running alongside `replay`.** 817 alerts and "3 h 28 min ahead" come from
+  `watch` following a replay as it writes. Started on a finished replay, it sees later departures already in the
+  store and reports 742 alerts. The page's forward card says 3 h 30 min: it counts from the inbound's stored
+  departure (21:28Z), the watcher from the replay step that saw it (21:30Z).
+- **Small evaluation:** the agent eval is 24 flights, one run each, one model (Claude Sonnet).
+- **Two pinned sources changed upstream:** today's OurAirports and IEM September 2026 files no longer match
+  `data/sources.lock.json`, so `fetch` refuses them until `--update-lock`. The committed graph is not affected.
+- **First visit:** the page answers at once from precomputed rows; the whole live graph takes 20-30 s to load.
 
 ## Repository layout
 
