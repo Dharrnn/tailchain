@@ -6,7 +6,7 @@ import json
 import sys
 
 
-def render(path, question, model):
+def render(path, question, model, server="tailchain mcp --store bundles/demo.rl", max_chars=2500):
     calls, out = {}, []
     out.append(f"**Question:** {question}\n")
     for line in open(path):
@@ -27,13 +27,13 @@ def render(path, question, model):
                         body = json.dumps(json.loads(body), indent=1, ensure_ascii=False)
                     except (ValueError, TypeError):
                         pass
-                    if len(body) > 2500:
-                        body = body[:2500] + "\n… (truncated here; the full result is the tool's JSON)"
+                    if len(body) > max_chars:
+                        body = body[:max_chars] + "\n… (truncated here; the full result is the tool's JSON)"
                     out.append(f"<details><summary>Result of <code>{calls[c['tool_use_id']]}</code></summary>\n\n"
                                f"```json\n{body}\n```\n</details>\n")
         elif e.get("type") == "result":
-            out.append(f"_Real run of Claude Code (`claude -p`, model {model}) against `tailchain mcp --store "
-                       f"bundles/demo.rl`, unedited: {e.get('num_turns')} turns, "
+            out.append(f"_Real run of Claude Code (`claude -p`, model {model}) against `{server}`, unedited: "
+                       f"{e.get('num_turns')} turns, "
                        f"${e.get('total_cost_usd', 0):.2f}._\n")
     return "\n".join(out)
 

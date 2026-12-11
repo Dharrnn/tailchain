@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import sys
+from pathlib import Path
 
 from tailchain import graph
 
@@ -59,9 +60,12 @@ def cmd_precedents(args):
 
 
 def cmd_mcp(args):
-    from tailchain import mcp, memory
+    from tailchain import ledger, mcp, memory
     mem = str(memory.check_dir(args.memory)) if args.memory else None
-    return mcp.serve(store=args.store, memory=mem)
+    led = str(ledger.check_ledger(args.ledger)) if args.ledger else None
+    if led and not Path(led).exists():
+        raise SystemExit(f"--ledger {args.ledger}: no ledger there; run `tailchain ledger init --into {args.ledger}`")
+    return mcp.serve(store=args.store, memory=mem, ledger=led)
 
 
 def register(sub, common):
@@ -92,8 +96,12 @@ def register(sub, common):
 
     m = common(sub.add_parser("mcp", help="the MCP server on stdio"))
     m.add_argument("--memory")
+    m.add_argument("--ledger", help="a Judgment Ledger (tailchain ledger init) whose tools this server lists")
     m.set_defaults(fn=cmd_mcp)
     register_claim(sub, common)
+    register_ledger(sub)
+    from tailchain import counterfactual
+    counterfactual.register(sub, common)
 
 
 def cmd_claim(args):
@@ -162,3 +170,69 @@ def register_claim(sub, common):
     c.add_argument("--date")
     c.add_argument("--out", required=True)
     c.set_defaults(fn=cmd_claim)
+
+
+# ---------------------------------------------------------------- the Judgment Ledger (tailchain/ledger.py)
+
+def _default_ledger():
+    from tailchain import ledger
+    demo = graph.ROOT / "bundles" / "ledger-demo.rl"
+    return ledger.DEFAULT_INTO if ledger.DEFAULT_INTO.exists() or not demo.exists() else demo
+
+
+def cmd_ledger_init(args):
+    from tailchain import ledger
+    try:
+        r = ledger.init(args.src, args.into, quorum=args.quorum, n=args.sample, date=args.date)
+    except ledger.LedgerError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    docket = f"; docket {len(r['docket'])} Decisions from {args.date}" if r["docket"] else ""
+    return _emit(args, r, f"{r['ledger']}: ledger cloned from {r['from']}, {r['decisions']} Decisions "
+                          f"({r['needs_judgment']} need judgment), quorum {r['quorum']}{docket}")
+
+
+def cmd_ledger_show(args):
+    from tailchain import ledger, ledger_mcp
+    try:
+        r, text = ledger_mcp.show(args.ledger or _default_ledger(), args.leg)
+    except ledger.LedgerError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    if r is None:
+        print(f"error: {text}", file=sys.stderr)
+        return 1
+    return _emit(args, r, text)
+
+
+def cmd_ledger_summary(args):
+    from tailchain import ledger, ledger_mcp
+    try:
+        r = ledger_mcp.summary(args.ledger or _default_ledger())
+    except ledger.LedgerError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    print(json.dumps(r, indent=2, default=str))
+    return 0
+
+
+def register_ledger(sub):
+    from tailchain import ledger
+    lp = sub.add_parser("ledger", help="the Judgment Ledger: agents' Judgments on TailChain's open Decisions")
+    ls = lp.add_subparsers(dest="ledger_cmd", required=True)
+    i = ls.add_parser("init", help="clone the public bundle into a writable ledger (a directory store)")
+    i.add_argument("--from", dest="src", default=str(ledger.DEFAULT_FROM))
+    i.add_argument("--into", default=str(ledger.DEFAULT_INTO))
+    i.add_argument("--quorum", type=int, default=1, help="distinct agents that judge each Decision (default 1)")
+    i.add_argument("--sample", type=int, help="limit the docket to N needs_judgment Decisions (lowest SHA-256 of id)")
+    i.add_argument("--date", help="with --sample: the legs' date, YYYY-MM-DD")
+    i.add_argument("--json", action="store_true")
+    i.set_defaults(fn=cmd_ledger_init)
+    s = ls.add_parser("show", help="a leg's Decision and every Judgment on it, in seq order")
+    s.add_argument("leg")
+    s.add_argument("--ledger", help="default stores/ledger, else bundles/ledger-demo.rl")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_ledger_show)
+    m = ls.add_parser("summary", help="agreement between agents, with TailChain and with each rule (JSON)")
+    m.add_argument("--ledger", help="default stores/ledger, else bundles/ledger-demo.rl")
+    m.set_defaults(fn=cmd_ledger_summary)

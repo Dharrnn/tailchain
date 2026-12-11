@@ -1,0 +1,155 @@
+{
+ "question": "from the inbound alone, will this leg depart >= 15 min late?",
+ "store": "bundles/demo.rl",
+ "truth": "BTS dep_delay >= 15",
+ "carry_rule": "passed = max(0, inbound arr_delay - max(0, gap - min_turn)) >= 15; min_turn from web/data/min_turn.json (departing leg's carrier x origin)",
+ "baseline": "inbound arrived >= 15 min late (no slack)",
+ "scope": "legs with an inbound (NEXT_ON_TAIL) and a BTS departure delay (cancelled legs left out)",
+ "caveat": "descriptive, computed after the fact on the demo days; not pre-registered, not a forecast of future days; the min-turn table was learned on 1-15 Sep, before these days",
+ "overall": {
+  "legs": 66435,
+  "base_rate": 0.2766,
+  "carry_rule": {
+   "tp": 9112,
+   "fp": 649,
+   "fn": 9261,
+   "tn": 47413,
+   "precision": 0.9335,
+   "recall": 0.4959,
+   "f1": 0.6478,
+   "predicted_late": 9761
+  },
+  "naive_inbound_late": {
+   "tp": 10807,
+   "fp": 7817,
+   "fn": 7566,
+   "tn": 40245,
+   "precision": 0.5803,
+   "recall": 0.5882,
+   "f1": 0.5842,
+   "predicted_late": 18624
+  }
+ },
+ "per_day": {
+  "2026-09-19": {
+   "legs": 11456,
+   "base_rate": 0.2934,
+   "carry_rule": {
+    "tp": 1791,
+    "fp": 103,
+    "fn": 1570,
+    "tn": 7992,
+    "precision": 0.9456,
+    "recall": 0.5329,
+    "f1": 0.6816,
+    "predicted_late": 1894
+   },
+   "naive_inbound_late": {
+    "tp": 2004,
+    "fp": 613,
+    "fn": 1357,
+    "tn": 7482,
+    "precision": 0.7658,
+    "recall": 0.5963,
+    "f1": 0.6705,
+    "predicted_late": 2617
+   }
+  },
+  "2026-09-20": {
+   "legs": 19353,
+   "base_rate": 0.3288,
+   "carry_rule": {
+    "tp": 3262,
+    "fp": 183,
+    "fn": 3102,
+    "tn": 12806,
+    "precision": 0.9469,
+    "recall": 0.5126,
+    "f1": 0.6651,
+    "predicted_late": 3445
+   },
+   "naive_inbound_late": {
+    "tp": 3858,
+    "fp": 2152,
+    "fn": 2506,
+    "tn": 10837,
+    "precision": 0.6419,
+    "recall": 0.6062,
+    "f1": 0.6236,
+    "predicted_late": 6010
+   }
+  },
+  "2026-09-21": {
+   "legs": 18558,
+   "base_rate": 0.2988,
+   "carry_rule": {
+    "tp": 2747,
+    "fp": 152,
+    "fn": 2798,
+    "tn": 12861,
+    "precision": 0.9476,
+    "recall": 0.4954,
+    "f1": 0.6506,
+    "predicted_late": 2899
+   },
+   "naive_inbound_late": {
+    "tp": 3257,
+    "fp": 2502,
+    "fn": 2288,
+    "tn": 10511,
+    "precision": 0.5655,
+    "recall": 0.5874,
+    "f1": 0.5763,
+    "predicted_late": 5759
+   }
+  },
+  "2026-09-22": {
+   "legs": 17067,
+   "base_rate": 0.1818,
+   "carry_rule": {
+    "tp": 1312,
+    "fp": 211,
+    "fn": 1790,
+    "tn": 13754,
+    "precision": 0.8615,
+    "recall": 0.423,
+    "f1": 0.5674,
+    "predicted_late": 1523
+   },
+   "naive_inbound_late": {
+    "tp": 1688,
+    "fp": 2550,
+    "fn": 1414,
+    "tn": 11415,
+    "precision": 0.3983,
+    "recall": 0.5442,
+    "f1": 0.4599,
+    "predicted_late": 4238
+   }
+  },
+  "2026-09-23": {
+   "legs": 1,
+   "base_rate": 1.0,
+   "carry_rule": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "tn": 0,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null,
+    "predicted_late": 0
+   },
+   "naive_inbound_late": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "tn": 0,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null,
+    "predicted_late": 0
+   }
+  }
+ }
+}

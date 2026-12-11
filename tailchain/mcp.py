@@ -243,6 +243,8 @@ WRITE_TOOLS = [
          "anyOf": [{"required": ["leg_id"]}, {"required": ["flight", "date"]}]},
      "annotations": {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True}},
 ]
+# Listed, and callable, only when the server runs with --ledger DIR: the Judgment Ledger (tailchain/ledger_mcp.py).
+from tailchain.ledger_mcp import TOOLS as LEDGER_TOOLS  # noqa: E402
 _NULLABLE = lambda t: {"type": [t, "null"]}  # noqa: E731
 # why_late's structuredContent (sent from protocol 2025-06-18, which added outputSchema). Loose on purpose: the keys
 # every successful answer has, typed; the hop and evidence objects are open.
@@ -261,6 +263,10 @@ TOOLS[0]["outputSchema"] = {"type": "object", "required": [
 # This rebuild has no trained at-risk model (the original's gbm5_g2ap, 12-evaluation.md), so the tool is not listed:
 # an agent must never be offered a tool whose description promises a model that is not here.
 TOOLS = [t for t in TOOLS if t["name"] != "at_risk"]
+from tailchain import search as _search_mod  # noqa: E402
+TOOLS.append(_search_mod.TOOL)
+from tailchain import counterfactual as _cf  # noqa: E402  (what_if_on_time: a rolled-back Relate what-if)
+TOOLS.append(_cf.MCP_TOOL)
 STRUCTURED = "2025-06-18"  # first revision with structuredContent and outputSchema
 INSTRUCTIONS = ("TailChain answers why a past US flight (BTS On-Time data) was late, and whether it was the airline's own "
                 "delay, by walking the aircraft's earlier legs (NEXT_ON_TAIL). Start with why_late (leg_id, or flight + "
@@ -290,7 +296,7 @@ def arg_error(name, args):
     saying what is missing or wrong, for an isError result the agent can correct from."""
     if not isinstance(args, dict):
         return f"{name}: arguments must be an object"
-    schema = next(t["inputSchema"] for t in TOOLS + WRITE_TOOLS if t["name"] == name)
+    schema = next(t["inputSchema"] for t in TOOLS + WRITE_TOOLS + LEDGER_TOOLS if t["name"] == name)
     props = schema["properties"]
     missing = [k for k in schema.get("required", []) if args.get(k) in _EMPTY]
     alts = [a["required"] for a in schema.get("anyOf", [])]
@@ -612,10 +618,14 @@ def _record(db, args):
 
 HANDLERS = {"why_late": _why, "blast_radius": _blast, "flight_lookup": _lookup,
             "origins_at": _origins, "worst_root": _worst, "precedents": _precedents, "record_decision": _record}
+HANDLERS["search_context"] = lambda db, args: _search_mod.mcp_handler(db, args)
+from tailchain.ledger_mcp import HANDLERS as _LEDGER_HANDLERS  # noqa: E402
+HANDLERS.update(_LEDGER_HANDLERS)
+HANDLERS["what_if_on_time"] = _cf.mcp_handler
 
 
 def _tools_for(protocol):               # tools/list: outputSchema only from 2025-06-18 on; write tools only with memory
-    tools = TOOLS + (WRITE_TOOLS if _session.get("memory") else [])
+    tools = TOOLS + (WRITE_TOOLS if _session.get("memory") else []) + (LEDGER_TOOLS if _session.get("ledger") else [])
     return tools if protocol >= STRUCTURED else [{k: v for k, v in t.items() if k != "outputSchema"} for t in tools]
 
 
@@ -650,6 +660,8 @@ def handle(msg, db=None):
         if fn is None or (name in {t["name"] for t in WRITE_TOOLS} and not _session.get("memory")):
             return _error(req_id, -32602, f"unknown tool {name}" + (": it writes, so it is listed only when the server "
                                                                     "runs with --memory DIR" if fn else ""))
+        if name in {t["name"] for t in LEDGER_TOOLS} and not _session.get("ledger"):
+            return _error(req_id, -32602, f"unknown tool {name}: it is listed only when the server runs with --ledger DIR")
         bad = arg_error(name, args)
         if bad:  # missing or invalid arguments: an isError result, like the bare-number case, not a protocol error
             return _result(req_id, {"content": [{"type": "text", "text": json.dumps({"error": bad})}], "isError": True})
@@ -675,10 +687,11 @@ def handle(msg, db=None):
     return _error(req_id, -32601, f"method not found: {method}")
 
 
-def serve(store=None, stdin=None, stdout=None, memory=None):
+def serve(store=None, stdin=None, stdout=None, memory=None, ledger=None):
     """Serve stdio. store=None routes every call by its date; a path binds that one store. memory: a private store
     (a directory) that record_decision writes and precedents reads (tailchain/memory.py)."""
     _session["memory"] = memory
+    _session["ledger"] = ledger  # the Judgment Ledger (a directory store) its tools write; tailchain/ledger.py
     stdin = stdin or sys.stdin
     stdout = stdout or sys.stdout
 
