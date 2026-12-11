@@ -1,0 +1,1 @@
+{"mcpServers": {"tailchain": {"command": "/Users/dharan/Coding/tailchain/.venv/bin/python", "args": ["-m", "tailchain.cli", "mcp", "--store", "/Users/dharan/Coding/tailchain/bundles/demo.rl"], "env": {"PYTHONPATH": "/Users/dharan/Coding/tailchain"}}}}
