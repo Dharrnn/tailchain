@@ -1,0 +1,119 @@
+{
+ "source": "https://www.transportation.gov/airconsumer/airline-customer-service-dashboard",
+ "table": "Commitments for Controllable Delays",
+ "page_last_updated": "2024-12-10",
+ "read": "2026-12-12",
+ "read_how": "a browser session (the site refuses scripted downloads)",
+ "note": "The dashboard lists each airline's own commitments for delays within the airline's control. It does not say on this page whether they cover flights a regional partner operates under the airline's brand. TailChain quotes the table; it never says what a passenger is owed.",
+ "commitments": {
+  "rebook_same": "Rebook passenger on same airline at no additional cost for significant delays",
+  "rebook_partner": "Rebook on a partner airline, or another airline it has an agreement with, at no additional cost for significant delays",
+  "meal_3h": "Meal or meal cash/voucher when the delay results in a wait of 3 hours or more",
+  "hotel_overnight": "Complimentary hotel accommodations for any passenger affected by an overnight delay",
+  "ground_overnight": "Complimentary ground transportation to and from the hotel for an overnight delay",
+  "cash_3h": "Cash compensation when the delay results in a wait of 3 hours or more from the scheduled departure time",
+  "credit_3h": "Credit or travel voucher when the delay results in a wait of 3 hours or more from the scheduled departure time",
+  "miles_3h": "Frequent flyer miles when the delay results in a wait of 3 hours or more from the scheduled departure time"
+ },
+ "carriers": {
+  "AS": {
+   "name": "Alaska",
+   "rebook_same": true,
+   "rebook_partner": true,
+   "meal_3h": true,
+   "hotel_overnight": true,
+   "ground_overnight": true,
+   "cash_3h": false,
+   "credit_3h": true,
+   "miles_3h": true
+  },
+  "G4": {
+   "name": "Allegiant",
+   "rebook_same": true,
+   "rebook_partner": false,
+   "meal_3h": true,
+   "hotel_overnight": true,
+   "ground_overnight": true,
+   "cash_3h": false,
+   "credit_3h": false,
+   "miles_3h": false
+  },
+  "AA": {
+   "name": "American",
+   "rebook_same": true,
+   "rebook_partner": true,
+   "meal_3h": true,
+   "hotel_overnight": true,
+   "ground_overnight": true,
+   "cash_3h": false,
+   "credit_3h": false,
+   "miles_3h": false
+  },
+  "DL": {
+   "name": "Delta",
+   "rebook_same": true,
+   "rebook_partner": true,
+   "meal_3h": true,
+   "hotel_overnight": true,
+   "ground_overnight": true,
+   "cash_3h": false,
+   "credit_3h": false,
+   "miles_3h": false
+  },
+  "F9": {
+   "name": "Frontier",
+   "rebook_same": true,
+   "rebook_partner": false,
+   "meal_3h": true,
+   "hotel_overnight": false,
+   "ground_overnight": false,
+   "cash_3h": false,
+   "credit_3h": false,
+   "miles_3h": false
+  },
+  "HA": {
+   "name": "Hawaiian",
+   "rebook_same": true,
+   "rebook_partner": true,
+   "meal_3h": true,
+   "hotel_overnight": true,
+   "ground_overnight": true,
+   "cash_3h": false,
+   "credit_3h": true,
+   "miles_3h": true
+  },
+  "B6": {
+   "name": "JetBlue",
+   "rebook_same": true,
+   "rebook_partner": true,
+   "meal_3h": true,
+   "hotel_overnight": true,
+   "ground_overnight": true,
+   "cash_3h": false,
+   "credit_3h": true,
+   "miles_3h": false
+  },
+  "WN": {
+   "name": "Southwest",
+   "rebook_same": true,
+   "rebook_partner": false,
+   "meal_3h": true,
+   "hotel_overnight": true,
+   "ground_overnight": true,
+   "cash_3h": false,
+   "credit_3h": true,
+   "miles_3h": false
+  },
+  "UA": {
+   "name": "United",
+   "rebook_same": true,
+   "rebook_partner": true,
+   "meal_3h": true,
+   "hotel_overnight": true,
+   "ground_overnight": true,
+   "cash_3h": false,
+   "credit_3h": false,
+   "miles_3h": false
+  }
+ }
+}
