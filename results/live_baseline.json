@@ -1,0 +1,30 @@
+{
+  "day": "2026-09-21",
+  "rule": "exploratory, not pre-registered: flag every leg whose inbound (NEXT_ON_TAIL) arrived >= 15 min late or was cancelled; added after the watch result was known",
+  "late_inbound": {
+    "legs": 5807,
+    "right": 3305,
+    "share": 0.5691,
+    "known_ahead": 4444,
+    "known_ahead_right": 1945,
+    "known_ahead_share_right": 0.4377
+  },
+  "inbound_cancelled": {
+    "legs": 175,
+    "right": 157,
+    "share": 0.8971,
+    "known_ahead": 175,
+    "known_ahead_right": 157,
+    "known_ahead_share_right": 0.8971
+  },
+  "base_rate": {
+    "right": 6749,
+    "legs": 20119,
+    "share": 0.3355
+  },
+  "watch": {
+    "late_inbound_legs": 3729,
+    "right": 3113,
+    "share": 0.8348
+  }
+}

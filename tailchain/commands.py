@@ -100,8 +100,11 @@ def register(sub, common):
     m.set_defaults(fn=cmd_mcp)
     register_claim(sub, common)
     register_ledger(sub)
+    register_data(sub)
     from tailchain import counterfactual
     counterfactual.register(sub, common)
+    from tailchain import live  # replay, watch, baseline (07 §5)
+    live.register(sub, common)
 
 
 def cmd_claim(args):
@@ -236,3 +239,28 @@ def register_ledger(sub):
     m = ls.add_parser("summary", help="agreement between agents, with TailChain and with each rule (JSON)")
     m.add_argument("--ledger", help="default stores/ledger, else bundles/ledger-demo.rl")
     m.set_defaults(fn=cmd_ledger_summary)
+
+
+def register_data(sub):
+    """`fetch` (02 §1) and `ontology apply` (03 §7, 07 §1)."""
+    f = sub.add_parser("fetch", help="download and hash-check the raw sources against data/sources.lock.json")
+    f.add_argument("--months", required=True, help="2026-01..2026-09 or a comma list")
+    f.add_argument("--update-lock", action="store_true", help="pin today's hashes (otherwise a mismatch is refused)")
+    f.add_argument("--weather", action="store_true", help="also download IEM weather (optional, slow)")
+
+    def _fetch(args):
+        from tailchain import data
+        return data.main_fetch(args)
+    f.set_defaults(fn=_fetch)
+
+    o = sub.add_parser("ontology", help="the ontology document (ontology/tailchain.yaml)")
+    os_ = o.add_subparsers(dest="ontology_cmd", required=True)
+    a = os_.add_parser("apply", help="apply the ontology to a COPY of a store and probe the plans")
+    a.add_argument("--store", required=True, help="the copy to apply to (created from --from if absent)")
+    a.add_argument("--from", dest="src", default="bundles/demo.rl")
+    a.add_argument("--web", help="write the result as JSON (web/data/ontology.json shape) to this file")
+
+    def _apply(args):
+        from tailchain import ontology
+        return ontology.main_apply(args)
+    a.set_defaults(fn=_apply)

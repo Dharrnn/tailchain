@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "sources": {
+    "bts-2026-01": {
+      "bytes": 27312195,
+      "fetched": "2026-12-07",
+      "file": "data/raw/bts/2026-01.zip",
+      "licence": "US Government work (BTS TranStats); public domain, 17 U.S.C. 105",
+      "sha256": "9ff58f560519dbc8fbd1b8b9fd2a172ca46d0a9e80f1df4fd48891efca41e89c",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_1.zip"
+    },
+    "bts-2026-02": {
+      "bytes": 25811524,
+      "fetched": "2026-12-07",
+      "file": "data/raw/bts/2026-02.zip",
+      "licence": "US Government work (BTS TranStats); public domain, 17 U.S.C. 105",
+      "sha256": "a18b6de822a63bb881b55983ef039bf02a7cac046e9624e5c1b19b470a5e05cb",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_2.zip"
+    },
+    "bts-2026-03": {
+      "bytes": 31150791,
+      "fetched": "2026-12-07",
+      "file": "data/raw/bts/2026-03.zip",
+      "licence": "US Government work (BTS TranStats); public domain, 17 U.S.C. 105",
+      "sha256": "c0864d5dabd522517976e29bb81f0c094d114e3e0e40cd51bc5a238ae4292b9d",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_3.zip"
+    },
+    "bts-2026-04": {
+      "bytes": 30504623,
+      "fetched": "2026-12-07",
+      "file": "data/raw/bts/2026-04.zip",
+      "licence": "US Government work (BTS TranStats); public domain, 17 U.S.C. 105",
+      "sha256": "70e685ffa6042e6c851c4f1e821d774dfe7318d3eb212ac5bfc6a53ea23f3cfb",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_4.zip"
+    },
+    "bts-2026-05": {
+      "bytes": 31716693,
+      "fetched": "2026-12-07",
+      "file": "data/raw/bts/2026-05.zip",
+      "licence": "US Government work (BTS TranStats); public domain, 17 U.S.C. 105",
+      "sha256": "4e7b96999440afec8c92dd23bfbc68a5852e14d9a56c3d0d366f884542ea80b3",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_5.zip"
+    },
+    "bts-2026-06": {
+      "bytes": 31606062,
+      "fetched": "2026-12-07",
+      "file": "data/raw/bts/2026-06.zip",
+      "licence": "US Government work (BTS TranStats); public domain, 17 U.S.C. 105",
+      "sha256": "acd9d03e223e079e54b77065015f0ce9b6de92f1f46148048600cc9813a47a6e",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_6.zip"
+    },
+    "bts-2026-07": {
+      "bytes": 33075361,
+      "fetched": "2026-12-07",
+      "file": "data/raw/bts/2026-07.zip",
+      "licence": "US Government work (BTS TranStats); public domain, 17 U.S.C. 105",
+      "sha256": "61d657eb17f5b6f800ed2f05262a2223c5edf66fe7d9cfb3598c6664a34ed0b6",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_7.zip"
+    },
+    "bts-2026-08": {
+      "bytes": 32030583,
+      "fetched": "2026-12-07",
+      "file": "data/raw/bts/2026-08.zip",
+      "licence": "US Government work (BTS TranStats); public domain, 17 U.S.C. 105",
+      "sha256": "203509350f574f81728ca51175a17360d0413aa990512f8e0c8f1342f5baf23a",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_8.zip"
+    },
+    "bts-2026-09": {
+      "bytes": 28110802,
+      "fetched": "2026-12-07",
+      "file": "data/raw/bts/2026-09.zip",
+      "licence": "US Government work (BTS TranStats); public domain, 17 U.S.C. 105",
+      "sha256": "df860a15cf6fa004db86f9449bd17650492b10f0e3854a55acfcb517186f87b0",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_9.zip"
+    },
+    "bts-mkt-2026-01": {
+      "bytes": 32206577,
+      "fetched": "2026-12-09",
+      "file": "data/raw/mkt/2026-01.zip",
+      "licence": "US Government work (BTS TranStats); public domain, 17 U.S.C. 105",
+      "sha256": "120ee1cdf2f0958db9a59adb7c275d7ad15aa0910e4daeaf2f2ed70972d3673c",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_1.zip"
+    },
+    "bts-mkt-2026-02": {
+      "bytes": 30316996,
+      "fetched": "2026-12-09",
+      "file": "data/raw/mkt/2026-02.zip",
+      "licence": "US Government work (BTS TranStats); public domain, 17 U.S.C. 105",
+      "sha256": "b4675446c9a7b4073299a9c893c64af0d364a44cb0e1483909457ceac70c582e",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_2.zip"
+    },
+    "bts-mkt-2026-03": {
+      "bytes": 36037927,
+      "fetched": "2026-12-09",
+      "file": "data/raw/mkt/2026-03.zip",
+      "licence": "US Government work (BTS TranStats); public domain, 17 U.S.C. 105",
+      "sha256": "d606ae6cb912eed1757f13e5540a41a8efe753df68285d685c92eb1b6d804b78",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_3.zip"
+    },
+    "bts-mkt-2026-04": {
+      "bytes": 35796979,
+      "fetched": "2026-12-09",
+      "file": "data/raw/mkt/2026-04.zip",
+      "licence": "US Government work (BTS TranStats); public domain, 17 U.S.C. 105",
+      "sha256": "b1562f00f7eec5bcb3bdd5061eae10b0622c8a895ac3f03fdb832bcf258a28c0",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_4.zip"
+    },
+    "bts-mkt-2026-05": {
+      "bytes": 37262815,
+      "fetched": "2026-12-09",
+      "file": "data/raw/mkt/2026-05.zip",
+      "licence": "US Government work (BTS TranStats); public domain, 17 U.S.C. 105",
+      "sha256": "8937678dc8cd5140102a626825e64911833ce80bc3b44d81a83c805779d6d44e",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_5.zip"
+    },
+    "bts-mkt-2026-06": {
+      "bytes": 37040545,
+      "fetched": "2026-12-09",
+      "file": "data/raw/mkt/2026-06.zip",
+      "licence": "US Government work (BTS TranStats); public domain, 17 U.S.C. 105",
+      "sha256": "8344497b06cc052f0122c90d012a2e78d4308a7b3eec3cc105ce9199f02c8960",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_6.zip"
+    },
+    "bts-mkt-2026-07": {
+      "bytes": 38717338,
+      "fetched": "2026-12-09",
+      "file": "data/raw/mkt/2026-07.zip",
+      "licence": "US Government work (BTS TranStats); public domain, 17 U.S.C. 105",
+      "sha256": "aecb70ee3235499a9c3965a99aa8c15b92d1b93045474c5ac21415ee198555c0",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_7.zip"
+    },
+    "bts-mkt-2026-08": {
+      "bytes": 37619433,
+      "fetched": "2026-12-09",
+      "file": "data/raw/mkt/2026-08.zip",
+      "licence": "US Government work (BTS TranStats); public domain, 17 U.S.C. 105",
+      "sha256": "d58c747bec1014eb70e0ad3236e1fb3a66c0697d5f1ba8a3007f6f8d8cbeeba4",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_8.zip"
+    },
+    "bts-mkt-2026-09": {
+      "bytes": 33142064,
+      "fetched": "2026-12-09",
+      "file": "data/raw/mkt/2026-09.zip",
+      "licence": "US Government work (BTS TranStats); public domain, 17 U.S.C. 105",
+      "sha256": "50c9121a8334e4bd83d8470418fc9c0f621471ff15385d3e86e028a00eae3d2f",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_9.zip"
+    },
+    "bts-unique-carriers": {
+      "bytes": 54325,
+      "fetched": "2026-12-09",
+      "file": "data/raw/ref/unique_carriers.csv",
+      "licence": "US Government work (BTS TranStats); public domain, 17 U.S.C. 105",
+      "sha256": "df81c49b813e1483430b86ab4e3ed81de6893164b6272987b759ac7c5147c8cb",
+      "url": "https://www.transtats.bts.gov/Download_Lookup.asp?Y11x72=Y_haVdhR_PNeeVRef"
+    },
+    "faa-adv-2026-01": {
+      "bytes": 41403,
+      "fetched": "2026-12-09",
+      "file": "data/raw/faa/2026-01/MANIFEST.tsv",
+      "licence": "US Government work (FAA ATCSCC advisories database, fly.faa.gov); public domain, 17 U.S.C. 105",
+      "sha256": "e8d156940590b49b2fd04a129560afb574559bd874b7e6564d72bbb5fafbc659",
+      "url": "https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-01-01&airflow=true&stop=true&gStop=true&gDelay=true&route=true&other=true"
+    },
+    "faa-adv-2026-02": {
+      "bytes": 38334,
+      "fetched": "2026-12-09",
+      "file": "data/raw/faa/2026-02/MANIFEST.tsv",
+      "licence": "US Government work (FAA ATCSCC advisories database, fly.faa.gov); public domain, 17 U.S.C. 105",
+      "sha256": "a7a67c294c7d9f09e2023317f3e83c9df11c66304f28b77139d370306dbddd3a",
+      "url": "https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-02-01&airflow=true&stop=true&gStop=true&gDelay=true&route=true&other=true"
+    },
+    "faa-adv-2026-03": {
+      "bytes": 66603,
+      "fetched": "2026-12-09",
+      "file": "data/raw/faa/2026-03/MANIFEST.tsv",
+      "licence": "US Government work (FAA ATCSCC advisories database, fly.faa.gov); public domain, 17 U.S.C. 105",
+      "sha256": "134f14a5a9575a58d60b8fe235755504df2277792193bccfd43e74ccd99b607a",
+      "url": "https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-03-01&airflow=true&stop=true&gStop=true&gDelay=true&route=true&other=true"
+    },
+    "faa-adv-2026-04": {
+      "bytes": 64440,
+      "fetched": "2026-12-09",
+      "file": "data/raw/faa/2026-04/MANIFEST.tsv",
+      "licence": "US Government work (FAA ATCSCC advisories database, fly.faa.gov); public domain, 17 U.S.C. 105",
+      "sha256": "223acfb395b8e8d2d243553a25200a3a5d8a1a83bff2afc8211f296ec4025aa8",
+      "url": "https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-04-01&airflow=true&stop=true&gStop=true&gDelay=true&route=true&other=true"
+    },
+    "faa-adv-2026-05": {
+      "bytes": 71193,
+      "fetched": "2026-12-09",
+      "file": "data/raw/faa/2026-05/MANIFEST.tsv",
+      "licence": "US Government work (FAA ATCSCC advisories database, fly.faa.gov); public domain, 17 U.S.C. 105",
+      "sha256": "5c53d95b941600050e7f6cca7742fa27fd5bbe35d747ffcc9e355ae98bde5387",
+      "url": "https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-05-01&airflow=true&stop=true&gStop=true&gDelay=true&route=true&other=true"
+    },
+    "faa-adv-2026-06": {
+      "bytes": 100530,
+      "fetched": "2026-12-09",
+      "file": "data/raw/faa/2026-06/MANIFEST.tsv",
+      "licence": "US Government work (FAA ATCSCC advisories database, fly.faa.gov); public domain, 17 U.S.C. 105",
+      "sha256": "48dd59ccb4f921f817836975ba5e823dec6912c2e6107fcf07286a3512612d37",
+      "url": "https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-06-01&airflow=true&stop=true&gStop=true&gDelay=true&route=true&other=true"
+    },
+    "faa-adv-2026-07": {
+      "bytes": 150843,
+      "fetched": "2026-12-09",
+      "file": "data/raw/faa/2026-07/MANIFEST.tsv",
+      "licence": "US Government work (FAA ATCSCC advisories database, fly.faa.gov); public domain, 17 U.S.C. 105",
+      "sha256": "81cb46f5785e575c67cb1084e56e236c289aa885c1816a7a5784ba2fd35836e4",
+      "url": "https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-07-01&airflow=true&stop=true&gStop=true&gDelay=true&route=true&other=true"
+    },
+    "faa-adv-2026-08": {
+      "bytes": 129513,
+      "fetched": "2026-12-09",
+      "file": "data/raw/faa/2026-08/MANIFEST.tsv",
+      "licence": "US Government work (FAA ATCSCC advisories database, fly.faa.gov); public domain, 17 U.S.C. 105",
+      "sha256": "5ed5d708a75689c1afe3fce2384174b84a26354e0c364edd3b99d94c5144bc9f",
+      "url": "https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-08-01&airflow=true&stop=true&gStop=true&gDelay=true&route=true&other=true"
+    },
+    "faa-adv-2026-09": {
+      "bytes": 94680,
+      "fetched": "2026-12-09",
+      "file": "data/raw/faa/2026-09/MANIFEST.tsv",
+      "licence": "US Government work (FAA ATCSCC advisories database, fly.faa.gov); public domain, 17 U.S.C. 105",
+      "sha256": "d9665b10f1a51902cede83125bde833eb33a8468b336fb5e7f5d4d4cbe956f64",
+      "url": "https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-09-01&airflow=true&stop=true&gStop=true&gDelay=true&route=true&other=true"
+    },
+    "faa-nasr-apt": {
+      "bytes": 8513519,
+      "fetched": "2026-12-09",
+      "file": "data/raw/ref/nasr_apt_2026-11-26.zip",
+      "licence": "US Government work (FAA NASR 28-day subscription, APT data); public domain, 17 U.S.C. 105",
+      "sha256": "eef99c93e896073f2f8634232346de44ff833cc0a5113ca89cae15daab5a854b",
+      "url": "https://nfdc.faa.gov/webContent/28DaySub/extra/26_Nov_2026_APT_CSV.zip"
+    },
+    "faa-releasable-aircraft": {
+      "bytes": 73287764,
+      "fetched": "2026-12-09",
+      "file": "data/raw/ref/ReleasableAircraft.zip",
+      "licence": "US Government work (FAA Civil Aviation Registry, releasable aircraft database); public domain, 17 U.S.C. 105",
+      "sha256": "bac19785a19972b47868ae678af0c56c076cb7e54585c61e9f593a6d873e4053",
+      "url": "https://registry.faa.gov/database/ReleasableAircraft.zip"
+    },
+    "iem-asos-2026-01": {
+      "bytes": 20774810,
+      "fetched": "2026-12-09",
+      "file": "data/raw/wx/2026-01.csv",
+      "licence": "Public domain (IEM disclaimer: \"in the public domain and may be used freely by anyone for any lawful purpose\")",
+      "sha256": "d3342f540e84b4d8659c9e5c3a4e30bb7e7ee0ac4d0438b1d01a3effeae24c2",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?data=sknt&data=gust&data=vsby&data=skyc1&data=skyc2&data=skyc3&data=skyc4&data=skyl1&data=skyl2&data=skyl3&data=skyl4&data=wxcodes&station=ABE&station=ABI&station=ABQ&station=ABR&station=ACK&station=ACT&station=ACV&station=ACY&station=AEX&station=AGS&station=ALB&station=ALO&station=AMA&station=APN&station=ASE&station=ATL&station=ATW&station=ATY&station=AUS&station=AVL&station=AVP&station=AZO&station=BDL&station=BFF&station=BFL&station=BGM&station=BGR&station=BHM&station=BIH&station=BIL&station=BIS&station=BJI&station=BLI&station=BLV&station=BMI&station=BNA&station=BOI&station=BOS&station=BPT&station=BRD&station=BRO&station=BTM&station=BTR&station=BTV&station=BUF&station=BUR&station=BWI&station=BZN&station=CAE&station=CAK&station=CDC&station=CHA&station=CHO&station=CHS&station=CID&station=CIU&station=CKB&station=CLE&station=CLL&station=CLT&station=CMH&station=CMI&station=CMX&station=COD&station=COS&station=COU&station=CPR&station=CRP&station=CRQ&station=CRW&station=CSG&station=CVG&station=CWA&station=CYS&station=DAB&station=DAL&station=DAY&station=DCA&station=DDC&station=DEC&station=DEN&station=DFW&station=DIK&station=DJT&station=DLH&station=DRO&station=DSM&station=DTW&station=DVL&station=EAR&station=EAU&station=ECP&station=EGE&station=EKO&station=ELM&station=ELP&station=ERI&station=ESC&station=EUG&station=EVV&station=EWN&station=EWR&station=EYW&station=FAR&station=FAT&station=FAY&station=FLG&station=FLL&station=FMN&station=FNT&station=FOD&station=FSD&station=FSM&station=FWA&station=GCC&station=GCK&station=GEG&station=GFK&station=GGG&station=GJT&station=GNV&station=GPI&station=GPT&station=GRB&station=GRI&station=GRK&station=GRR&station=GSO&station=GSP&station=GTF&station=GTR&station=GUC&station=HDN&station=HEZ&station=HGR&station=HIB&station=HLN&station=HOB&station=HOU&station=HPN&station=HRL&station=HSV&station=HTS&station=HXD&station=HYA&station=HYS&station=IAD&station=IAG&station=IAH&station=ICT&station=IDA&station=ILM&station=IMT&station=IND&station=INL&station=ISP&station=IWA&station=JAC&station=JAN&station=JAX&station=JFK&station=JKA&station=JLN&station=JMS&station=JQF&station=JST&station=LAF&station=LAN&station=LAR&station=LAS&station=LAW&station=LAX&station=LBB&station=LBF&station=LBL&station=LCH&station=LCK&station=LEX&station=LFT&station=LGA&station=LGB&station=LIT&station=LNK&station=LNS&station=LRD&station=LSE&station=LWB&station=LWS&station=LYH&station=MAF&station=MBS&station=MCI&station=MCO&station=MCW&station=MDT&station=MDW&station=MEI&station=MEM&station=MFE&station=MFR&station=MGM&station=MGW&station=MHK&station=MHT&station=MIA&station=MKE&station=MLB&station=MLI&station=MLU&station=MOB&station=MOT&station=MRY&station=MSN&station=MSO&station=MSP&station=MSY&station=MTJ&station=MVY&station=MWA&station=MYR&station=NYL&station=OAJ&station=OAK&station=OKC&station=OMA&station=ONT&station=ORD&station=ORF&station=ORH&station=OTH&station=PABE&station=PABR&station=PACV&station=PADK&station=PADL&station=PADQ&station=PAE&station=PAFA&station=PAH&station=PAJN&station=PAKN&station=PAKT&station=PANC&station=PAOM&station=PAOT&station=PAPG&station=PASC&station=PASI&station=PAWG&station=PAYA&station=PBG&station=PDX&station=PGD&station=PGSN&station=PGUM&station=PHKO&station=PHL&station=PHLI&station=PHNL&station=PHOG&station=PHTO&station=PHX&station=PIA&station=PIB&station=PIE&station=PIH&station=PIR&station=PIT&station=PLN&station=PNS&station=PQI&station=PRC&station=PSC&station=PSM&station=PSP&station=PVD&station=PVU&station=PWM&station=RAP&station=RDD&station=RDM&station=RDU&station=RFD&station=RHI&station=RIC&station=RIW&station=RKS&station=RNO&station=ROA&station=ROC&station=ROW&station=RST&station=RSW&station=SAF&station=SAN&station=SAT&station=SAV&station=SAW&station=SBA&station=SBN&station=SBP&station=SCK&station=SDF&station=SEA&station=SFB&station=SFO&station=SGF&station=SGU&station=SHD&station=SHR&station=SHV&station=SJC&station=SJT&station=SLC&station=SLN&station=SMF&station=SMX&station=SNA&station=SPI&station=SPS&station=SRQ&station=STC&station=STL&station=STS&station=SUN&station=SUX&station=SWF&station=SWO&station=SYR&station=TIST&station=TISX&station=TJBQ&station=TJPS&station=TJSJ&station=TLH&station=TOL&station=TPA&station=TRI&station=TTN&station=TUL&station=TUS&station=TVC&station=TWF&station=TXK&station=TYR&station=TYS&station=UNV&station=VCT&station=VPS&station=VRB&station=WYS&station=XNA&station=XWA&sts=2025-12-31T00%3A00Z&ets=2026-02-02T00%3A00Z&tz=Etc%2FUTC&format=onlycomma&missing=empty&report_type=3&report_type=4"
+    },
+    "iem-asos-2026-02": {
+      "bytes": 18028427,
+      "fetched": "2026-12-09",
+      "file": "data/raw/wx/2026-02.csv",
+      "licence": "Public domain (IEM disclaimer: \"in the public domain and may be used freely by anyone for any lawful purpose\")",
+      "sha256": "c45b396f11c091b4c22a36dfa7b8c95704fcd4a93d48b0f27cef900727ee924e",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?data=sknt&data=gust&data=vsby&data=skyc1&data=skyc2&data=skyc3&data=skyc4&data=skyl1&data=skyl2&data=skyl3&data=skyl4&data=wxcodes&station=ABE&station=ABI&station=ABQ&station=ABR&station=ACK&station=ACT&station=ACV&station=ACY&station=AEX&station=AGS&station=ALB&station=ALO&station=AMA&station=APN&station=ASE&station=ATL&station=ATW&station=ATY&station=AUS&station=AVL&station=AVP&station=AZO&station=BDL&station=BFF&station=BFL&station=BGM&station=BGR&station=BHM&station=BIH&station=BIL&station=BIS&station=BJI&station=BLI&station=BLV&station=BMI&station=BNA&station=BOI&station=BOS&station=BPT&station=BRD&station=BRO&station=BTM&station=BTR&station=BTV&station=BUF&station=BUR&station=BWI&station=BZN&station=CAE&station=CAK&station=CDC&station=CHA&station=CHO&station=CHS&station=CID&station=CIU&station=CKB&station=CLE&station=CLL&station=CLT&station=CMH&station=CMI&station=CMX&station=COD&station=COS&station=COU&station=CPR&station=CRP&station=CRQ&station=CRW&station=CSG&station=CVG&station=CWA&station=CYS&station=DAB&station=DAL&station=DAY&station=DCA&station=DDC&station=DEC&station=DEN&station=DFW&station=DIK&station=DJT&station=DLH&station=DRO&station=DSM&station=DTW&station=DVL&station=EAR&station=EAU&station=ECP&station=EGE&station=EKO&station=ELM&station=ELP&station=ERI&station=ESC&station=EUG&station=EVV&station=EWN&station=EWR&station=EYW&station=FAR&station=FAT&station=FAY&station=FLG&station=FLL&station=FMN&station=FNT&station=FOD&station=FSD&station=FSM&station=FWA&station=GCC&station=GCK&station=GEG&station=GFK&station=GGG&station=GJT&station=GNV&station=GPI&station=GPT&station=GRB&station=GRI&station=GRK&station=GRR&station=GSO&station=GSP&station=GTF&station=GTR&station=GUC&station=HDN&station=HEZ&station=HGR&station=HIB&station=HLN&station=HOB&station=HOU&station=HPN&station=HRL&station=HSV&station=HTS&station=HXD&station=HYA&station=HYS&station=IAD&station=IAG&station=IAH&station=ICT&station=IDA&station=ILM&station=IMT&station=IND&station=INL&station=ISP&station=IWA&station=JAC&station=JAN&station=JAX&station=JFK&station=JKA&station=JLN&station=JMS&station=JQF&station=JST&station=LAF&station=LAN&station=LAR&station=LAS&station=LAW&station=LAX&station=LBB&station=LBF&station=LBL&station=LCH&station=LCK&station=LEX&station=LFT&station=LGA&station=LGB&station=LIT&station=LNK&station=LNS&station=LRD&station=LSE&station=LWB&station=LWS&station=LYH&station=MAF&station=MBS&station=MCI&station=MCO&station=MCW&station=MDT&station=MDW&station=MEI&station=MEM&station=MFE&station=MFR&station=MGM&station=MGW&station=MHK&station=MHT&station=MIA&station=MKE&station=MLB&station=MLI&station=MLU&station=MOB&station=MOT&station=MRY&station=MSN&station=MSO&station=MSP&station=MSY&station=MTJ&station=MVY&station=MWA&station=MYR&station=NYL&station=OAJ&station=OAK&station=OKC&station=OMA&station=ONT&station=ORD&station=ORF&station=ORH&station=OTH&station=PABE&station=PABR&station=PACV&station=PADK&station=PADL&station=PADQ&station=PAE&station=PAFA&station=PAH&station=PAJN&station=PAKN&station=PAKT&station=PANC&station=PAOM&station=PAOT&station=PAPG&station=PASC&station=PASI&station=PAWG&station=PAYA&station=PBG&station=PDX&station=PGD&station=PGSN&station=PGUM&station=PHKO&station=PHL&station=PHLI&station=PHNL&station=PHOG&station=PHTO&station=PHX&station=PIA&station=PIB&station=PIE&station=PIH&station=PIR&station=PIT&station=PLN&station=PNS&station=PQI&station=PRC&station=PSC&station=PSM&station=PSP&station=PVD&station=PVU&station=PWM&station=RAP&station=RDD&station=RDM&station=RDU&station=RFD&station=RHI&station=RIC&station=RIW&station=RKS&station=RNO&station=ROA&station=ROC&station=ROW&station=RST&station=RSW&station=SAF&station=SAN&station=SAT&station=SAV&station=SAW&station=SBA&station=SBN&station=SBP&station=SCK&station=SDF&station=SEA&station=SFB&station=SFO&station=SGF&station=SGU&station=SHD&station=SHR&station=SHV&station=SJC&station=SJT&station=SLC&station=SLN&station=SMF&station=SMX&station=SNA&station=SPI&station=SPS&station=SRQ&station=STC&station=STL&station=STS&station=SUN&station=SUX&station=SWF&station=SWO&station=SYR&station=TIST&station=TISX&station=TJBQ&station=TJPS&station=TJSJ&station=TLH&station=TOL&station=TPA&station=TRI&station=TTN&station=TUL&station=TUS&station=TVC&station=TWF&station=TXK&station=TYR&station=TYS&station=UNV&station=VCT&station=VPS&station=VRB&station=WYS&station=XNA&station=XWA&sts=2026-01-31T00%3A00Z&ets=2026-03-02T00%3A00Z&tz=Etc%2FUTC&format=onlycomma&missing=empty&report_type=3&report_type=4"
+    },
+    "iem-asos-2026-03": {
+      "bytes": 20486148,
+      "fetched": "2026-12-09",
+      "file": "data/raw/wx/2026-03.csv",
+      "licence": "Public domain (IEM disclaimer: \"in the public domain and may be used freely by anyone for any lawful purpose\")",
+      "sha256": "7fc55ea82e2cddd5899c3d2084d987aa7cc227e8a2f674543f281bd3da9b0443",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?data=sknt&data=gust&data=vsby&data=skyc1&data=skyc2&data=skyc3&data=skyc4&data=skyl1&data=skyl2&data=skyl3&data=skyl4&data=wxcodes&station=ABE&station=ABI&station=ABQ&station=ABR&station=ACK&station=ACT&station=ACV&station=ACY&station=AEX&station=AGS&station=ALB&station=ALO&station=AMA&station=APN&station=ASE&station=ATL&station=ATW&station=ATY&station=AUS&station=AVL&station=AVP&station=AZO&station=BDL&station=BFF&station=BFL&station=BGM&station=BGR&station=BHM&station=BIH&station=BIL&station=BIS&station=BJI&station=BLI&station=BLV&station=BMI&station=BNA&station=BOI&station=BOS&station=BPT&station=BRD&station=BRO&station=BTM&station=BTR&station=BTV&station=BUF&station=BUR&station=BWI&station=BZN&station=CAE&station=CAK&station=CDC&station=CHA&station=CHO&station=CHS&station=CID&station=CIU&station=CKB&station=CLE&station=CLL&station=CLT&station=CMH&station=CMI&station=CMX&station=COD&station=COS&station=COU&station=CPR&station=CRP&station=CRQ&station=CRW&station=CSG&station=CVG&station=CWA&station=CYS&station=DAB&station=DAL&station=DAY&station=DCA&station=DDC&station=DEC&station=DEN&station=DFW&station=DIK&station=DJT&station=DLH&station=DRO&station=DSM&station=DTW&station=DVL&station=EAR&station=EAU&station=ECP&station=EGE&station=EKO&station=ELM&station=ELP&station=ERI&station=ESC&station=EUG&station=EVV&station=EWN&station=EWR&station=EYW&station=FAR&station=FAT&station=FAY&station=FLG&station=FLL&station=FMN&station=FNT&station=FOD&station=FSD&station=FSM&station=FWA&station=GCC&station=GCK&station=GEG&station=GFK&station=GGG&station=GJT&station=GNV&station=GPI&station=GPT&station=GRB&station=GRI&station=GRK&station=GRR&station=GSO&station=GSP&station=GTF&station=GTR&station=GUC&station=HDN&station=HEZ&station=HGR&station=HIB&station=HLN&station=HOB&station=HOU&station=HPN&station=HRL&station=HSV&station=HTS&station=HXD&station=HYA&station=HYS&station=IAD&station=IAG&station=IAH&station=ICT&station=IDA&station=ILM&station=IMT&station=IND&station=INL&station=ISP&station=IWA&station=JAC&station=JAN&station=JAX&station=JFK&station=JKA&station=JLN&station=JMS&station=JQF&station=JST&station=LAF&station=LAN&station=LAR&station=LAS&station=LAW&station=LAX&station=LBB&station=LBF&station=LBL&station=LCH&station=LCK&station=LEX&station=LFT&station=LGA&station=LGB&station=LIT&station=LNK&station=LNS&station=LRD&station=LSE&station=LWB&station=LWS&station=LYH&station=MAF&station=MBS&station=MCI&station=MCO&station=MCW&station=MDT&station=MDW&station=MEI&station=MEM&station=MFE&station=MFR&station=MGM&station=MGW&station=MHK&station=MHT&station=MIA&station=MKE&station=MLB&station=MLI&station=MLU&station=MOB&station=MOT&station=MRY&station=MSN&station=MSO&station=MSP&station=MSY&station=MTJ&station=MVY&station=MWA&station=MYR&station=NYL&station=OAJ&station=OAK&station=OKC&station=OMA&station=ONT&station=ORD&station=ORF&station=ORH&station=OTH&station=PABE&station=PABR&station=PACV&station=PADK&station=PADL&station=PADQ&station=PAE&station=PAFA&station=PAH&station=PAJN&station=PAKN&station=PAKT&station=PANC&station=PAOM&station=PAOT&station=PAPG&station=PASC&station=PASI&station=PAWG&station=PAYA&station=PBG&station=PDX&station=PGD&station=PGSN&station=PGUM&station=PHKO&station=PHL&station=PHLI&station=PHNL&station=PHOG&station=PHTO&station=PHX&station=PIA&station=PIB&station=PIE&station=PIH&station=PIR&station=PIT&station=PLN&station=PNS&station=PQI&station=PRC&station=PSC&station=PSM&station=PSP&station=PVD&station=PVU&station=PWM&station=RAP&station=RDD&station=RDM&station=RDU&station=RFD&station=RHI&station=RIC&station=RIW&station=RKS&station=RNO&station=ROA&station=ROC&station=ROW&station=RST&station=RSW&station=SAF&station=SAN&station=SAT&station=SAV&station=SAW&station=SBA&station=SBN&station=SBP&station=SCK&station=SDF&station=SEA&station=SFB&station=SFO&station=SGF&station=SGU&station=SHD&station=SHR&station=SHV&station=SJC&station=SJT&station=SLC&station=SLN&station=SMF&station=SMX&station=SNA&station=SPI&station=SPS&station=SRQ&station=STC&station=STL&station=STS&station=SUN&station=SUX&station=SWF&station=SWO&station=SYR&station=TIST&station=TISX&station=TJBQ&station=TJPS&station=TJSJ&station=TLH&station=TOL&station=TPA&station=TRI&station=TTN&station=TUL&station=TUS&station=TVC&station=TWF&station=TXK&station=TYR&station=TYS&station=UNV&station=VCT&station=VPS&station=VRB&station=WYS&station=XNA&station=XWA&sts=2026-02-28T00%3A00Z&ets=2026-04-02T00%3A00Z&tz=Etc%2FUTC&format=onlycomma&missing=empty&report_type=3&report_type=4"
+    },
+    "iem-asos-2026-04": {
+      "bytes": 19901942,
+      "fetched": "2026-12-09",
+      "file": "data/raw/wx/2026-04.csv",
+      "licence": "Public domain (IEM disclaimer: \"in the public domain and may be used freely by anyone for any lawful purpose\")",
+      "sha256": "ff26c7763fa922afa243d9a0c91b3938aa60b615f329fa9ff0319fa2dea9917e",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?data=sknt&data=gust&data=vsby&data=skyc1&data=skyc2&data=skyc3&data=skyc4&data=skyl1&data=skyl2&data=skyl3&data=skyl4&data=wxcodes&station=ABE&station=ABI&station=ABQ&station=ABR&station=ACK&station=ACT&station=ACV&station=ACY&station=AEX&station=AGS&station=ALB&station=ALO&station=AMA&station=APN&station=ASE&station=ATL&station=ATW&station=ATY&station=AUS&station=AVL&station=AVP&station=AZO&station=BDL&station=BFF&station=BFL&station=BGM&station=BGR&station=BHM&station=BIH&station=BIL&station=BIS&station=BJI&station=BLI&station=BLV&station=BMI&station=BNA&station=BOI&station=BOS&station=BPT&station=BRD&station=BRO&station=BTM&station=BTR&station=BTV&station=BUF&station=BUR&station=BWI&station=BZN&station=CAE&station=CAK&station=CDC&station=CHA&station=CHO&station=CHS&station=CID&station=CIU&station=CKB&station=CLE&station=CLL&station=CLT&station=CMH&station=CMI&station=CMX&station=COD&station=COS&station=COU&station=CPR&station=CRP&station=CRQ&station=CRW&station=CSG&station=CVG&station=CWA&station=CYS&station=DAB&station=DAL&station=DAY&station=DCA&station=DDC&station=DEC&station=DEN&station=DFW&station=DIK&station=DJT&station=DLH&station=DRO&station=DSM&station=DTW&station=DVL&station=EAR&station=EAU&station=ECP&station=EGE&station=EKO&station=ELM&station=ELP&station=ERI&station=ESC&station=EUG&station=EVV&station=EWN&station=EWR&station=EYW&station=FAR&station=FAT&station=FAY&station=FLG&station=FLL&station=FMN&station=FNT&station=FOD&station=FSD&station=FSM&station=FWA&station=GCC&station=GCK&station=GEG&station=GFK&station=GGG&station=GJT&station=GNV&station=GPI&station=GPT&station=GRB&station=GRI&station=GRK&station=GRR&station=GSO&station=GSP&station=GTF&station=GTR&station=GUC&station=HDN&station=HEZ&station=HGR&station=HIB&station=HLN&station=HOB&station=HOU&station=HPN&station=HRL&station=HSV&station=HTS&station=HXD&station=HYA&station=HYS&station=IAD&station=IAG&station=IAH&station=ICT&station=IDA&station=ILM&station=IMT&station=IND&station=INL&station=ISP&station=IWA&station=JAC&station=JAN&station=JAX&station=JFK&station=JKA&station=JLN&station=JMS&station=JQF&station=JST&station=LAF&station=LAN&station=LAR&station=LAS&station=LAW&station=LAX&station=LBB&station=LBF&station=LBL&station=LCH&station=LCK&station=LEX&station=LFT&station=LGA&station=LGB&station=LIT&station=LNK&station=LNS&station=LRD&station=LSE&station=LWB&station=LWS&station=LYH&station=MAF&station=MBS&station=MCI&station=MCO&station=MCW&station=MDT&station=MDW&station=MEI&station=MEM&station=MFE&station=MFR&station=MGM&station=MGW&station=MHK&station=MHT&station=MIA&station=MKE&station=MLB&station=MLI&station=MLU&station=MOB&station=MOT&station=MRY&station=MSN&station=MSO&station=MSP&station=MSY&station=MTJ&station=MVY&station=MWA&station=MYR&station=NYL&station=OAJ&station=OAK&station=OKC&station=OMA&station=ONT&station=ORD&station=ORF&station=ORH&station=OTH&station=PABE&station=PABR&station=PACV&station=PADK&station=PADL&station=PADQ&station=PAE&station=PAFA&station=PAH&station=PAJN&station=PAKN&station=PAKT&station=PANC&station=PAOM&station=PAOT&station=PAPG&station=PASC&station=PASI&station=PAWG&station=PAYA&station=PBG&station=PDX&station=PGD&station=PGSN&station=PGUM&station=PHKO&station=PHL&station=PHLI&station=PHNL&station=PHOG&station=PHTO&station=PHX&station=PIA&station=PIB&station=PIE&station=PIH&station=PIR&station=PIT&station=PLN&station=PNS&station=PQI&station=PRC&station=PSC&station=PSM&station=PSP&station=PVD&station=PVU&station=PWM&station=RAP&station=RDD&station=RDM&station=RDU&station=RFD&station=RHI&station=RIC&station=RIW&station=RKS&station=RNO&station=ROA&station=ROC&station=ROW&station=RST&station=RSW&station=SAF&station=SAN&station=SAT&station=SAV&station=SAW&station=SBA&station=SBN&station=SBP&station=SCK&station=SDF&station=SEA&station=SFB&station=SFO&station=SGF&station=SGU&station=SHD&station=SHR&station=SHV&station=SJC&station=SJT&station=SLC&station=SLN&station=SMF&station=SMX&station=SNA&station=SPI&station=SPS&station=SRQ&station=STC&station=STL&station=STS&station=SUN&station=SUX&station=SWF&station=SWO&station=SYR&station=TIST&station=TISX&station=TJBQ&station=TJPS&station=TJSJ&station=TLH&station=TOL&station=TPA&station=TRI&station=TTN&station=TUL&station=TUS&station=TVC&station=TWF&station=TXK&station=TYR&station=TYS&station=UNV&station=VCT&station=VPS&station=VRB&station=WYS&station=XNA&station=XWA&sts=2026-03-31T00%3A00Z&ets=2026-05-02T00%3A00Z&tz=Etc%2FUTC&format=onlycomma&missing=empty&report_type=3&report_type=4"
+    },
+    "iem-asos-2026-05": {
+      "bytes": 20034139,
+      "fetched": "2026-12-09",
+      "file": "data/raw/wx/2026-05.csv",
+      "licence": "Public domain (IEM disclaimer: \"in the public domain and may be used freely by anyone for any lawful purpose\")",
+      "sha256": "1e33189e65a41a9fb05154f0d63708146059f6999c69b07627e5b6a8052eb123",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?data=sknt&data=gust&data=vsby&data=skyc1&data=skyc2&data=skyc3&data=skyc4&data=skyl1&data=skyl2&data=skyl3&data=skyl4&data=wxcodes&station=ABE&station=ABI&station=ABQ&station=ABR&station=ACK&station=ACT&station=ACV&station=ACY&station=AEX&station=AGS&station=ALB&station=ALO&station=AMA&station=APN&station=ASE&station=ATL&station=ATW&station=ATY&station=AUS&station=AVL&station=AVP&station=AZO&station=BDL&station=BFF&station=BFL&station=BGM&station=BGR&station=BHM&station=BIH&station=BIL&station=BIS&station=BJI&station=BLI&station=BLV&station=BMI&station=BNA&station=BOI&station=BOS&station=BPT&station=BRD&station=BRO&station=BTM&station=BTR&station=BTV&station=BUF&station=BUR&station=BWI&station=BZN&station=CAE&station=CAK&station=CDC&station=CHA&station=CHO&station=CHS&station=CID&station=CIU&station=CKB&station=CLE&station=CLL&station=CLT&station=CMH&station=CMI&station=CMX&station=COD&station=COS&station=COU&station=CPR&station=CRP&station=CRQ&station=CRW&station=CSG&station=CVG&station=CWA&station=CYS&station=DAB&station=DAL&station=DAY&station=DCA&station=DDC&station=DEC&station=DEN&station=DFW&station=DIK&station=DJT&station=DLH&station=DRO&station=DSM&station=DTW&station=DVL&station=EAR&station=EAU&station=ECP&station=EGE&station=EKO&station=ELM&station=ELP&station=ERI&station=ESC&station=EUG&station=EVV&station=EWN&station=EWR&station=EYW&station=FAR&station=FAT&station=FAY&station=FLG&station=FLL&station=FMN&station=FNT&station=FOD&station=FSD&station=FSM&station=FWA&station=GCC&station=GCK&station=GEG&station=GFK&station=GGG&station=GJT&station=GNV&station=GPI&station=GPT&station=GRB&station=GRI&station=GRK&station=GRR&station=GSO&station=GSP&station=GTF&station=GTR&station=GUC&station=HDN&station=HEZ&station=HGR&station=HIB&station=HLN&station=HOB&station=HOU&station=HPN&station=HRL&station=HSV&station=HTS&station=HXD&station=HYA&station=HYS&station=IAD&station=IAG&station=IAH&station=ICT&station=IDA&station=ILM&station=IMT&station=IND&station=INL&station=ISP&station=IWA&station=JAC&station=JAN&station=JAX&station=JFK&station=JKA&station=JLN&station=JMS&station=JQF&station=JST&station=LAF&station=LAN&station=LAR&station=LAS&station=LAW&station=LAX&station=LBB&station=LBF&station=LBL&station=LCH&station=LCK&station=LEX&station=LFT&station=LGA&station=LGB&station=LIT&station=LNK&station=LNS&station=LRD&station=LSE&station=LWB&station=LWS&station=LYH&station=MAF&station=MBS&station=MCI&station=MCO&station=MCW&station=MDT&station=MDW&station=MEI&station=MEM&station=MFE&station=MFR&station=MGM&station=MGW&station=MHK&station=MHT&station=MIA&station=MKE&station=MLB&station=MLI&station=MLU&station=MOB&station=MOT&station=MRY&station=MSN&station=MSO&station=MSP&station=MSY&station=MTJ&station=MVY&station=MWA&station=MYR&station=NYL&station=OAJ&station=OAK&station=OKC&station=OMA&station=ONT&station=ORD&station=ORF&station=ORH&station=OTH&station=PABE&station=PABR&station=PACV&station=PADK&station=PADL&station=PADQ&station=PAE&station=PAFA&station=PAH&station=PAJN&station=PAKN&station=PAKT&station=PANC&station=PAOM&station=PAOT&station=PAPG&station=PASC&station=PASI&station=PAWG&station=PAYA&station=PBG&station=PDX&station=PGD&station=PGSN&station=PGUM&station=PHKO&station=PHL&station=PHLI&station=PHNL&station=PHOG&station=PHTO&station=PHX&station=PIA&station=PIB&station=PIE&station=PIH&station=PIR&station=PIT&station=PLN&station=PNS&station=PQI&station=PRC&station=PSC&station=PSM&station=PSP&station=PVD&station=PVU&station=PWM&station=RAP&station=RDD&station=RDM&station=RDU&station=RFD&station=RHI&station=RIC&station=RIW&station=RKS&station=RNO&station=ROA&station=ROC&station=ROW&station=RST&station=RSW&station=SAF&station=SAN&station=SAT&station=SAV&station=SAW&station=SBA&station=SBN&station=SBP&station=SCK&station=SDF&station=SEA&station=SFB&station=SFO&station=SGF&station=SGU&station=SHD&station=SHR&station=SHV&station=SJC&station=SJT&station=SLC&station=SLN&station=SMF&station=SMX&station=SNA&station=SPI&station=SPS&station=SRQ&station=STC&station=STL&station=STS&station=SUN&station=SUX&station=SWF&station=SWO&station=SYR&station=TIST&station=TISX&station=TJBQ&station=TJPS&station=TJSJ&station=TLH&station=TOL&station=TPA&station=TRI&station=TTN&station=TUL&station=TUS&station=TVC&station=TWF&station=TXK&station=TYR&station=TYS&station=UNV&station=VCT&station=VPS&station=VRB&station=WYS&station=XNA&station=XWA&sts=2026-04-30T00%3A00Z&ets=2026-06-02T00%3A00Z&tz=Etc%2FUTC&format=onlycomma&missing=empty&report_type=3&report_type=4"
+    },
+    "iem-asos-2026-06": {
+      "bytes": 19322580,
+      "fetched": "2026-12-09",
+      "file": "data/raw/wx/2026-06.csv",
+      "licence": "Public domain (IEM disclaimer: \"in the public domain and may be used freely by anyone for any lawful purpose\")",
+      "sha256": "64aea24d51f746b7f3c2ee86c339e90d484c48fac21f28b67dc6de801b8ee8ca",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?data=sknt&data=gust&data=vsby&data=skyc1&data=skyc2&data=skyc3&data=skyc4&data=skyl1&data=skyl2&data=skyl3&data=skyl4&data=wxcodes&station=ABE&station=ABI&station=ABQ&station=ABR&station=ACK&station=ACT&station=ACV&station=ACY&station=AEX&station=AGS&station=ALB&station=ALO&station=AMA&station=APN&station=ASE&station=ATL&station=ATW&station=ATY&station=AUS&station=AVL&station=AVP&station=AZO&station=BDL&station=BFF&station=BFL&station=BGM&station=BGR&station=BHM&station=BIH&station=BIL&station=BIS&station=BJI&station=BLI&station=BLV&station=BMI&station=BNA&station=BOI&station=BOS&station=BPT&station=BRD&station=BRO&station=BTM&station=BTR&station=BTV&station=BUF&station=BUR&station=BWI&station=BZN&station=CAE&station=CAK&station=CDC&station=CHA&station=CHO&station=CHS&station=CID&station=CIU&station=CKB&station=CLE&station=CLL&station=CLT&station=CMH&station=CMI&station=CMX&station=COD&station=COS&station=COU&station=CPR&station=CRP&station=CRQ&station=CRW&station=CSG&station=CVG&station=CWA&station=CYS&station=DAB&station=DAL&station=DAY&station=DCA&station=DDC&station=DEC&station=DEN&station=DFW&station=DIK&station=DJT&station=DLH&station=DRO&station=DSM&station=DTW&station=DVL&station=EAR&station=EAU&station=ECP&station=EGE&station=EKO&station=ELM&station=ELP&station=ERI&station=ESC&station=EUG&station=EVV&station=EWN&station=EWR&station=EYW&station=FAR&station=FAT&station=FAY&station=FLG&station=FLL&station=FMN&station=FNT&station=FOD&station=FSD&station=FSM&station=FWA&station=GCC&station=GCK&station=GEG&station=GFK&station=GGG&station=GJT&station=GNV&station=GPI&station=GPT&station=GRB&station=GRI&station=GRK&station=GRR&station=GSO&station=GSP&station=GTF&station=GTR&station=GUC&station=HDN&station=HEZ&station=HGR&station=HIB&station=HLN&station=HOB&station=HOU&station=HPN&station=HRL&station=HSV&station=HTS&station=HXD&station=HYA&station=HYS&station=IAD&station=IAG&station=IAH&station=ICT&station=IDA&station=ILM&station=IMT&station=IND&station=INL&station=ISP&station=IWA&station=JAC&station=JAN&station=JAX&station=JFK&station=JKA&station=JLN&station=JMS&station=JQF&station=JST&station=LAF&station=LAN&station=LAR&station=LAS&station=LAW&station=LAX&station=LBB&station=LBF&station=LBL&station=LCH&station=LCK&station=LEX&station=LFT&station=LGA&station=LGB&station=LIT&station=LNK&station=LNS&station=LRD&station=LSE&station=LWB&station=LWS&station=LYH&station=MAF&station=MBS&station=MCI&station=MCO&station=MCW&station=MDT&station=MDW&station=MEI&station=MEM&station=MFE&station=MFR&station=MGM&station=MGW&station=MHK&station=MHT&station=MIA&station=MKE&station=MLB&station=MLI&station=MLU&station=MOB&station=MOT&station=MRY&station=MSN&station=MSO&station=MSP&station=MSY&station=MTJ&station=MVY&station=MWA&station=MYR&station=NYL&station=OAJ&station=OAK&station=OKC&station=OMA&station=ONT&station=ORD&station=ORF&station=ORH&station=OTH&station=PABE&station=PABR&station=PACV&station=PADK&station=PADL&station=PADQ&station=PAE&station=PAFA&station=PAH&station=PAJN&station=PAKN&station=PAKT&station=PANC&station=PAOM&station=PAOT&station=PAPG&station=PASC&station=PASI&station=PAWG&station=PAYA&station=PBG&station=PDX&station=PGD&station=PGSN&station=PGUM&station=PHKO&station=PHL&station=PHLI&station=PHNL&station=PHOG&station=PHTO&station=PHX&station=PIA&station=PIB&station=PIE&station=PIH&station=PIR&station=PIT&station=PLN&station=PNS&station=PQI&station=PRC&station=PSC&station=PSM&station=PSP&station=PVD&station=PVU&station=PWM&station=RAP&station=RDD&station=RDM&station=RDU&station=RFD&station=RHI&station=RIC&station=RIW&station=RKS&station=RNO&station=ROA&station=ROC&station=ROW&station=RST&station=RSW&station=SAF&station=SAN&station=SAT&station=SAV&station=SAW&station=SBA&station=SBN&station=SBP&station=SCK&station=SDF&station=SEA&station=SFB&station=SFO&station=SGF&station=SGU&station=SHD&station=SHR&station=SHV&station=SJC&station=SJT&station=SLC&station=SLN&station=SMF&station=SMX&station=SNA&station=SPI&station=SPS&station=SRQ&station=STC&station=STL&station=STS&station=SUN&station=SUX&station=SWF&station=SWO&station=SYR&station=TIST&station=TISX&station=TJBQ&station=TJPS&station=TJSJ&station=TLH&station=TOL&station=TPA&station=TRI&station=TTN&station=TUL&station=TUS&station=TVC&station=TWF&station=TXK&station=TYR&station=TYS&station=UNV&station=VCT&station=VPS&station=VRB&station=WYS&station=XNA&station=XWA&sts=2026-05-31T00%3A00Z&ets=2026-07-02T00%3A00Z&tz=Etc%2FUTC&format=onlycomma&missing=empty&report_type=3&report_type=4"
+    },
+    "iem-asos-2026-07": {
+      "bytes": 19192057,
+      "fetched": "2026-12-09",
+      "file": "data/raw/wx/2026-07.csv",
+      "licence": "Public domain (IEM disclaimer: \"in the public domain and may be used freely by anyone for any lawful purpose\")",
+      "sha256": "3cad9aabe659e60c8ea0deab2445580409753507e976da036d3e5cc6a7255018",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?data=sknt&data=gust&data=vsby&data=skyc1&data=skyc2&data=skyc3&data=skyc4&data=skyl1&data=skyl2&data=skyl3&data=skyl4&data=wxcodes&station=ABE&station=ABI&station=ABQ&station=ABR&station=ACK&station=ACT&station=ACV&station=ACY&station=AEX&station=AGS&station=ALB&station=ALO&station=AMA&station=APN&station=ASE&station=ATL&station=ATW&station=ATY&station=AUS&station=AVL&station=AVP&station=AZO&station=BDL&station=BFF&station=BFL&station=BGM&station=BGR&station=BHM&station=BIH&station=BIL&station=BIS&station=BJI&station=BLI&station=BLV&station=BMI&station=BNA&station=BOI&station=BOS&station=BPT&station=BRD&station=BRO&station=BTM&station=BTR&station=BTV&station=BUF&station=BUR&station=BWI&station=BZN&station=CAE&station=CAK&station=CDC&station=CHA&station=CHO&station=CHS&station=CID&station=CIU&station=CKB&station=CLE&station=CLL&station=CLT&station=CMH&station=CMI&station=CMX&station=COD&station=COS&station=COU&station=CPR&station=CRP&station=CRQ&station=CRW&station=CSG&station=CVG&station=CWA&station=CYS&station=DAB&station=DAL&station=DAY&station=DCA&station=DDC&station=DEC&station=DEN&station=DFW&station=DIK&station=DJT&station=DLH&station=DRO&station=DSM&station=DTW&station=DVL&station=EAR&station=EAU&station=ECP&station=EGE&station=EKO&station=ELM&station=ELP&station=ERI&station=ESC&station=EUG&station=EVV&station=EWN&station=EWR&station=EYW&station=FAR&station=FAT&station=FAY&station=FLG&station=FLL&station=FMN&station=FNT&station=FOD&station=FSD&station=FSM&station=FWA&station=GCC&station=GCK&station=GEG&station=GFK&station=GGG&station=GJT&station=GNV&station=GPI&station=GPT&station=GRB&station=GRI&station=GRK&station=GRR&station=GSO&station=GSP&station=GTF&station=GTR&station=GUC&station=HDN&station=HEZ&station=HGR&station=HIB&station=HLN&station=HOB&station=HOU&station=HPN&station=HRL&station=HSV&station=HTS&station=HXD&station=HYA&station=HYS&station=IAD&station=IAG&station=IAH&station=ICT&station=IDA&station=ILM&station=IMT&station=IND&station=INL&station=ISP&station=IWA&station=JAC&station=JAN&station=JAX&station=JFK&station=JKA&station=JLN&station=JMS&station=JQF&station=JST&station=LAF&station=LAN&station=LAR&station=LAS&station=LAW&station=LAX&station=LBB&station=LBF&station=LBL&station=LCH&station=LCK&station=LEX&station=LFT&station=LGA&station=LGB&station=LIT&station=LNK&station=LNS&station=LRD&station=LSE&station=LWB&station=LWS&station=LYH&station=MAF&station=MBS&station=MCI&station=MCO&station=MCW&station=MDT&station=MDW&station=MEI&station=MEM&station=MFE&station=MFR&station=MGM&station=MGW&station=MHK&station=MHT&station=MIA&station=MKE&station=MLB&station=MLI&station=MLU&station=MOB&station=MOT&station=MRY&station=MSN&station=MSO&station=MSP&station=MSY&station=MTJ&station=MVY&station=MWA&station=MYR&station=NYL&station=OAJ&station=OAK&station=OKC&station=OMA&station=ONT&station=ORD&station=ORF&station=ORH&station=OTH&station=PABE&station=PABR&station=PACV&station=PADK&station=PADL&station=PADQ&station=PAE&station=PAFA&station=PAH&station=PAJN&station=PAKN&station=PAKT&station=PANC&station=PAOM&station=PAOT&station=PAPG&station=PASC&station=PASI&station=PAWG&station=PAYA&station=PBG&station=PDX&station=PGD&station=PGSN&station=PGUM&station=PHKO&station=PHL&station=PHLI&station=PHNL&station=PHOG&station=PHTO&station=PHX&station=PIA&station=PIB&station=PIE&station=PIH&station=PIR&station=PIT&station=PLN&station=PNS&station=PQI&station=PRC&station=PSC&station=PSM&station=PSP&station=PVD&station=PVU&station=PWM&station=RAP&station=RDD&station=RDM&station=RDU&station=RFD&station=RHI&station=RIC&station=RIW&station=RKS&station=RNO&station=ROA&station=ROC&station=ROW&station=RST&station=RSW&station=SAF&station=SAN&station=SAT&station=SAV&station=SAW&station=SBA&station=SBN&station=SBP&station=SCK&station=SDF&station=SEA&station=SFB&station=SFO&station=SGF&station=SGU&station=SHD&station=SHR&station=SHV&station=SJC&station=SJT&station=SLC&station=SLN&station=SMF&station=SMX&station=SNA&station=SPI&station=SPS&station=SRQ&station=STC&station=STL&station=STS&station=SUN&station=SUX&station=SWF&station=SWO&station=SYR&station=TIST&station=TISX&station=TJBQ&station=TJPS&station=TJSJ&station=TLH&station=TOL&station=TPA&station=TRI&station=TTN&station=TUL&station=TUS&station=TVC&station=TWF&station=TXK&station=TYR&station=TYS&station=UNV&station=VCT&station=VPS&station=VRB&station=WYS&station=XNA&station=XWA&sts=2026-06-30T00%3A00Z&ets=2026-08-02T00%3A00Z&tz=Etc%2FUTC&format=onlycomma&missing=empty&report_type=3&report_type=4"
+    },
+    "iem-asos-2026-08": {
+      "bytes": 19447528,
+      "fetched": "2026-12-09",
+      "file": "data/raw/wx/2026-08.csv",
+      "licence": "Public domain (IEM disclaimer: \"in the public domain and may be used freely by anyone for any lawful purpose\")",
+      "sha256": "b945d016f409a3fcbba6552793e2bcee0c36b926878c60b520f74932d045adeb",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?data=sknt&data=gust&data=vsby&data=skyc1&data=skyc2&data=skyc3&data=skyc4&data=skyl1&data=skyl2&data=skyl3&data=skyl4&data=wxcodes&station=ABE&station=ABI&station=ABQ&station=ABR&station=ACK&station=ACT&station=ACV&station=ACY&station=AEX&station=AGS&station=ALB&station=ALO&station=AMA&station=APN&station=ASE&station=ATL&station=ATW&station=ATY&station=AUS&station=AVL&station=AVP&station=AZO&station=BDL&station=BFF&station=BFL&station=BGM&station=BGR&station=BHM&station=BIH&station=BIL&station=BIS&station=BJI&station=BLI&station=BLV&station=BMI&station=BNA&station=BOI&station=BOS&station=BPT&station=BRD&station=BRO&station=BTM&station=BTR&station=BTV&station=BUF&station=BUR&station=BWI&station=BZN&station=CAE&station=CAK&station=CDC&station=CHA&station=CHO&station=CHS&station=CID&station=CIU&station=CKB&station=CLE&station=CLL&station=CLT&station=CMH&station=CMI&station=CMX&station=COD&station=COS&station=COU&station=CPR&station=CRP&station=CRQ&station=CRW&station=CSG&station=CVG&station=CWA&station=CYS&station=DAB&station=DAL&station=DAY&station=DCA&station=DDC&station=DEC&station=DEN&station=DFW&station=DIK&station=DJT&station=DLH&station=DRO&station=DSM&station=DTW&station=DVL&station=EAR&station=EAU&station=ECP&station=EGE&station=EKO&station=ELM&station=ELP&station=ERI&station=ESC&station=EUG&station=EVV&station=EWN&station=EWR&station=EYW&station=FAR&station=FAT&station=FAY&station=FLG&station=FLL&station=FMN&station=FNT&station=FOD&station=FSD&station=FSM&station=FWA&station=GCC&station=GCK&station=GEG&station=GFK&station=GGG&station=GJT&station=GNV&station=GPI&station=GPT&station=GRB&station=GRI&station=GRK&station=GRR&station=GSO&station=GSP&station=GTF&station=GTR&station=GUC&station=HDN&station=HEZ&station=HGR&station=HIB&station=HLN&station=HOB&station=HOU&station=HPN&station=HRL&station=HSV&station=HTS&station=HXD&station=HYA&station=HYS&station=IAD&station=IAG&station=IAH&station=ICT&station=IDA&station=ILM&station=IMT&station=IND&station=INL&station=ISP&station=IWA&station=JAC&station=JAN&station=JAX&station=JFK&station=JKA&station=JLN&station=JMS&station=JQF&station=JST&station=LAF&station=LAN&station=LAR&station=LAS&station=LAW&station=LAX&station=LBB&station=LBF&station=LBL&station=LCH&station=LCK&station=LEX&station=LFT&station=LGA&station=LGB&station=LIT&station=LNK&station=LNS&station=LRD&station=LSE&station=LWB&station=LWS&station=LYH&station=MAF&station=MBS&station=MCI&station=MCO&station=MCW&station=MDT&station=MDW&station=MEI&station=MEM&station=MFE&station=MFR&station=MGM&station=MGW&station=MHK&station=MHT&station=MIA&station=MKE&station=MLB&station=MLI&station=MLU&station=MOB&station=MOT&station=MRY&station=MSN&station=MSO&station=MSP&station=MSY&station=MTJ&station=MVY&station=MWA&station=MYR&station=NYL&station=OAJ&station=OAK&station=OKC&station=OMA&station=ONT&station=ORD&station=ORF&station=ORH&station=OTH&station=PABE&station=PABR&station=PACV&station=PADK&station=PADL&station=PADQ&station=PAE&station=PAFA&station=PAH&station=PAJN&station=PAKN&station=PAKT&station=PANC&station=PAOM&station=PAOT&station=PAPG&station=PASC&station=PASI&station=PAWG&station=PAYA&station=PBG&station=PDX&station=PGD&station=PGSN&station=PGUM&station=PHKO&station=PHL&station=PHLI&station=PHNL&station=PHOG&station=PHTO&station=PHX&station=PIA&station=PIB&station=PIE&station=PIH&station=PIR&station=PIT&station=PLN&station=PNS&station=PQI&station=PRC&station=PSC&station=PSM&station=PSP&station=PVD&station=PVU&station=PWM&station=RAP&station=RDD&station=RDM&station=RDU&station=RFD&station=RHI&station=RIC&station=RIW&station=RKS&station=RNO&station=ROA&station=ROC&station=ROW&station=RST&station=RSW&station=SAF&station=SAN&station=SAT&station=SAV&station=SAW&station=SBA&station=SBN&station=SBP&station=SCK&station=SDF&station=SEA&station=SFB&station=SFO&station=SGF&station=SGU&station=SHD&station=SHR&station=SHV&station=SJC&station=SJT&station=SLC&station=SLN&station=SMF&station=SMX&station=SNA&station=SPI&station=SPS&station=SRQ&station=STC&station=STL&station=STS&station=SUN&station=SUX&station=SWF&station=SWO&station=SYR&station=TIST&station=TISX&station=TJBQ&station=TJPS&station=TJSJ&station=TLH&station=TOL&station=TPA&station=TRI&station=TTN&station=TUL&station=TUS&station=TVC&station=TWF&station=TXK&station=TYR&station=TYS&station=UNV&station=VCT&station=VPS&station=VRB&station=WYS&station=XNA&station=XWA&sts=2026-07-31T00%3A00Z&ets=2026-09-02T00%3A00Z&tz=Etc%2FUTC&format=onlycomma&missing=empty&report_type=3&report_type=4"
+    },
+    "iem-asos-2026-09": {
+      "bytes": 19139477,
+      "fetched": "2026-12-09",
+      "file": "data/raw/wx/2026-09.csv",
+      "licence": "Public domain (IEM disclaimer: \"in the public domain and may be used freely by anyone for any lawful purpose\")",
+      "sha256": "d47b4cbf84fc30e220e38cb8eca920d572b8805d9272d818b422aea19fdfefc0",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?data=sknt&data=gust&data=vsby&data=skyc1&data=skyc2&data=skyc3&data=skyc4&data=skyl1&data=skyl2&data=skyl3&data=skyl4&data=wxcodes&station=ABE&station=ABI&station=ABQ&station=ABR&station=ACK&station=ACT&station=ACV&station=ACY&station=AEX&station=AGS&station=ALB&station=ALO&station=AMA&station=APN&station=ASE&station=ATL&station=ATW&station=ATY&station=AUS&station=AVL&station=AVP&station=AZO&station=BDL&station=BFF&station=BFL&station=BGM&station=BGR&station=BHM&station=BIH&station=BIL&station=BIS&station=BJI&station=BLI&station=BLV&station=BMI&station=BNA&station=BOI&station=BOS&station=BPT&station=BRD&station=BRO&station=BTM&station=BTR&station=BTV&station=BUF&station=BUR&station=BWI&station=BZN&station=CAE&station=CAK&station=CDC&station=CHA&station=CHO&station=CHS&station=CID&station=CIU&station=CKB&station=CLE&station=CLL&station=CLT&station=CMH&station=CMI&station=CMX&station=COD&station=COS&station=COU&station=CPR&station=CRP&station=CRQ&station=CRW&station=CSG&station=CVG&station=CWA&station=CYS&station=DAB&station=DAL&station=DAY&station=DCA&station=DDC&station=DEC&station=DEN&station=DFW&station=DIK&station=DJT&station=DLH&station=DRO&station=DSM&station=DTW&station=DVL&station=EAR&station=EAU&station=ECP&station=EGE&station=EKO&station=ELM&station=ELP&station=ERI&station=ESC&station=EUG&station=EVV&station=EWN&station=EWR&station=EYW&station=FAR&station=FAT&station=FAY&station=FLG&station=FLL&station=FMN&station=FNT&station=FOD&station=FSD&station=FSM&station=FWA&station=GCC&station=GCK&station=GEG&station=GFK&station=GGG&station=GJT&station=GNV&station=GPI&station=GPT&station=GRB&station=GRI&station=GRK&station=GRR&station=GSO&station=GSP&station=GTF&station=GTR&station=GUC&station=HDN&station=HEZ&station=HGR&station=HIB&station=HLN&station=HOB&station=HOU&station=HPN&station=HRL&station=HSV&station=HTS&station=HXD&station=HYA&station=HYS&station=IAD&station=IAG&station=IAH&station=ICT&station=IDA&station=ILM&station=IMT&station=IND&station=INL&station=ISP&station=IWA&station=JAC&station=JAN&station=JAX&station=JFK&station=JKA&station=JLN&station=JMS&station=JQF&station=JST&station=LAF&station=LAN&station=LAR&station=LAS&station=LAW&station=LAX&station=LBB&station=LBF&station=LBL&station=LCH&station=LCK&station=LEX&station=LFT&station=LGA&station=LGB&station=LIT&station=LNK&station=LNS&station=LRD&station=LSE&station=LWB&station=LWS&station=LYH&station=MAF&station=MBS&station=MCI&station=MCO&station=MCW&station=MDT&station=MDW&station=MEI&station=MEM&station=MFE&station=MFR&station=MGM&station=MGW&station=MHK&station=MHT&station=MIA&station=MKE&station=MLB&station=MLI&station=MLU&station=MOB&station=MOT&station=MRY&station=MSN&station=MSO&station=MSP&station=MSY&station=MTJ&station=MVY&station=MWA&station=MYR&station=NYL&station=OAJ&station=OAK&station=OKC&station=OMA&station=ONT&station=ORD&station=ORF&station=ORH&station=OTH&station=PABE&station=PABR&station=PACV&station=PADK&station=PADL&station=PADQ&station=PAE&station=PAFA&station=PAH&station=PAJN&station=PAKN&station=PAKT&station=PANC&station=PAOM&station=PAOT&station=PAPG&station=PASC&station=PASI&station=PAWG&station=PAYA&station=PBG&station=PDX&station=PGD&station=PGSN&station=PGUM&station=PHKO&station=PHL&station=PHLI&station=PHNL&station=PHOG&station=PHTO&station=PHX&station=PIA&station=PIB&station=PIE&station=PIH&station=PIR&station=PIT&station=PLN&station=PNS&station=PQI&station=PRC&station=PSC&station=PSM&station=PSP&station=PVD&station=PVU&station=PWM&station=RAP&station=RDD&station=RDM&station=RDU&station=RFD&station=RHI&station=RIC&station=RIW&station=RKS&station=RNO&station=ROA&station=ROC&station=ROW&station=RST&station=RSW&station=SAF&station=SAN&station=SAT&station=SAV&station=SAW&station=SBA&station=SBN&station=SBP&station=SCK&station=SDF&station=SEA&station=SFB&station=SFO&station=SGF&station=SGU&station=SHD&station=SHR&station=SHV&station=SJC&station=SJT&station=SLC&station=SLN&station=SMF&station=SMX&station=SNA&station=SPI&station=SPS&station=SRQ&station=STC&station=STL&station=STS&station=SUN&station=SUX&station=SWF&station=SWO&station=SYR&station=TIST&station=TISX&station=TJBQ&station=TJPS&station=TJSJ&station=TLH&station=TOL&station=TPA&station=TRI&station=TTN&station=TUL&station=TUS&station=TVC&station=TWF&station=TXK&station=TYR&station=TYS&station=UNV&station=VCT&station=VPS&station=VRB&station=WYS&station=XNA&station=XWA&sts=2026-08-31T00%3A00Z&ets=2026-10-02T00%3A00Z&tz=Etc%2FUTC&format=onlycomma&missing=empty&report_type=3&report_type=4"
+    },
+    "mwgg-airports-tz": {
+      "bytes": 9032143,
+      "fetched": "2026-12-07",
+      "file": "data/raw/ref/airports-tz.json",
+      "licence": "MIT (mwgg/Airports, Copyright 2014 mwgg); derived from public airport data",
+      "sha256": "a7754cbe722ea21f0f9ab1ef07f4f07ee1e85b9cc99191ebde0b49fabb3c149a",
+      "url": "https://raw.githubusercontent.com/mwgg/Airports/master/airports.json"
+    },
+    "ourairports-airports": {
+      "bytes": 12776833,
+      "fetched": "2026-12-07",
+      "file": "data/raw/ref/airports.csv",
+      "licence": "Public domain (OurAirports open data, https://ourairports.com/data/)",
+      "sha256": "9cd57b5d5553a332a43d44e69eb2f0c893c64cc8a0d19c8391b912c5d4783f39",
+      "url": "https://davidmegginson.github.io/ourairports-data/airports.csv"
+    }
+  }
+}

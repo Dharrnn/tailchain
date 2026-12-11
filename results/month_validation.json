@@ -1,0 +1,160 @@
+{
+ "months": {
+  "2026-09": {
+   "cells": {
+    "advisories": {
+     "ok": null,
+     "ours": null,
+     "spec": 1004
+    },
+    "airports": {
+     "ok": true,
+     "ours": 353,
+     "spec": 353
+    },
+    "banks": {
+     "ok": true,
+     "ours": 31687,
+     "spec": 31687
+    },
+    "cancelled": {
+     "ok": true,
+     "ours": 4864,
+     "spec": 4864
+    },
+    "dest_mismatch": {
+     "ok": true,
+     "ours": 0,
+     "spec": 0
+    },
+    "diverted": {
+     "ok": true,
+     "ours": 1811,
+     "spec": 1811
+    },
+    "gap_out_of_range": {
+     "ok": true,
+     "ours": 10713,
+     "spec": 10713
+    },
+    "hubs": {
+     "ok": true,
+     "ours": 59,
+     "spec": 59
+    },
+    "legs": {
+     "ok": true,
+     "ours": 570266,
+     "spec": 570266
+    },
+    "legs_without_marketing_row": {
+     "ok": true,
+     "ours": 1,
+     "spec": 1
+    },
+    "legs_without_tail": {
+     "ok": true,
+     "ours": 607,
+     "spec": 607
+    },
+    "marketing_rows": {
+     "ok": true,
+     "ours": 630177,
+     "spec": 630177
+    },
+    "matched": {
+     "ok": true,
+     "ours": 570265,
+     "spec": 570265
+    },
+    "next_on_tail": {
+     "ok": true,
+     "ours": 541867,
+     "spec": 541867
+    },
+    "no_leg": {
+     "ok": true,
+     "ours": 59912,
+     "spec": 59912
+    },
+    "registry_dereg": {
+     "ok": null,
+     "ours": null,
+     "spec": 0
+    },
+    "registry_matched": {
+     "ok": null,
+     "ours": null,
+     "spec": 5703
+    },
+    "registry_models": {
+     "ok": null,
+     "ours": null,
+     "spec": 122
+    },
+    "registry_not_found": {
+     "ok": null,
+     "ours": null,
+     "spec": 1
+    },
+    "rejected": {
+     "ok": true,
+     "ours": {},
+     "spec": {}
+    },
+    "station_mismatch": {
+     "ok": true,
+     "ours": 11375,
+     "spec": 11375
+    },
+    "store_bytes": {
+     "ok": null,
+     "ours": null,
+     "spec": 123564032
+    },
+    "tails": {
+     "ok": true,
+     "ours": 5704,
+     "spec": 5704
+    },
+    "under_advisory": {
+     "ok": null,
+     "ours": null,
+     "spec": 26880
+    },
+    "waited_during": {
+     "ok": null,
+     "ours": null,
+     "spec": 6487
+    },
+    "weather_hours": {
+     "ok": null,
+     "ours": null,
+     "spec": 251987
+    }
+   },
+   "checked": 17,
+   "extra": {
+    "flown": 563591,
+    "marketing_duplicate_skipped": 0,
+    "marketing_no_flight_number": 0,
+    "marketing_second_row_for_leg": 0,
+    "marketing_tail_mismatch": 0
+   },
+   "match": 17,
+   "mismatch": []
+  }
+ },
+ "source": "replicate/_raw/02-data.md section 9 (data/month_spec.json)",
+ "totals": {
+  "months": 1,
+  "ok": null,
+  "ours": {
+   "cancelled": 4864,
+   "diverted": 1811,
+   "flown": 563591,
+   "legs": 570266
+  },
+  "spec": null
+ }
+}

@@ -1,0 +1,375 @@
+# TailChain aviation ontology: the BLUEPRINT graph schema as an Ontology Graph Spec 1.2.0 document
+# (the version Relate 1.6.0 accepts: dbms.listCapabilities() -> ontology.supported_version).
+# Apply it to a COPY of a store: `tailchain ontology apply --from bundles/demo.rl --store stores/onto/demo.rl`.
+# Enforced by db.ontology.apply(): key / must_exist flags and property types. Descriptive only (stored, never
+# enforced): description, aliases, reference, pattern, one_of, extensions.
+schema: https://neo4j.com/docs/ontology-graph-spec/1.2.0/schema.json
+version: "1"
+id: tailchain
+name: TailChain aviation rotation graph
+description: >-
+  Every US domestic flight leg reported to BTS On-Time Performance, linked along each aircraft's rotation
+  (NEXT_ON_TAIL), with the airports it departs from and arrives at, the aircraft that flew it, its operating and
+  marketing carriers, the hub banks it departs in or feeds, the hourly airport weather at each end, and the FAA
+  ground stops and ground delay programs it ran under; and, derived by TailChain rather than taken from a source,
+  a Decision for every late or cancelled leg (its verdict, root and evidence). Times are UTC local datetimes; delays
+  are minutes, negative means early. Source of truth for the schema: BLUEPRINT.md.
+nodes:
+  Leg:
+    label: Leg
+    description: >-
+      One scheduled flight leg: one row of BTS On-Time Performance. Actual times, delays and delay causes are
+      null when the leg was cancelled (and, in a live replay store, until the event is known).
+    aliases: [flight leg, segment, sector]
+    reference: https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ
+    properties:
+      id:
+        type: STRING
+        key: true
+        pattern: '^\d{4}-\d{2}-\d{2}:[A-Z0-9]{2}:\d+:[A-Z0-9]{3}$'
+        description: "<date>:<carrier>:<flight>:<origin>, stable and human-readable"
+      date: {type: DATE, must_exist: true, description: BTS flight date (local date of scheduled departure)}
+      carrier: {type: STRING, must_exist: true, aliases: [airline], description: IATA code of the reporting (operating) carrier}
+      flight: {type: INTEGER, must_exist: true, aliases: [flight number]}
+      tail: {type: STRING, aliases: [registration, N-number], description: Aircraft registration; null when BTS has none}
+      origin: {type: STRING, must_exist: true, description: IATA code of the departure airport}
+      dest: {type: STRING, must_exist: true, description: IATA code of the arrival airport}
+      sched_dep_utc: {type: LOCAL DATETIME, must_exist: true, description: Scheduled departure, UTC}
+      sched_arr_utc: {type: LOCAL DATETIME, must_exist: true, description: Scheduled arrival, UTC}
+      dep_utc: {type: LOCAL DATETIME, description: Actual departure (gate out), UTC; null if cancelled}
+      arr_utc: {type: LOCAL DATETIME, description: Actual arrival (gate in), UTC; null if cancelled or diverted}
+      dep_delay: {type: INTEGER, description: Departure delay in minutes (negative = early)}
+      arr_delay: {type: INTEGER, description: Arrival delay in minutes (negative = early); >= 15 is late (BTS D15)}
+      cancelled: {type: BOOLEAN, must_exist: true}
+      cancel_code: {type: STRING, one_of: [A, B, C, D], description: "Cancellation cause: A carrier, B weather, C NAS, D security"}
+      diverted: {type: BOOLEAN}
+      late_aircraft_min:
+        type: INTEGER
+        description: BTS delay minutes attributed to the late arrival of the same aircraft (inherited delay)
+      carrier_min: {type: INTEGER, description: BTS delay minutes attributed to the carrier}
+      weather_min: {type: INTEGER, description: BTS delay minutes attributed to extreme weather}
+      nas_min: {type: INTEGER, aliases: [air traffic control delay], description: BTS delay minutes attributed to the National Airspace System}
+      security_min: {type: INTEGER, description: BTS delay minutes attributed to security}
+  Airport:
+    label: Airport
+    description: A US airport that appears as a BTS origin or destination.
+    aliases: [station]
+    properties:
+      iata: {type: STRING, key: true, pattern: '^[A-Z0-9]{3}$', description: IATA airport code}
+      name: {type: STRING}
+      state: {type: STRING, description: US state or territory code}
+      tz: {type: STRING, description: IANA time zone, used to convert BTS local times to UTC}
+      loc: {type: POINT, description: WGS-84 point (latitude, longitude); has a point index}
+  Aircraft:
+    label: Aircraft
+    description: One aircraft, identified by the tail number BTS reports for its legs.
+    aliases: [tail, airframe, registration]
+    properties:
+      tail: {type: STRING, key: true, aliases: [N-number], description: "Aircraft registration as BTS reports it (Tail_Number)"}
+      year_mfr: {type: INTEGER, description: Year of manufacture (FAA registry MASTER; null if the tail is not registered there)}
+      model: {type: STRING, description: "FAA registry model name, e.g. '737-932ER' (copied from the AircraftModel for filtering)"}
+      model_code: {type: STRING, description: FAA MFR MDL CODE (the AircraftModel key)}
+  AircraftModel:
+    label: AircraftModel
+    description: An aircraft make and model from the FAA registry's ACFTREF table.
+    aliases: [aircraft type, equipment]
+    reference: https://registry.faa.gov/database/ReleasableAircraft.zip
+    properties:
+      code: {type: STRING, key: true, description: FAA MFR MDL CODE}
+      mfr: {type: STRING, aliases: [manufacturer]}
+      model: {type: STRING}
+      type_aircraft: {type: STRING, description: "FAA TYPE-ACFT decoded, e.g. Fixed wing multi engine"}
+      type_engine: {type: STRING, description: "FAA TYPE-ENG decoded, e.g. Turbo-fan"}
+      engines: {type: INTEGER}
+      seats: {type: INTEGER, description: FAA NO-SEATS (certificated seats, not the airline's cabin layout)}
+  Carrier:
+    label: Carrier
+    description: An airline, as an operating (reporting) carrier, a marketing carrier, or both.
+    aliases: [airline]
+    reference: https://www.transtats.bts.gov/Download_Lookup.asp?Y11x72=Y_haVdhR_PNeeVRef
+    properties:
+      code: {type: STRING, key: true, description: BTS unique carrier code (the IATA code for current carriers)}
+      name: {type: STRING, description: Carrier name from BTS L_UNIQUE_CARRIERS}
+  Bank:
+    label: Bank
+    description: >-
+      One departure wave of a marketing carrier at one of its hubs on one local date, with the arrivals that can feed
+      it (BLUEPRINT.md "Hub banks"). A possible-connection structure: BTS has no passenger data.
+    aliases: [connecting bank, wave, complex]
+    properties:
+      id: {type: STRING, key: true, pattern: '^[A-Z0-9]{2}:[A-Z0-9]{3}:\d{4}-\d{2}-\d{2}:\d{2}$', description: "<carrier>:<airport>:<local date>:<seq>"}
+      carrier: {type: STRING, must_exist: true, description: Marketing carrier code}
+      airport: {type: STRING, must_exist: true, description: Hub airport IATA code}
+      date: {type: DATE, must_exist: true, description: Local date at the hub}
+      seq: {type: INTEGER, must_exist: true, description: Wave number within the hub-day, from 1}
+      dep_first_utc: {type: LOCAL DATETIME, must_exist: true, description: First scheduled departure in the wave, UTC}
+      dep_last_utc: {type: LOCAL DATETIME, must_exist: true, description: Last scheduled departure in the wave, UTC}
+      departures: {type: INTEGER, must_exist: true}
+      arrivals: {type: INTEGER, must_exist: true, description: Arrivals assigned to this bank by the 30-150 min rule}
+  WeatherHour:
+    label: WeatherHour
+    description: >-
+      The METAR weather at one airport in one UTC clock hour (IEM ASOS archive), shared by every leg departing or
+      arriving in that hour. Worst of the hour's routine and special reports.
+    aliases: [METAR hour, airport weather]
+    reference: https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?help=
+    properties:
+      id: {type: STRING, key: true, pattern: '^[A-Z0-9]{3}:\d{4}-\d{2}-\d{2}T\d{2}$', description: "<iata>:<YYYY-MM-DDTHH> (UTC)"}
+      airport: {type: STRING, must_exist: true}
+      hour_utc: {type: LOCAL DATETIME, must_exist: true, description: Start of the UTC hour}
+      obs: {type: INTEGER, must_exist: true, description: Number of METAR reports in the hour}
+      vis_sm: {type: FLOAT, description: Lowest visibility, statute miles}
+      ceiling_ft: {type: INTEGER, description: Lowest BKN/OVC/VV layer, feet above ground; null if no ceiling}
+      wind_kt: {type: INTEGER, description: Highest sustained wind, knots}
+      gust_kt: {type: INTEGER, description: Highest gust, knots}
+      wx: {type: STRING, description: "Present-weather codes reported in the hour, e.g. '-RA BR', 'TSRA'"}
+      flight_cat: {type: STRING, one_of: [VFR, MVFR, IFR, LIFR], description: Worst FAA flight category of the hour}
+  ARTCC:
+    label: ARTCC
+    description: An FAA Air Route Traffic Control Center (en-route centre), e.g. ZDC Washington.
+    aliases: [center, en-route centre]
+    reference: https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/
+    properties:
+      code: {type: STRING, key: true, pattern: '^Z[A-Z]{2}$', description: FAA ARTCC identifier}
+      name: {type: STRING, description: ARTCC name from FAA NASR APT_BASE (ARTCC_NAME); empty if no graph airport names it}
+  Advisory:
+    label: Advisory
+    description: >-
+      One FAA ATCSCC traffic-management advisory: a ground stop (GS) or ground delay program (GDP) at an arrival
+      airport, a revision of one, or its cancellation (BLUEPRINT.md "FAA ground stops and ground delay programs").
+    aliases: [ground stop, ground delay program, GDP, GS, traffic management initiative, TMI]
+    reference: https://www.fly.faa.gov/adv/advADB
+    properties:
+      id: {type: STRING, key: true, pattern: '^\d{8}-\d{3}$', description: "<YYYYMMDD>-<NNN>: the advisory's UTC date and number"}
+      num: {type: INTEGER, must_exist: true, description: ATCSCC advisory number within the UTC day}
+      date: {type: DATE, must_exist: true, description: UTC date of the advisory}
+      type: {type: STRING, must_exist: true, one_of: [GS, GDP]}
+      action: {type: STRING, must_exist: true, one_of: [NEW, REVISION, CNX]}
+      ctl_element: {type: STRING, must_exist: true, description: Control element, the arrival airport's FAA code}
+      start_utc: {type: LOCAL DATETIME, must_exist: true, description: "GS: ground stop period start; GDP: arrivals-estimated-for start; CNX: cancel time"}
+      end_utc: {type: LOCAL DATETIME, must_exist: true, description: Effective end, truncated at the next revision's issue time or the cancellation}
+      planned_end_utc: {type: LOCAL DATETIME, must_exist: true, description: End as published}
+      issued_utc: {type: LOCAL DATETIME, must_exist: true, description: Signature time}
+      reason_category: {type: STRING, description: "IMPACTING CONDITION, first half, e.g. WEATHER, VOLUME, EQUIPMENT"}
+      reason_text: {type: STRING, description: "IMPACTING CONDITION, second half, e.g. THUNDERSTORMS, LOW CEILINGS"}
+      total_delay: {type: INTEGER, description: GS NEW TOTAL DELAYS, minutes}
+      max_delay: {type: INTEGER, description: Maximum delay, minutes}
+      avg_delay: {type: INTEGER, description: Average delay, minutes}
+      program_rate: {type: STRING, description: "GDP PROGRAM RATE, arrivals per hour, '/'-separated by hour"}
+      scope_raw: {type: STRING, description: Departure scope as published, with EXEMPT facilities appended}
+      scope_tier: {type: STRING, description: "Tier tag as published, e.g. 1stTier, ALL+CZY_AP (not resolved; the listed ARTCCs are the scope)"}
+      scope_nm: {type: INTEGER, description: GDP distance scope, nautical miles from the control airport}
+      scope_parsed: {type: BOOLEAN, must_exist: true, description: False when nothing in the scope resolved to an ARTCC or graph airport}
+  Decision:
+    label: Decision
+    description: >-
+      Derived, not source data: the verdict TailChain's why_late gives for one late (arrival >= 15 min) or cancelled
+      leg, written into the store it was computed from by tailchain/decisions.py (`tailchain decisions`), so a later
+      question can find what was decided before (the precedents MCP tool). Recomputable from the BTS legs: rerun the
+      statements named in queries (query_hash is their SHA-256) through mcp.decision_chain.
+    aliases: [verdict, decision trace, attribution]
+    properties:
+      id: {type: STRING, key: true, pattern: '^why:\d{4}-\d{2}-\d{2}:[A-Z0-9]{2}:\d+:[A-Z0-9]{3}$', description: "why:<leg id> of the asked leg"}
+      verdict:
+        type: STRING
+        must_exist: true
+        one_of: [controllable, not_controllable, untraceable]
+        description: The airline's own delay (carrier, or cancel code A), not the airline's (NAS, weather, security), or this data cannot tell
+      cause: {type: STRING, one_of: [carrier, NAS, weather, security, unknown], description: The root leg's cause by BTS's own codes; null when no root}
+      root_cause_min: {type: INTEGER, description: The root leg's own-cause minutes as BTS codes them; null for a cancellation or no root}
+      hops: {type: INTEGER, description: Flights back from the asked leg to the root, 0 for its own delay; null when no root}
+      span_min: {type: INTEGER, description: Scheduled minutes from the root's departure to the asked leg's arrival}
+      confidence: {type: STRING, must_exist: true, one_of: [high, medium, low]}
+      needs_judgment: {type: BOOLEAN, must_exist: true, description: The two root rules name different roots, or nothing can be traced}
+      rules_agree: {type: BOOLEAN, must_exist: true, description: The slack-aware root and the bts-codes-v1 root are the same leg}
+      qpp_agrees: {type: BOOLEAN, description: "The Cypher 25 quantified path pattern (queries/why_root_qpp.cypher) finds the same own-delay root; null for a cancellation root"}
+      end: {type: STRING, one_of: [no_link, inbound_cancelled, inbound_diverted, inbound_uncoded, absorbed_by_turn], description: Where an untraceable trace stops}
+      at: {type: LOCAL DATETIME, must_exist: true, description: "The asked leg's scheduled departure, UTC: precedents are the Decisions before it"}
+      method: {type: STRING, must_exist: true, description: How the verdict was computed}
+      queries: {type: STRING, must_exist: true, description: The statements that fetched the path and checked the root, space-separated}
+      query_hash: {type: STRING, must_exist: true, pattern: '^[0-9a-f]{64}$', description: SHA-256 of those files concatenated in order}
+      computed_at: {type: DATE, must_exist: true, description: The day the verdict was computed}
+      derived: {type: BOOLEAN, must_exist: true, description: Always true, TailChain's own conclusion, not a BTS field}
+  Event:
+    label: Event
+    description: >-
+      A disruption event (web replay only; no store under stores/ or bundles/ holds Event nodes).
+    properties:
+      id: {type: STRING, key: true}
+      name: {type: STRING}
+      kind: {type: STRING, description: e.g. weather, ATC}
+      start_utc: {type: LOCAL DATETIME}
+      end_utc: {type: LOCAL DATETIME}
+      center: {type: POINT}
+      radius_km: {type: FLOAT}
+      rule: {type: STRING, description: The selection rule that produced the event}
+relationships:
+  NEXT_ON_TAIL:
+    type: NEXT_ON_TAIL
+    description: >-
+      Same aircraft, the immediately following leg by scheduled departure, when prev.dest = next.origin and the
+      turn gap is between -30 and 1440 minutes. At most one outgoing and one incoming per leg.
+    aliases: [rotation, turn]
+    from: {node: Leg}
+    to: {node: Leg}
+    properties:
+      gap_min:
+        type: INTEGER
+        must_exist: true
+        description: Scheduled turn, next.sched_dep_utc - prev.sched_arr_utc, minutes
+  FROM:
+    type: FROM
+    description: The airport the leg departs from (exactly one per leg).
+    from: {node: Leg}
+    to: {node: Airport}
+  TO:
+    type: TO
+    description: The airport the leg arrives at (exactly one per leg).
+    from: {node: Leg}
+    to: {node: Airport}
+  FLOWN_BY:
+    type: FLOWN_BY
+    description: The aircraft that flew the leg (legs with a tail only).
+    from: {node: Leg}
+    to: {node: Aircraft}
+  OF_MODEL:
+    type: OF_MODEL
+    description: The aircraft's make and model (FAA registry MASTER -> ACFTREF), for registered tails.
+    from: {node: Aircraft}
+    to: {node: AircraftModel}
+  OPERATED_BY:
+    type: OPERATED_BY
+    description: The operating (BTS reporting) carrier, the same as Leg.carrier.
+    from: {node: Leg}
+    to: {node: Carrier}
+  MARKETED_BY:
+    type: MARKETED_BY
+    description: The carrier that sold the flight under its code (BTS Marketing Carrier file), e.g. a SkyWest leg sold as Delta.
+    aliases: [codeshare, sold as]
+    from: {node: Leg}
+    to: {node: Carrier}
+    properties:
+      flight: {type: INTEGER, must_exist: true, description: Marketing flight number}
+  DEPARTS_IN:
+    type: DEPARTS_IN
+    description: The hub bank (departure wave) the leg departs in.
+    from: {node: Leg}
+    to: {node: Bank}
+  ARRIVES_IN:
+    type: ARRIVES_IN
+    description: The hub bank the arriving leg can feed (first wave closing at least 30 min after arrival, starting within 150 min).
+    from: {node: Leg}
+    to: {node: Bank}
+  AT_HUB:
+    type: AT_HUB
+    description: The hub airport of the bank.
+    from: {node: Bank}
+    to: {node: Airport}
+  BANK_OF:
+    type: BANK_OF
+    description: The marketing carrier whose bank it is.
+    from: {node: Bank}
+    to: {node: Carrier}
+  HAS_WEATHER:
+    type: HAS_WEATHER
+    description: The airport's hourly weather.
+    from: {node: Airport}
+    to: {node: WeatherHour}
+  DEP_WEATHER:
+    type: DEP_WEATHER
+    description: Weather at the origin in the leg's scheduled departure hour (UTC).
+    from: {node: Leg}
+    to: {node: WeatherHour}
+  ARR_WEATHER:
+    type: ARR_WEATHER
+    description: Weather at the destination in the leg's scheduled arrival hour (UTC).
+    from: {node: Leg}
+    to: {node: WeatherHour}
+  IN_ARTCC:
+    type: IN_ARTCC
+    description: The ARTCC responsible for the airport (FAA NASR APT_BASE RESP_ARTCC_ID, cycle 2026-11-26).
+    from: {node: Airport}
+    to: {node: ARTCC}
+  TARGETS:
+    type: TARGETS
+    description: The advisory's control element, the arrival airport whose traffic it meters or stops.
+    from: {node: Advisory}
+    to: {node: Airport}
+  SCOPES_ARTCC:
+    type: SCOPES
+    description: An ARTCC whose departures to the control element the advisory covers.
+    from: {node: Advisory}
+    to: {node: ARTCC}
+  SCOPES_AIRPORT:
+    type: SCOPES
+    description: A departure airport the advisory covers, named in its scope or within its GDP distance scope.
+    from: {node: Advisory}
+    to: {node: Airport}
+  REVISES:
+    type: REVISES
+    description: The newer advisory replaces the older one of the same type and element that was in effect when it was issued.
+    from: {node: Advisory}
+    to: {node: Advisory}
+  CANCELS:
+    type: CANCELS
+    description: The CNX advisory ends the program's advisory in effect at its cancel time.
+    from: {node: Advisory}
+    to: {node: Advisory}
+  UNDER_ADVISORY:
+    type: UNDER_ADVISORY
+    description: >-
+      The leg ran under the program by the published rule: it arrives at the control element, its origin is in
+      scope, and its scheduled departure (GS) or arrival (GDP) is inside the effective window. An association, not
+      a measured cause.
+    from: {node: Leg}
+    to: {node: Advisory}
+    properties:
+      basis: {type: STRING, must_exist: true, one_of: [artcc, airport, distance], description: How the origin matched the scope}
+  WAITED_DURING:
+    type: WAITED_DURING
+    description: >-
+      Descriptive only, not used by any pre-registered study: the leg was still on the ground at its origin while a
+      ground stop to its destination was in force (origin in scope, scheduled before the stop's effective end,
+      actually departed after its start). Defined after looking at the hero case (BLUEPRINT.md).
+    from: {node: Leg}
+    to: {node: Advisory}
+    properties:
+      overlap_min: {type: INTEGER, must_exist: true, description: "Minutes of [max(sched_dep, start), min(dep, end)], > 0"}
+  ABOUT:
+    type: ABOUT
+    description: The leg a Decision decides (exactly one per Decision; derived, tailchain/decisions.py).
+    from: {node: Decision}
+    to: {node: Leg}
+  ROOTED_AT:
+    type: ROOTED_AT
+    description: The leg where the decided delay started (the asked leg itself for its own delay); none when the trace finds no root.
+    from: {node: Decision}
+    to: {node: Leg}
+  VIA:
+    type: VIA
+    description: Each inherited leg the delay passed through between the root and the asked leg.
+    from: {node: Decision}
+    to: {node: Leg}
+    properties:
+      hops: {type: INTEGER, must_exist: true, description: Flights back from the asked leg}
+  CITES:
+    type: CITES
+    description: >-
+      An FAA ground stop in force while the Decision's root leg waited at its origin (the root's WAITED_DURING): cited as
+      evidence by the published rule, an association, not a measured cause.
+    from: {node: Decision}
+    to: {node: Advisory}
+    properties:
+      overlap_min: {type: INTEGER, must_exist: true, description: The root leg's WAITED_DURING overlap, minutes}
+  AFFECTS:
+    type: AFFECTS
+    description: An airport inside a disruption event's radius (web replay only).
+    from: {node: Event}
+    to: {node: Airport}
+extensions:
+  custom:
+    data: >-
+      BTS On-Time Reporting and Marketing Carrier On-Time Performance, BTS L_UNIQUE_CARRIERS (public domain), FAA
+      aircraft registry, ATCSCC advisories and NASR (public domain), IEM ASOS
+      (public domain), OurAirports (public domain), mwgg/Airports (MIT)
+    schema_contract: BLUEPRINT.md

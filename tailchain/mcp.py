@@ -267,6 +267,8 @@ from tailchain import search as _search_mod  # noqa: E402
 TOOLS.append(_search_mod.TOOL)
 from tailchain import counterfactual as _cf  # noqa: E402  (what_if_on_time: a rolled-back Relate what-if)
 TOOLS.append(_cf.MCP_TOOL)
+from tailchain import live as _live  # noqa: E402  (knock_on_alerts: the live watcher's alerts at an instant, read-only)
+TOOLS.append(_live.MCP_TOOL)
 STRUCTURED = "2025-06-18"  # first revision with structuredContent and outputSchema
 INSTRUCTIONS = ("TailChain answers why a past US flight (BTS On-Time data) was late, and whether it was the airline's own "
                 "delay, by walking the aircraft's earlier legs (NEXT_ON_TAIL). Start with why_late (leg_id, or flight + "
@@ -622,6 +624,7 @@ HANDLERS["search_context"] = lambda db, args: _search_mod.mcp_handler(db, args)
 from tailchain.ledger_mcp import HANDLERS as _LEDGER_HANDLERS  # noqa: E402
 HANDLERS.update(_LEDGER_HANDLERS)
 HANDLERS["what_if_on_time"] = _cf.mcp_handler
+HANDLERS["knock_on_alerts"] = _live.mcp_handler
 
 
 def _tools_for(protocol):               # tools/list: outputSchema only from 2025-06-18 on; write tools only with memory
