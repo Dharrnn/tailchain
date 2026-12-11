@@ -1,0 +1,9 @@
+node_modules/
+.venv/
+data/raw/
+stores/
+*.rl
+!bundles/demo.rl
+__pycache__/
+.DS_Store
+data/derived/legs_*.jsonl
