@@ -127,6 +127,12 @@ Decided before why:2026-09-21:OH:5376:DCA (not_controllable): 126 rooted at RDU 
 | `classify`, statement timeout | the page's Cypher box runs only reads |
 | Transactions | `record_decision` writes an agent's answer into its own store, all or nothing |
 | `relate serve --mcp stdio --read-only` | Relate's own MCP (`read_cypher`, `get_schema`) on the same file, next to TailChain's tools |
+| Full-text index + Cypher 25 `SEARCH` | `search`: FAA programs by words, then the flights that waited and the verdicts that cite them, one statement |
+| Vector index + Cypher 25 `SEARCH` | `similar`: each Decision's 12-dimension delay fingerprint; the nearest cases, then their roots and verdicts, one statement |
+| Explicit transactions, rollback | `whatif`: re-simulates the aircraft's later legs in a transaction, then rolls back (store verified unchanged) |
+| Directory store, `--read-only=live` | `replay` writes a day commit by commit; `watch` follows it live and raises knock-on alerts |
+| Ontology preview | `ontology apply`: 217 constraints on a copy; the far-end plan goes from 142,520 to 2 db hits |
+| OPFS in the browser | the demo graph is kept in the tab's storage; Your trips is a private Relate store per traveller |
 | `relate clone` | compacts the bundle after the build; turns one flight's claim into its own `.rl` file |
 | Signed releases | `judge.sh` verifies the 1.6.0 release signature before installing anything |
 
@@ -180,6 +186,21 @@ Decided before why:2026-09-21:OH:5376:DCA (not_controllable): 126 rooted at RDU 
   not connect to at Washington and Philadelphia"), a blast-radius map and a 19-23 Sep event replay under "Under the
   hood", and **Your trips**: a private Relate store in your browser (OPFS) with Undo and a claim export. The demo graph
   is kept in OPFS, so a return visit opens it read-only without a download.
+- **Delays like this one: vector search** (`./tailchain.sh similar OH5376 --date 2026-09-21`, MCP `similar_delays`).
+  Each Decision carries a 12-dimension delay fingerprint (delay size, root-cause shares, hops back, turn slack, FAA
+  program, cancellation, time of day; fixed scaling, no model) in a Relate vector index. One Cypher 25 statement finds
+  the nearest cases, then walks to each one's root and verdict: OH5376's neighbours are air-traffic chains 3 flights
+  back, DL1018's are the airline's own delays 2 flights back.
+- **What the airline commits to.** For a delay traced to the airline itself, the agent's answer quotes what the US DOT
+  Airline Customer Service Dashboard lists for the airline that sold the flight ("Commitments for Controllable
+  Delays", page updated 10 Dec 2024; `data/dot_commitments.json`). DL1018 left 6 h 25 min late, past the dashboard's
+  3-hour line for Delta's meal commitment. TailChain quotes the table; it never says what a passenger is owed.
+- **All nine months, verified.** `./tailchain.sh fetch --months 2026-01..2026-09` downloads the BTS files (about
+  550 MB) and checks each against `data/sources.lock.json`: all 18 match their pinned SHA-256s. Live sources whose
+  snapshot has moved on since the lock (OurAirports, IEM) are reported as mismatches, never silently accepted.
+  `PYTHONPATH=. .venv/bin/python -m tailchain.month_validation` then reproduces all 17 checked cells of the design's
+  per-month table for every month (5,298,995 legs; [`docs/month-validation.md`](docs/month-validation.md)). The
+  committed graph holds the demo days; month stores build locally.
 - **Is the carry rule right?** When it says an inbound aircraft passes 15+ minutes into the next flight, that flight
   leaves 15+ minutes late 93.4% of the time, against 58.0% for "the inbound was late" (F1 0.648 vs 0.584 over 66,435
   legs; descriptive, after the fact: [`docs/backtest.md`](docs/backtest.md)).
@@ -223,9 +244,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 Then open `http://127.0.0.1:8000/web/?flight=OH5376&date=2026-09-21`. If port 8000 is taken, use another, for example
 8080. The answer paints at once from precomputed rows; the live graph is ready in about 20 s.
 
-**Agents.** `demo/mcp.json` starts two MCP servers on the same file: `tailchain` (nine read-only domain tools:
-`why_late`, `precedents`, `search_context`, `what_if_on_time`, `knock_on_alerts`, `blast_radius`, `flight_lookup`,
-`origins_at`, `worst_root`) and `relate` (Relate's own `read_cypher` and `get_schema`). With `--memory DIR`, TailChain's server adds `record_decision`, which writes an
+**Agents.** `demo/mcp.json` starts two MCP servers on the same file: `tailchain` (ten read-only domain tools:
+`why_late`, `precedents`, `search_context`, `similar_delays`, `what_if_on_time`, `knock_on_alerts`, `blast_radius`,
+`flight_lookup`, `origins_at`, `worst_root`) and `relate` (Relate's own `read_cypher` and `get_schema`). With `--memory DIR`, TailChain's server adds `record_decision`, which writes an
 agent's answer into its own private Relate store, never the public data.
 
 ```bash
