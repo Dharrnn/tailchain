@@ -188,6 +188,8 @@ def main(argv=None):
     d.add_argument("--computed-at")
     d.set_defaults(fn=cmd_decisions)
 
+    from tailchain import search
+    search.register(sub, common)
     try:
         from tailchain import commands
         commands.register(sub, common)

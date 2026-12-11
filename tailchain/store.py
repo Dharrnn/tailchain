@@ -86,6 +86,7 @@ def write_store(path: Path, *, legs, airports, links, carriers, marketed, banks=
         write_faa(cur, faa)
     if weather:
         write_weather(cur, weather)
+    write_search_text(cur)
     conn.commit()
     counts = store_counts(cur)
     conn.close()
@@ -130,6 +131,23 @@ def write_weather(cur, w):
         ("arr_weather", "MATCH (l:Leg {id: r[0]}) MATCH (h:WeatherHour {id: r[1]}) CREATE (l)-[:ARR_WEATHER]->(h)"),
     ):
         _batched(cur, "UNWIND $rows AS r " + q, w.get(key) or [])
+
+
+TYPE_NAME = {"GS": "ground stop", "GDP": "ground delay program"}
+
+
+def write_search_text(cur):
+    """A `text` property and a FULLTEXT index on Airport and Advisory, for Cypher 25 SEARCH (queries/search_*.cypher).
+    Advisory text = program type, control airport name and city, and the FAA reason, e.g.
+    'ground stop DCA Ronald Reagan Washington National Airport Washington DC VOLUME'."""
+    cur.execute("""MATCH (a:Airport)
+        SET a.text = a.iata + ' ' + coalesce(a.name, '') + ' ' + coalesce(a.city, '') + ' ' + coalesce(a.state, '')""")
+    cur.execute("""MATCH (x:Advisory) OPTIONAL MATCH (a:Airport {iata: x.ctl_element})
+        SET x.text = CASE x.type WHEN 'GS' THEN 'ground stop' WHEN 'GDP' THEN 'ground delay program' ELSE x.type END
+            + ' ' + x.ctl_element + ' ' + coalesce(a.name, '') + ' ' + coalesce(a.city, '') + ' '
+            + coalesce(x.reason_category, '') + ' ' + coalesce(x.reason_text, '') + ' ' + coalesce(x.action, '')""")
+    cur.execute("CREATE FULLTEXT INDEX airport_text IF NOT EXISTS FOR (a:Airport) ON EACH [a.text]")
+    cur.execute("CREATE FULLTEXT INDEX advisory_text IF NOT EXISTS FOR (x:Advisory) ON EACH [x.text]")
 
 
 def store_counts(cur):

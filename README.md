@@ -1,5 +1,7 @@
 # TailChain: blame follows the plane
 
+[![CI](https://github.com/Dharrnn/tailchain/actions/workflows/ci.yml/badge.svg)](https://github.com/Dharrnn/tailchain/actions/workflows/ci.yml)
+
 Your flight was late and the airline said "late aircraft". TailChain follows the plane back through a Relate graph
 and tells you, or your AI agent, whose delay it really was.
 
@@ -9,8 +11,8 @@ and tells you, or your AI agent, whose delay it really was.
 
 ![Two flights, the same official reason, opposite answers](video/poster.png)
 
-**Demo video (1:49):** [`video/tailchain-demo.mp4`](video/tailchain-demo.mp4). **Try it in one command:**
-`./judge.sh`.
+**Live demo:** **[dharrnn.github.io/tailchain](https://dharrnn.github.io/tailchain/)**: Relate 1.6.0 WASM answers in your browser, no install, no server, no keys.
+**Demo video (1:49):** [`video/tailchain-demo.mp4`](video/tailchain-demo.mp4). **Run it locally in one command:** `./judge.sh`.
 
 ## Use case
 
