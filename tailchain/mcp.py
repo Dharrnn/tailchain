@@ -265,6 +265,8 @@ TOOLS[0]["outputSchema"] = {"type": "object", "required": [
 TOOLS = [t for t in TOOLS if t["name"] != "at_risk"]
 from tailchain import search as _search_mod  # noqa: E402
 TOOLS.append(_search_mod.TOOL)
+from tailchain import similar as _similar_mod  # noqa: E402
+TOOLS.append(_similar_mod.TOOL)
 from tailchain import counterfactual as _cf  # noqa: E402  (what_if_on_time: a rolled-back Relate what-if)
 TOOLS.append(_cf.MCP_TOOL)
 from tailchain import live as _live  # noqa: E402  (knock_on_alerts: the live watcher's alerts at an instant, read-only)
@@ -459,6 +461,10 @@ def _why(db, args):
                        "rows_truncated": len(path) > MAX_ROWS}
     if marketed:
         out["marketed_as"] = {k: marketed[k] for k in ("flight", "operated_as", "leg_id")}
+    from tailchain import commitments
+    dot = commitments.for_answer(db, ans)  # controllable answers only: what DOT's dashboard lists for that airline
+    if dot:
+        out["dot_commitments"] = dot
     return out
 
 
@@ -621,6 +627,7 @@ def _record(db, args):
 HANDLERS = {"why_late": _why, "blast_radius": _blast, "flight_lookup": _lookup,
             "origins_at": _origins, "worst_root": _worst, "precedents": _precedents, "record_decision": _record}
 HANDLERS["search_context"] = lambda db, args: _search_mod.mcp_handler(db, args)
+HANDLERS["similar_delays"] = _similar_mod.mcp_handler
 from tailchain.ledger_mcp import HANDLERS as _LEDGER_HANDLERS  # noqa: E402
 HANDLERS.update(_LEDGER_HANDLERS)
 HANDLERS["what_if_on_time"] = _cf.mcp_handler

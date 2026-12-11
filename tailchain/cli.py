@@ -200,6 +200,8 @@ def main(argv=None):
 
     from tailchain import search
     search.register(sub, common)
+    from tailchain import similar
+    similar.register(sub, common)
     try:
         from tailchain import commands
         commands.register(sub, common)

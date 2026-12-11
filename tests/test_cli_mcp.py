@@ -87,7 +87,7 @@ class McpTests(unittest.TestCase):
         self.assertEqual(out[0]["result"]["serverInfo"], {"name": "tailchain", "version": "0.1.0"})
         tools = out[1]["result"]["tools"]
         self.assertEqual([t["name"] for t in tools], ["why_late", "blast_radius", "flight_lookup",
-                                                      "origins_at", "worst_root", "precedents", "search_context", "what_if_on_time",
+                                                      "origins_at", "worst_root", "precedents", "search_context", "similar_delays", "what_if_on_time",
                                                       "knock_on_alerts"])
         self.assertTrue(all(t["annotations"] == {"readOnlyHint": True} for t in tools))
         self.assertTrue(all("outputSchema" not in t for t in tools))  # below 2025-06-18
@@ -181,7 +181,7 @@ class McpTests(unittest.TestCase):
                                   call(4, "record_decision", {"leg_id": "2026-09-21:OH:5376:DCA"}),
                                   call(5, "precedents", {"leg_id": "2026-09-21:OH:5376:DCA"})], "--memory", mem)
             self.assertEqual(out[1]["result"]["tools"][-1]["name"], "record_decision")
-            self.assertEqual(len(out[1]["result"]["tools"]), 10)
+            self.assertEqual(len(out[1]["result"]["tools"]), 11)
             a, b = (json.loads(out[i]["result"]["content"][0]["text"]) for i in (2, 3))
             self.assertEqual((a["seq"], b["seq"]), (1, 2))
             self.assertEqual(a["decision_id"], "why:2026-09-21:OH:5376:DCA@agent")

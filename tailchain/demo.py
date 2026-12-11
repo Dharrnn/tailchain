@@ -80,6 +80,8 @@ def main(out="bundles/demo.rl", computed_at="2026-12-10"):
     print(json.dumps(counts, indent=1))
     from tailchain import decisions
     print(decisions.run(out, computed_at))
+    from tailchain import similar
+    similar.add_fingerprints(str(out))  # 12-dim delay fingerprints + VECTOR INDEX decision_fp
     compact(Path(out))
     import os
     os.replace(out, final)
