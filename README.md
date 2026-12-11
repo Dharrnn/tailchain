@@ -167,7 +167,9 @@ agent's answer into its own private Relate store, never the public data.
 claude --mcp-config demo/mcp.json
 ```
 
-Two real, unedited Claude runs are in [`demo/agent-runs/`](demo/agent-runs/). To teach a coding agent this project,
+**Does the graph make the agent more reliable? Measured.** On 24 late flights that BTS codes "late aircraft", Claude Sonnet answered "was it the airline's own delay?" correctly **24 of 24** times with TailChain's graph tools, against **13 of 24** with only the flight's own record (what a flight-status API gives); 11 of its 13 misses were "cannot tell" on flights the graph could trace. Gold is the independent BTS-codes rule (`bts-codes-v1`), n = 24, one run each, $0.92 in total. Method, limits and every transcript: [`docs/agent-eval.md`](docs/agent-eval.md); to re-grade from the saved transcripts without a key, run `PYTHONPATH=. .venv/bin/python -m tailchain.agent_eval grade`.
+
+Real, unedited Claude runs are in [`demo/agent-runs/`](demo/agent-runs/). To teach a coding agent this project,
 copy the skill: `mkdir -p ~/.claude/skills && cp -r skills/tailchain ~/.claude/skills/`. Relate's own skill
 installs with `tools/relate skill install`.
 
@@ -181,7 +183,7 @@ PYTHONPATH=. .venv/bin/python -m unittest discover -s tests
 npm test
 ```
 
-The Python suite has 80 tests. The node suite has 36 (no `npm install` needed: it uses the vendored WASM); it holds
+The Python suite has 94 tests. The node suite has 36 (no `npm install` needed: it uses the vendored WASM); it holds
 the browser's answers to the Python answers field by field. One rail test needs the raw Digitraffic week and skips
 without it.
 
@@ -223,8 +225,8 @@ example. Licences and attributions: [`DATA_LICENSES.md`](DATA_LICENSES.md).
 | Criterion (points) | Where to see it |
 |---|---|
 | Relate and connected context (30) | the walk and the QPP on `NEXT_ON_TAIL`; FAA programs, weather and hub banks linked to each leg; the judgment ledger and `precedents`; the page running Relate WASM; two MCP servers on one file |
-| Functionality and completeness (25) | CLI, MCP server and page give the same answer word for word; `judge.sh`; 80 Python and 36 node tests |
-| Usefulness (20) | same official reason, opposite answers; 203 three-hour delays behind "late aircraft" traced to the airline's own delay; a traveller can ask by ticket number |
+| Functionality and completeness (25) | CLI, MCP server and page give the same answer word for word; `judge.sh`; 94 Python and 36 node tests |
+| Usefulness (20) | same official reason, opposite answers; 203 three-hour delays behind "late aircraft" traced to the airline's own delay; a traveller can ask by ticket number; agents answer 24/24 with the graph vs 13/24 without |
 | Documentation and reproducibility (15) | this README; every answer ends with a `verify` command; signed pins; real data with licences |
 | Creativity (10) | delay blame as a graph walk; the same Cypher on Finnish trains; agents citing earlier judgments |
 

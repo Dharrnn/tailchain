@@ -15,16 +15,17 @@ QUERIES = " ".join(QUERY_FILES)
 BATCH = 5000
 
 NODE = """UNWIND $rows AS r MATCH (l:Leg {id: r.leg})
-CREATE (d:Decision {id: 'why:' + r.leg, verdict: r.verdict, cause: r.cause, root_cause_min: r.root_cause_min,
-                    hops: r.hops, span_min: r.span_min, confidence: r.confidence, needs_judgment: r.needs_judgment,
-                    rules_agree: r.rules_agree, qpp_agrees: r.qpp_agrees, end: r.end, at: l.sched_dep_utc,
-                    method: $method, queries: $queries, query_hash: $query_hash, computed_at: date($computed_at),
-                    derived: true})
-CREATE (d)-[:ABOUT]->(l)"""
-ROOTED = "UNWIND $rows AS r MATCH (d:Decision {id: 'why:' + r[0]}), (l:Leg {id: r[1]}) CREATE (d)-[:ROOTED_AT]->(l)"
-VIA = "UNWIND $rows AS r MATCH (d:Decision {id: 'why:' + r[0]}), (l:Leg {id: r[1]}) CREATE (d)-[:VIA {hops: r[2]}]->(l)"
+MERGE (d:Decision {id: 'why:' + r.leg})
+SET d.verdict = r.verdict, d.cause = r.cause, d.root_cause_min = r.root_cause_min, d.hops = r.hops,
+    d.span_min = r.span_min, d.confidence = r.confidence, d.needs_judgment = r.needs_judgment,
+    d.rules_agree = r.rules_agree, d.qpp_agrees = r.qpp_agrees, d.end = r.end, d.at = l.sched_dep_utc,
+    d.method = $method, d.queries = $queries, d.query_hash = $query_hash, d.computed_at = date($computed_at),
+    d.derived = true
+MERGE (d)-[:ABOUT]->(l)"""
+ROOTED = "UNWIND $rows AS r MATCH (d:Decision {id: 'why:' + r[0]}), (l:Leg {id: r[1]}) MERGE (d)-[:ROOTED_AT]->(l)"
+VIA = "UNWIND $rows AS r MATCH (d:Decision {id: 'why:' + r[0]}), (l:Leg {id: r[1]}) MERGE (d)-[:VIA {hops: r[2]}]->(l)"
 CITES = """UNWIND $rows AS r MATCH (d:Decision {id: 'why:' + r[0]}), (x:Advisory {id: r[1]})
-CREATE (d)-[:CITES {overlap_min: r[2]}]->(x)"""
+MERGE (d)-[:CITES {overlap_min: r[2]}]->(x)"""
 WAITS = """UNWIND $roots AS rid MATCH (l:Leg {id: rid})-[w:WAITED_DURING]->(x:Advisory)
 RETURN l.id AS leg, x.id AS advisory, w.overlap_min AS overlap_min ORDER BY leg, advisory"""
 
