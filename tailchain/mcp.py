@@ -566,8 +566,10 @@ def _precedents(db, args):
 
 def _record(db, args):
     from tailchain import memory as mem
-    return mem.record(db, _session["memory"], _leg_of(db, args), str(args.get("by") or "agent"), args.get("trip"),
-                      _why, args)
+    leg = _leg_of(db, args)
+    if not graph.why(db, leg)["found"]:  # never write a Decision about a leg that is not in the public store
+        raise ToolError({"error": f"record_decision: no leg {leg} in this store; nothing was written"})
+    return mem.record(db, _session["memory"], leg, str(args.get("by") or "agent"), args.get("trip"), _why, args)
 
 
 HANDLERS = {"why_late": _why, "blast_radius": _blast, "flight_lookup": _lookup,
@@ -591,6 +593,8 @@ def handle(msg, db=None):
     req_id, method, params = msg.get("id"), msg.get("method"), msg.get("params") or {}
     if req_id is None:  # notification (e.g. notifications/initialized): never answered
         return None
+    if not isinstance(params, dict):
+        return _error(req_id, -32602, "invalid params: params must be an object")
     if method == "initialize":
         asked = params.get("protocolVersion")
         _session["protocol"] = asked if asked in PROTOCOLS else PROTOCOL
@@ -602,6 +606,8 @@ def handle(msg, db=None):
         return _result(req_id, {"tools": _tools_for(_session["protocol"])})
     if method == "tools/call":
         name, args = params.get("name"), params.get("arguments") or {}
+        if not isinstance(name, str):
+            return _error(req_id, -32602, "invalid params: name must be a string")
         fn = HANDLERS.get(name)
         if fn is None or (name in {t["name"] for t in WRITE_TOOLS} and not _session.get("memory")):
             return _error(req_id, -32602, f"unknown tool {name}" + (": it writes, so it is listed only when the server "

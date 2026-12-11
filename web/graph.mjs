@@ -10,8 +10,9 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 
 export function drawGraph(host, insp, { res, d, W, aircraft, advisory, tone }) {
   const path = res.path;
-  const k = d.root ? d.root.hops_back : (path.length > 1 ? 1 : 0);
-  const stopAt = Math.min(path.length - 1, k + 1);           // one leg beyond the root: where the walk stopped
+  const k = d.root ? d.root.hops_back : 0;
+  // one leg beyond the root (where the walk stopped); with no root, the inbound where the trace ends
+  const stopAt = Math.min(path.length - 1, k + 1);
   const legs = path.slice(0, stopAt + 1).reverse();          // oldest first
   const width = Math.max(320, Math.round(host.clientWidth || 900));
   const GAP = 120;
@@ -38,7 +39,7 @@ export function drawGraph(host, insp, { res, d, W, aircraft, advisory, tone }) {
     const stops = roleOf(u) === 'stop';
     edges.push({ from: u.leg_id, to: b.leg_id, type: 'NEXT_ON_TAIL', hot: !stops,
       label: 'NEXT_ON_TAIL', turn: `${u.turn_gap_min} min turn`,
-      sub: u.passed_min == null ? '' : stops ? `${u.passed_min} passed: walk stops` : `${u.passed_min} min passed on` });
+      sub: u.passed_min == null ? '' : stops ? `${u.passed_min} passed: ${d.root ? 'walk stops' : 'trace ends'}` : `${u.passed_min} min passed on` });
   }
   const rootNode = nodes.find((n) => n.role === 'root') ?? nodes.find((n) => n.role === 'asked');
   const ctx = [];
@@ -65,7 +66,7 @@ export function drawGraph(host, insp, { res, d, W, aircraft, advisory, tone }) {
       edges.push({ from: rootNode.id, to: 'adv', type: 'WAITED_DURING', hot: 'adv', label: advisory.overlap > 0 ? `WAITED_DURING {overlap_min: ${advisory.overlap}}` : 'in force while it waited' });
     }
   }
-  const H = narrow ? Math.max(...nodes.map((n) => n.y + n.h)) + 30 : 380;
+  const H = Math.max(...nodes.map((n) => n.y + n.h)) + (narrow ? 30 : 24);
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', `0 0 ${width} ${H}`);
@@ -135,7 +136,7 @@ export function drawGraph(host, insp, { res, d, W, aircraft, advisory, tone }) {
         fill: n.role === 'root' ? rc : n.role === 'stop' ? '#a1a1aa' : '#111113' }, grp);
       t3.textContent = n.l3;
     }
-    const tag = n.role === 'root' ? 'ROOT' : n.role === 'asked' ? 'ASKED' : n.role === 'stop' ? 'WALK STOPS' : '';
+    const tag = n.role === 'root' ? 'ROOT' : n.role === 'asked' ? 'ASKED' : n.role === 'stop' ? (d.root ? 'WALK STOPS' : 'TRACE ENDS') : '';
     if (tag) {
       const tt = g('text', { x: n.x + 12, y: n.y + n.h - 8, 'font-size': 9.5, 'letter-spacing': '0.08em', 'font-weight': 700, fill: n.role === 'root' ? rc : '#71717a', 'font-family': 'system-ui, sans-serif' }, grp);
       tt.textContent = tag;

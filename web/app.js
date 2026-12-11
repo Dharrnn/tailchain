@@ -391,13 +391,13 @@ async function openSheet() {
     const el = body.querySelector(`#qb-${i} .qb-in`);
     try {
       const [{ text }, r] = await Promise.all([call('text', { name }), q(name, params)]);
-      el.innerHTML = `<pre class="code">${highlight(text.trimEnd())}</pre>
+      el.innerHTML = `<p class="prof">PROFILE: measuring…</p>
         <p class="kv">Parameters: <code>${esc(showParams(params))}</code></p>
-        <details class="rows"><summary>Rows (${r.rows.length})</summary>${rowsTable(r.rows)}</details>
-        <p class="prof">PROFILE: measuring…</p>`;
+        <pre class="code">${highlight(text.trimEnd())}</pre>
+        <details class="rows"><summary>Rows (${r.rows.length})</summary>${rowsTable(r.rows)}</details>`;
       const p = await call('profile', { name, params, runs: 5 });
       el.querySelector('.prof').innerHTML = `Median of ${p.runs.length} PROFILE runs: <b>${p.ms.toFixed(2)} ms</b> in the engine, ${p.rows} row${p.rows === 1 ? '' : 's'} (Relate 1.6.0 WASM, this browser).`;
-      if (p.plan) el.insertAdjacentHTML('beforeend', `<details class="plan"><summary>The plan</summary><pre class="code">${esc(p.plan.join('\n'))}</pre></details>`);
+      if (p.plan) el.querySelector('.rows').insertAdjacentHTML('afterend', `<details class="plan"><summary>The PROFILE plan</summary><pre class="code">${esc(p.plan.join('\n'))}</pre></details>`);
     } catch (err) {
       el.innerHTML = `<p class="kv">${esc(err.message)}</p>`;
     }
@@ -412,10 +412,10 @@ async function openSheet() {
     const verdict = agree === null ? `Not covered: the root ${resRoot.leg_id} is a cancellation, which this query does not walk to.`
       : agree ? `It names the same root as the page’s rule: ${got ?? 'no upstream root (none on both sides)'}.`
         : `It names ${got ?? 'no root'}; the page’s rule names ${resRoot?.leg_id ?? 'no root'}.`;
-    el.innerHTML = `<p class="prof"><b>${esc(verdict)}</b></p><pre class="code">${highlight(text.trimEnd())}</pre>
-      <p class="kv">Parameters: <code>${esc(showParams(params))}</code></p><p class="prof">PROFILE: measuring…</p>`;
+    el.innerHTML = `<p class="prof"><b>${esc(verdict)}</b></p><p class="prof qp">PROFILE: measuring…</p>
+      <p class="kv">Parameters: <code>${esc(showParams(params))}</code></p><pre class="code">${highlight(text.trimEnd())}</pre>`;
     const p = await call('profile', { name: 'why_root_qpp', params, runs: 5 });
-    el.querySelector('.prof:last-child').innerHTML = `Median of ${p.runs.length} PROFILE runs: <b>${p.ms.toFixed(2)} ms</b> in the engine, ${p.rows} row${p.rows === 1 ? '' : 's'} (Relate 1.6.0 WASM, this browser).`;
+    el.querySelector('.qp').innerHTML = `Median of ${p.runs.length} PROFILE runs: <b>${p.ms.toFixed(2)} ms</b> in the engine, ${p.rows} row${p.rows === 1 ? '' : 's'} (Relate 1.6.0 WASM, this browser).`;
   } catch (err) {
     el.innerHTML = `<p class="kv">${esc(err.message)}</p>`;
   }

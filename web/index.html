@@ -6,7 +6,7 @@
 <title>TailChain: blame follows the plane</title>
 <meta name="description" content="40% of US flight-delay minutes have one official reason: the plane arrived late. TailChain follows the plane back through a Relate graph, running in your browser, to the flight where the delay started, and says whether it was the airline.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111113'/%3E%3Ccircle cx='9' cy='20' r='3.2' fill='%23b45309'/%3E%3Ccircle cx='23' cy='12' r='3.2' fill='%23fff'/%3E%3Cpath d='M11.5 18.3 20.5 13.7' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="first.css?v=4">
+<link rel="stylesheet" href="first.css?v=6">
 </head>
 <body data-sec="why">
 <a class="skip" href="#why">Skip to the content</a>
@@ -34,12 +34,12 @@
     </div>
     <div class="pair" id="pair" aria-label="The two flights of the story">
       <button type="button" class="pcard outside" data-f="OH5376" data-d="2026-09-21" aria-pressed="false">
-        <div class="pf">OH5376 · 21 Sep</div><div class="pr">Washington → Grand Rapids, +140 min</div>
+        <div class="pf">OH5376 · 21 Sep · arrived +140 min</div><div class="pr">Washington → Grand Rapids</div>
         <div class="pofficial">Officially: <s>the plane arrived late</s></div>
         <div class="pv">Not the airline.</div><div class="pw">Air traffic at Raleigh, three flights back.</div>
       </button>
       <button type="button" class="pcard airline" data-f="DL1018" data-d="2026-09-20" aria-pressed="false">
-        <div class="pf">DL1018 · 20 Sep</div><div class="pr">Fort Lauderdale → Raleigh, +377 min</div>
+        <div class="pf">DL1018 · 20 Sep · arrived +377 min</div><div class="pr">Fort Lauderdale → Raleigh</div>
         <div class="pofficial">Officially: <s>the plane arrived late</s></div>
         <div class="pv">The airline.</div><div class="pw">Its own delay at Tampa, two flights back.</div>
       </button>
@@ -143,7 +143,7 @@
 
 <script type="module">
 // A static server sends no Cache-Control, so a browser may reuse older modules: revalidate them, then import.
-const files = ['app.js', 'graph.mjs', 'lib/decision.mjs', 'lib/answer.mjs', 'lib/cypher.mjs', 'lib/gather.mjs'];
+const files = ['worker.js', 'lib/engine.mjs', 'app.js', 'graph.mjs', 'lib/decision.mjs', 'lib/answer.mjs', 'lib/cypher.mjs', 'lib/gather.mjs'];
 await Promise.all(files.map((f) => fetch(f, { cache: 'no-cache' }).catch(() => {})));
 await import('./app.js');
 </script>

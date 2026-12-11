@@ -190,3 +190,30 @@ class McpTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReviewRegressionTests(unittest.TestCase):
+    """Fixes from the pre-release code review."""
+
+    def test_claim_refuses_committed_bundle(self):
+        before = (ROOT / "bundles" / "demo.rl").stat().st_size
+        p = tc("claim", "--flight", "OH5376", "--date", "2026-09-21", "--out", "bundles/demo.rl")
+        self.assertNotEqual(p.returncode, 0)
+        self.assertEqual((ROOT / "bundles" / "demo.rl").stat().st_size, before)
+
+    def test_malformed_params_do_not_kill_the_server(self):
+        out, p = mcp_session([{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": ["x"]},
+                              {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": ["a"]}},
+                              {"jsonrpc": "2.0", "id": 3, "method": "ping"}])
+        self.assertEqual(out[0]["error"]["code"], -32602)
+        self.assertEqual(out[1]["error"]["code"], -32602)
+        self.assertEqual(out[2]["result"], {})  # still alive
+
+    def test_record_decision_refuses_unknown_leg(self):
+        with tempfile.TemporaryDirectory() as d:
+            mem = str(Path(d) / "mem")
+            out, _ = mcp_session([init(), call(2, "record_decision", {"leg_id": "2026-09-21:ZZ:1:AAA"})],
+                                 "--memory", mem)
+            self.assertTrue(out[1]["result"]["isError"])
+            self.assertIn("nothing was written", out[1]["result"]["content"][0]["text"])
+            self.assertFalse(Path(mem).exists())

@@ -126,6 +126,9 @@ def cmd_claim(args):
     flight = f"{why['path'][0]['carrier']}{why['path'][0]['flight']}"
     trip = f"claim-{flight}-{leg_id[:10]}"
     out = Path(args.out)
+    memory.check_dir(out)  # never write over a public store (bundles/, stores/days/, stores/*.rl)
+    if out.resolve() == Path(db.full_path).resolve():
+        raise SystemExit(f"claim --out {out}: refusing to overwrite the store being read")
     out.parent.mkdir(parents=True, exist_ok=True)
     if out.exists():
         out.unlink()
