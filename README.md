@@ -164,6 +164,17 @@ Decided before why:2026-09-21:OH:5376:DCA (not_controllable): 126 rooted at RDU 
   ./tailchain.sh watch --live stores/live/hero --duration 120
   ```
 
+  To reproduce the whole-day score (about 3 minutes), replay the full day and score it from a second terminal while it
+  runs; it prints `late inbound 3729 legs, 83.5% right, median warning 193 min, 214 overdue`:
+
+  ```bash
+  ./tailchain.sh replay --day 2026-09-21 --from-store bundles/demo.rl --into stores/live/day --speed 600
+  ```
+
+  ```bash
+  ./tailchain.sh watch --live stores/live/day --score --duration 400
+  ```
+
 - **On the page:** under every answer, the graph card (legs, aircraft, airports, hub bank, FAA program, the derived
   Decision), "Decided before" (TailChain's precedents), the forward panel and the hub-bank card ("35 departures it could
   not connect to at Washington and Philadelphia"), a blast-radius map and a 19-23 Sep event replay under "Under the
