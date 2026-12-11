@@ -6,7 +6,7 @@
 <title>TailChain: blame follows the plane</title>
 <meta name="description" content="41% of US flight-delay minutes have one official reason: the plane arrived late. TailChain follows the plane back through a Relate graph, running in your browser, to the flight where the delay started, and says whether it was the airline.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111113'/%3E%3Ccircle cx='9' cy='20' r='3.2' fill='%23b45309'/%3E%3Ccircle cx='23' cy='12' r='3.2' fill='%23fff'/%3E%3Cpath d='M11.5 18.3 20.5 13.7' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="first.css?v=6">
+<link rel="stylesheet" href="first.css?v=7">
 </head>
 <body data-sec="why">
 <a class="skip" href="#why">Skip to the content</a>
@@ -49,7 +49,7 @@
   <div class="lookrow">
     <form id="lookup" role="search" aria-label="Look up any flight" aria-describedby="lookup-hint">
       <label for="flight">Any flight</label>
-      <input id="flight" name="flight" placeholder="e.g. DL1018" maxlength="7" autocomplete="off" spellcheck="false" autocapitalize="characters">
+      <input id="flight" name="flight" placeholder="e.g. DL1018 or AA5376" maxlength="7" autocomplete="off" spellcheck="false" autocapitalize="characters">
       <label class="vh" for="date">Date</label>
       <select id="date" name="date">
         <option value="2026-09-19">19 Sep 2026</option><option value="2026-09-20">20 Sep 2026</option>
@@ -64,9 +64,10 @@
       <button type="button" class="chip" data-f="DL1018" data-d="2026-09-20" aria-pressed="false"><span class="sd airline"></span><b>DL1018, 20 Sep</b> the airline's own</button>
       <button type="button" class="chip" data-f="YX3459" data-d="2026-09-21" aria-pressed="false"><span class="sd"></span><b>YX3459, 21 Sep</b> can't tell</button>
       <button type="button" class="chip" data-f="DL3161" data-d="2026-09-21" aria-pressed="false"><span class="sd outside"></span><b>DL3161, 21 Sep</b> delay added on the way</button>
+      <button type="button" class="chip" data-f="AA5376" data-d="2026-09-21" aria-pressed="false"><span class="sd outside"></span><b>AA5376, 21 Sep</b> the ticket number</button>
     </div>
   </div>
-  <p class="vh" id="lookup-hint">Carrier code and flight number, for example DL1018, and a date in the demo bundle (leg dates 2026-09-19..23, every US flight BTS reports). Lookups run on the live store in this tab.</p>
+  <p class="vh" id="lookup-hint">Carrier code and flight number, for example DL1018, or the number on a codeshare ticket, for example AA5376, and a date in the demo bundle (leg dates 2026-09-19..23, every US flight BTS reports). Lookups run on the live store in this tab.</p>
   <p class="loadline" id="loadline" role="status" aria-live="polite"><span class="bar" aria-hidden="true"><i></i></span><span class="lt">Starting Relate 1.6.0 WASM in a worker…</span></p>
 
   <section class="answer pending" id="answer" aria-live="polite" tabindex="-1" aria-label="The answer">
@@ -143,7 +144,7 @@
 
 <script type="module">
 // A static server sends no Cache-Control, so a browser may reuse older modules: revalidate them, then import.
-const files = ['worker.js', 'lib/engine.mjs', 'app.js', 'graph.mjs', 'lib/decision.mjs', 'lib/answer.mjs', 'lib/cypher.mjs', 'lib/gather.mjs'];
+const files = ['worker.js', 'lib/engine.mjs', 'app.js', 'graph.mjs', 'ctxgraph.mjs', 'lib/decision.mjs', 'lib/answer.mjs', 'lib/cypher.mjs', 'lib/gather.mjs', 'lib/context.mjs'];
 await Promise.all(files.map((f) => fetch(f, { cache: 'no-cache' }).catch(() => {})));
 await import('./app.js');
 </script>

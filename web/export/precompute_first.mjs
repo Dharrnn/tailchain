@@ -7,10 +7,10 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import init, { RelateDb } from '../vendor/relate-wasm/relate.js';
 import { loadDemo, query } from '../lib/engine.mjs';
-import { gather, resolveFlight, keyOf } from '../lib/gather.mjs';
+import { gather, gatherContext, gatherDecided, resolveFlight, keyOf } from '../lib/gather.mjs';
 
 const web = new URL('../', import.meta.url);
-const EXAMPLES = [['OH5376', '2026-09-21'], ['DL1018', '2026-09-20'], ['YX3459', '2026-09-21'], ['DL3161', '2026-09-21']];
+const EXAMPLES = [['OH5376', '2026-09-21'], ['DL1018', '2026-09-20'], ['YX3459', '2026-09-21'], ['DL3161', '2026-09-21'], ['AA5376', '2026-09-21']];
 const text = (name) => {
   for (const u of [new URL(`queries/${name}.cypher`, web), new URL(`../queries/${name}.cypher`, web)]) if (fs.existsSync(u)) return fs.readFileSync(u, 'utf8');
   throw new Error(`no query ${name}`);
@@ -33,7 +33,9 @@ for (const [f, d] of EXAMPLES) {
   const r = await resolveFlight(f, d, q, Object.keys(table.carrier));
   if (r.kind !== 'one') throw new Error(`${f} ${d}: ${r.kind}`);
   const g = await gather(r.leg_id, q, table);
-  console.log(f, d, g.d.decision, g.d.summary.slice(0, 80));
+  const ctx = await gatherContext(g, q);
+  const dec = await gatherDecided(g, q);
+  console.log(f, d, g.d.decision, g.d.summary.slice(0, 80), `| ${ctx.rows.length} context rows, ${dec.rows.length} precedents`);
 }
 const out = { format: 1, note: 'Rows of the page\'s own queries for the example flights, recorded by web/export/precompute_first.mjs on Relate WASM in Node; the page paints from them until its live store answers.',
   demo_version: demo.meta?.version ?? null, made_ms: Date.now() - t0, calls };

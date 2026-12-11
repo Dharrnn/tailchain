@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import init, { RelateDb } from '../../web/vendor/relate-wasm/relate.js';
 import { loadDemo, query, planLoad } from '../../web/lib/engine.mjs';
-import { why, decisionChain, minTurnParams, qppAgrees } from '../../web/lib/decision.mjs';
+import { why, decisionChain, minTurnParams, qppAgrees, tailBreak } from '../../web/lib/decision.mjs';
 
 const root = new URL('../../', import.meta.url);
 const demoPath = process.env.TC_DEMO ? new URL(`file://${process.env.TC_DEMO}`) : new URL('web/data/demo.json.gz', root);
@@ -72,7 +72,28 @@ test('parity with the Python CLI (recorded --json) on every recorded leg', { ski
   await ready();
   const { cases } = JSON.parse(fs.readFileSync(new URL('tests/web/fixtures/cli_why.json', root), 'utf8'));
   for (const [id, want] of Object.entries(cases)) {
-    const d = decisionChain(why(id, query(db, text('why_late'), { id, max_hops: 6 }).rows, table));
+    const res = why(id, query(db, text('why_late'), { id, max_hops: 6 }).rows, table);
+    let d = decisionChain(res);
+    if (d.end === 'no_link') ({ d } = tailBreak(d, res, query(db, text('tail_previous'), { id }).rows[0]));
     for (const k of Object.keys(want)) assert.deepEqual(d[k], want[k], `${id} ${k}`);
   }
+});
+
+test('the graph card, "Decided before" and the ticket number, live on Relate WASM (OH5376 / AA5376)', { skip: !have && 'no demo.json.gz' }, async () => {
+  await ready();
+  const { gather, gatherContext, gatherDecided, resolveFlight } = await import('../../web/lib/gather.mjs');
+  const { precedentGroups } = await import('../../web/lib/context.mjs');
+  const q = async (name, params) => query(db, text(name), params);
+  const r = await resolveFlight('AA5376', '2026-09-21', q, Object.keys(table.carrier));
+  assert.equal(r.kind, 'one');
+  assert.equal(r.leg_id, '2026-09-21:OH:5376:DCA');
+  assert.equal(r.marketed.text, 'AA5376 is sold by American Airlines (AA) and operated by OH as OH5376');
+  const c = await gather(r.leg_id, q, table);
+  const ctx = await gatherContext(c, q);
+  assert.deepEqual([...new Set(ctx.rows.map((x) => x.rel))].sort(), ['ARRIVES_IN', 'DEPARTS_IN', 'FLOWN_BY', 'FROM', 'TO', 'WAITED_DURING']);
+  assert.ok(ctx.rows.some((x) => x.rel === 'WAITED_DURING' && x.key === '20260921-136' && x.overlap_min === 87));
+  const dec = await gatherDecided(c, q);
+  assert.equal(dec.decision.root_airport, 'RDU');
+  assert.deepEqual(precedentGroups(dec.decision, dec.rows).map((g) => [g.by, g.total]),
+    [['root_airport', 126], ['same_cause', 74], ['advisory', 17], ['tail', 5]]);
 });

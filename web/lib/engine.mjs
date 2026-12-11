@@ -282,6 +282,7 @@ export function reacher(demo, rows) {
     prev: new Map(arr(demo.next).map(([a, b]) => [b, a])), next: new Map(arr(demo.next).map(([a, b]) => [a, b])),
     day: group(rows.map((r) => [r[1], r[0]])), tail: group(rows.map((r) => [r[4], r[0]])), tailOf: new Map(rows.map((r) => [r[0], r[4]])),
     flight: group(rows.map((r) => [r[0].slice(0, r[0].lastIndexOf(':')), r[0]])),
+    marketed: group(arr(demo.marketed).map(([leg, c, f]) => [`${leg.slice(0, 10)}:${c}:${f}`, leg])),
     lands: new Map(arr(demo.arrives_in).map(([leg, bank]) => [leg, bank])), deps: group(arr(demo.departs_in).map(([bank, leg]) => [bank, leg])),
   });
   const ONE = (p) => [p.id];
@@ -295,6 +296,9 @@ export function reacher(demo, rows) {
     x_leg: ONE, x_airports: ONE, x_aircraft: ONE, x_carriers: ONE, x_faa: ONE, x_banks: ONE,
     aircraft: ONE, advisory: ONE, root_waits: ONE,
     legs: (p) => ids(p.ids),
+    context: (p) => ids(p.ids),
+    tail_previous: (p, i) => (i.tailOf.get(p.id) ? [p.id, ...i.tail.get(i.tailOf.get(p.id))] : [p.id]),
+    flight_lookup_marketed: (p, i) => i.marketed.get(`${p.date}:${String(p.carrier).toUpperCase()}:${p.flight}`) ?? [],
     x_exposed: (p, i) => [p.id, ...(i.deps.get(i.lands.get(p.id)) ?? [])],
     bank: (p, i) => ids(p.ids).flatMap((id) => [id, ...(i.deps.get(i.lands.get(id)) ?? [])]),
     x_model: NONE, x_artcc: NONE, x_scope: NONE, airports: NONE, events: NONE, airport_centre: NONE, airports_within: NONE,

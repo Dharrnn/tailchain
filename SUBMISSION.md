@@ -87,7 +87,7 @@ into the next flight, that flight leaves 15+ minutes late 93.4% of the time, aga
 - **Python (standard library + `relate-db` 1.6.0)** for the build, the walk, the CLI and the MCP server; **static ES
   modules** with vendored Relate WASM for the page (no build step); 83+ Cypher statements loaded by name by both.
 - **Trust:** `./judge.sh` verifies the Relate 1.6.0 release signature against Neo4j's key, installs from hash-pinned
-  wheels and passes its checks in about 10 seconds on a fresh clone; CI runs it with 122 Python and 37 node tests,
+  wheels and passes its checks in about 10 seconds on a fresh clone; CI runs it with 122 Python and 50 node tests,
   which hold the browser's answers to the Python answers word for word.
 - **Generality:** the same rule restated over a domain-free schema agrees with the flight walk on 75,448 of 75,448 legs
   and runs unchanged on a week of Finnish commuter trains.

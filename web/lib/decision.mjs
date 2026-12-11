@@ -331,3 +331,15 @@ export function qppAgrees(res, qppRoot) {
 
 // Python's names, for readers comparing with the reference.
 export { decisionChain as decision_chain, btsRuleRoot as bts_rule_root, traceEnd as trace_end };
+
+// tailchain/cli.py _tail_break: a no_link trace whose aircraft has an earlier leg in the data that is not linked to it
+// (queries/tail_previous.cypher's row `prev`) names that leg, and the end becomes tail_break. Returns new {d, res}.
+export const tailBreakPhrase = (prev, anchor) => `this aircraft's previous leg in the data, ${prev.carrier}${prev.flight} `
+  + `${prev.origin}→${prev.dest} (${prev.leg_id}), does not connect to ${anchor.origin} (an aircraft swap or a conflicting tail record)`;
+export function tailBreak(d, res, prev) {
+  if (d.end !== 'no_link' || !prev || !res.path?.[0]) return { d, res };
+  const broke = tailBreakPhrase(prev, res.path[0]);
+  const swap = (s, old) => (s == null ? s : s.split(old).join(broke));
+  return { d: { ...d, summary: swap(d.summary, END_PHRASE.no_link()), end: 'tail_break' },
+    res: { ...res, reason: swap(res.reason, 'no earlier leg on this aircraft') } };
+}

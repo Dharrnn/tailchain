@@ -199,7 +199,7 @@
   },
   "2026-09-21:AA:1008:DFW": {
    "decision": "untraceable",
-   "summary": "AA1008 DFW→ATL arrived +323 min late; BTS codes 287 min of it late aircraft, but no earlier leg on this aircraft is in the data, so the trace ends there and this data cannot say whether the airline caused it (BTS also codes 26 min NAS delay on this flight itself).",
+   "summary": "AA1008 DFW→ATL arrived +323 min late; BTS codes 287 min of it late aircraft, but this aircraft's previous leg in the data, AA2187 DFW→TUS (2026-09-21:AA:2187:DFW), does not connect to DFW (an aircraft swap or a conflicting tail record), so the trace ends there and this data cannot say whether the airline caused it (BTS also codes 26 min NAS delay on this flight itself).",
    "root": null,
    "chain": [
     {
@@ -213,7 +213,7 @@
    ],
    "confidence": "low",
    "needs_judgment": true,
-   "end": "no_link",
+   "end": "tail_break",
    "rules": {
     "hard": "bts-codes-v1",
     "soft": "slack-aware",

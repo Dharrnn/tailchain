@@ -103,6 +103,9 @@ export function words(d, res, W, ctx = {}) {
       out.sub = `The flight that should have brought the plane, ${fl(inb)} from ${W.city(inb.origin)}, diverted, so it has no arrival to follow.`;
     } else if (d.end === 'absorbed_by_turn' && inb) {
       out.sub = `The inbound ${fl(inb)}'s delay was absorbed on the ground before this flight, so it did not carry this one.`;
+    } else if (d.end === 'tail_break' && ctx.tailPrev) {
+      const p = ctx.tailPrev;
+      out.sub = `This plane's previous flight in the data, ${fl(p)} ${W.city(p.origin)} to ${W.city(p.dest)}, does not connect to ${W.city(anchor.origin)} (an aircraft swap or a conflicting tail record), so the trace ends there.`;
     } else {
       out.sub = 'No earlier flight of this aircraft is in the data.';
     }

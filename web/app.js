@@ -6,7 +6,9 @@ import { makeWords, words, backNumber, turnLine, btsText, fl, signed, late, dur,
   countWord, CAUSE_WORDS, nameOf } from './lib/answer.mjs';
 import { inlineParams, cellText } from './lib/cypher.mjs';
 import { drawGraph } from './graph.mjs';
-import { gather, resolveFlight, keyOf } from './lib/gather.mjs';
+import { drawContext } from './ctxgraph.mjs';
+import { gather, gatherContext, gatherDecided, resolveFlight, keyOf } from './lib/gather.mjs';
+import { cardLegs, contextModel, layoutContext, precedentGroups, precedentLines, forYou } from './lib/context.mjs';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -40,9 +42,11 @@ const liveQ = (name, params) => call('query', { name, params });
 let FIRST = null;
 const firstLoaded = fetch(new URL('./data/first.json', import.meta.url), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null))
   .then((j) => { FIRST = j; }).catch(() => {});
+// Decisions load last (after every day), so their statements keep using the precomputed rows until the whole graph is in.
+const LATE = new Set(['decision', 'precedents']);
 const q = (name, params) => {
   const k = keyOf(name, params);
-  if (!store.core && FIRST?.calls && k in FIRST.calls) return Promise.resolve({ rows: FIRST.calls[k], ms: null, pre: true });
+  if ((!store.core || (LATE.has(name) && !store.full)) && FIRST?.calls && k in FIRST.calls) return Promise.resolve({ rows: FIRST.calls[k], ms: null, pre: true });
   return liveQ(name, params);
 };
 
@@ -120,7 +124,7 @@ async function onCore() {
   const queued = queuedLookup;
   queuedLookup = null;
   if (queued) await queued();
-  else if (current?.pre) await openLeg(current.id, { keepUrl: true, recheck: current });
+  else if (current?.pre) await openLeg(current.id, { keepUrl: true, recheck: current, marketed: current.marketed });
   // the pill's timing: the live PROFILE median of the hero's why walk
   call('profile', { name: 'why_late', params: { id: '2026-09-21:OH:5376:DCA', max_hops: 6 }, runs: 5 }).then((p) => {
     const lt = $('#livebadge .lt');
@@ -174,12 +178,13 @@ async function lookup(raw, date, opts = {}) {
     stateBox(`No flight ${r.carrier ?? ''}${r.flight} on ${dayLabel(date)} in this data.`,
       'The demo bundle holds every US flight BTS reports with leg dates 19-23 Sep 2026. Check the number, or try one of these.', suggestions());
   } else if (r.kind === 'many') {
-    const head = r.carrier ? `${r.carrier}${r.flight} flew ${countWord(r.found.length)} legs on ${dayLabel(date)}. Which one?`
+    const head = r.marketed ? `${r.carrier}${r.flight} is sold on ${countWord(r.found.length)} flights other airlines operate on ${dayLabel(date)}. Which one?`
+      : r.carrier ? `${r.carrier}${r.flight} flew ${countWord(r.found.length)} legs on ${dayLabel(date)}. Which one?`
       : `${r.flight} with no airline code: ${r.found.length} flights on ${dayLabel(date)}. Which one?`;
     stateBox(head, 'A flight number is not the aircraft: each leg has its own plane’s chain.',
       `<div class="actions">${r.found.map((f) => `<button class="btn quiet" type="button" data-leg="${esc(f.leg_id)}">${esc(f.carrier + f.flight)} ${esc(W.city(f.origin))} to ${esc(W.city(f.dest))}, ${esc(W.clock(f.sched_dep_utc, f.origin))}</button>`).join('')}</div>`);
   } else {
-    await openLeg(r.leg_id, opts);
+    await openLeg(r.leg_id, { ...opts, marketed: r.marketed ?? null });
   }
 }
 
@@ -206,29 +211,42 @@ async function openLeg(id, opts = {}) {
   }
   c.ms.total = Math.round(performance.now() - t);
   if (opts.recheck) c.same = opts.recheck.d.summary === c.d.summary;
+  c.marketed = opts.marketed ?? null;
+  const prev = opts.recheck ?? (current?.id === c.id ? current : null);
   current = c;
   if (c.pre) tc.firstViewMs ??= Math.round(performance.now() - tc.t0);
   else tc.firstLiveMs ??= Math.round(performance.now() - tc.t0);
   const anchor = c.res.path[0];
   renderAnswer(current, opts);
-  setPressed(fl(anchor), id.slice(0, 10));
-  $('#flight').value = fl(anchor);
+  loadContext(c, prev);
+  const asked = c.marketed?.flight ?? fl(anchor);   // a ticket number stays the ticket number
+  setPressed(asked, id.slice(0, 10));
+  $('#flight').value = asked;
   if ([...$('#date').options].some((o) => o.value === id.slice(0, 10))) $('#date').value = id.slice(0, 10);
-  if (!opts.keepUrl) history.replaceState(null, '', `?flight=${fl(anchor)}&date=${id.slice(0, 10)}${location.hash || '#why'}`);
+  if (!opts.keepUrl) history.replaceState(null, '', `?flight=${asked}&date=${id.slice(0, 10)}${location.hash || '#why'}`);
   if (opts.focus) $('#answer').focus({ preventScroll: false });
 }
 
 // ---- the answer ------------------------------------------------------------------------------------------------------
 function renderAnswer(c, opts = {}) {
   const { res, d } = c;
-  const x = words(d, res, W, { advisory: c.advisory });
+  const x = words(d, res, W, { advisory: c.advisory, tailPrev: c.tailPrev });
   const a = $('#answer');
   a.className = opts.recheck ? 'answer' : 'answer fade-in';
   a.dataset.tone = x.tone;
-  a.innerHTML = `<p class="cbadge ${x.tone}"><span class="sd"></span>${esc(x.badge)}</p>
+  const you = forYou(d.decision);
+  a.innerHTML = `${c.marketed ? `<p class="sold"><span class="sold-k">Ticket number</span> ${esc(c.marketed.text)}.</p>` : ''}
+    <p class="cbadge ${x.tone}"><span class="sd"></span>${esc(x.badge)}</p>
     <h2 class="a">${esc(x.headline)}</h2>
     ${x.sub ? `<p class="sub">${esc(x.sub)}</p>` : ''}
+    <figure class="cx" id="cx" aria-labelledby="cx-h">
+      <figcaption class="cx-cap"><span id="cx-h" class="cx-h">In the graph</span><span class="cx-key">boxes and circles are stored nodes, lines their relationships; <span class="cx-dash">dashed</span>: TailChain’s own derived Decision</span></figcaption>
+      <div class="cx-svg" id="cx-svg"></div>
+      <p class="cx-insp" id="cx-insp" aria-live="polite"><span class="cx-src" id="cx-src"></span></p>
+    </figure>
     ${x.advisory ? `<p class="adv">${esc(x.advisory)}</p>` : ''}
+    ${you ? `<p class="foryou"><b>What this means for you.</b> ${esc(you.text)}${you.link ? `<a href="${esc(you.link.href)}" target="_blank" rel="noopener">${esc(you.link.text)}</a>${esc(you.after ?? '')}` : ''}</p>` : ''}
+    <div class="decided" id="decided" hidden></div>
     <p class="subject">${esc(x.subject)}</p>
     ${x.bts ? `<p class="bts">${esc(x.bts)}</p>` : ''}
     <p class="meta"><span>${esc(x.meta)}</span><span class="src">${c.pre ? 'Precomputed rows of the same queries; checking live when Relate opens in this tab' : `Live: why_late.cypher ${c.ms.why.toFixed(1)} ms in Relate 1.6.0 WASM, this tab${c.same === true ? '; same answer as the precomputed rows' : c.same === false ? '; differs from the precomputed rows' : ''}`}</span></p>`;
@@ -282,6 +300,74 @@ function renderStrip(c, tone) {
   strip.innerHTML = segs.join('');
   wrap.hidden = false;
 }
+// ---- the graph card and "Decided before" ---------------------------------------------------------------------------
+// Painted at once from what is at hand (the precomputed rows of the same statements, or the previous paint of this
+// leg), then from the live store: context.cypher as soon as the answer's legs are loaded, the Decision rows once the
+// whole graph is (they load last).
+function loadContext(c, prev) {
+  if (prev?.id === c.id) { c.ctx ??= prev.ctx; c.decided ??= prev.decided; }
+  drawCard(c);
+  drawDecided(c);
+  gatherContext(c, q).then((r) => { if (current !== c) return; c.ctx = r; drawCard(c); })
+    .catch((err) => { if (current === c) $('#cx-src').textContent = `The graph card's query did not finish: ${err.message}`; });
+  refreshDecided(c);
+}
+function refreshDecided(c) {
+  gatherDecided(c, q).then((r) => { if (current !== c) return; c.decided = r; drawCard(c); drawDecided(c); })
+    .catch((err) => { if (current !== c) return; c.decided = { error: err.message }; drawDecided(c); });
+}
+
+function drawCard(c) {
+  const host = $('#cx-svg');
+  if (!host || current !== c) return;
+  const model = contextModel({ res: c.res, d: c.d, rows: c.ctx?.rows ?? [], decision: c.decided?.decision ?? null, advisory: c.advisory,
+    decisionLive: Boolean(c.decided?.decision && !c.decided.pre) });
+  if (!model.nodes.length) { $('#cx').hidden = true; return; }
+  $('#cx').hidden = false;
+  const width = Math.max(280, Math.floor(host.clientWidth || 900));
+  const L = layoutContext(model, width, { labelOf: (n) => W.city(n.props?.iata) });
+  drawContext(host, $('#cx-insp'), L, { W, tone: toneOf(c.d.decision), aircraft: c.aircraft });
+  const live = c.ctx && !c.ctx.pre;
+  const src = !c.ctx ? 'Reading the relationships…'
+    : live ? `Live: context.cypher${c.ctx.ms != null ? ` ${c.ctx.ms.toFixed(1)} ms` : ''}${c.decided?.decision && !c.decided.pre ? ' and decision.cypher' : ''} in Relate 1.6.0 WASM, this tab`
+      : 'Precomputed rows of the same queries; live when Relate opens in this tab';
+  const insp = $('#cx-insp');
+  if (!insp.querySelector('b')) insp.innerHTML = `<span class="cx-src" id="cx-src">${esc(src)}</span> · Select a node for its properties.`;
+}
+
+function drawDecided(c) {
+  const box = $('#decided');
+  if (!box || current !== c) return;
+  if (c.d.decision === 'not_late') { box.hidden = true; return; }
+  const dd = c.decided;
+  if (!dd) {
+    box.hidden = false;
+    box.innerHTML = '<p class="dh">Decided before</p><p class="dwait">Waiting for TailChain’s stored decisions: they load into this tab after every day of flights.</p>';
+    return;
+  }
+  if (dd.error || !dd.decision) { box.hidden = true; return; }
+  const advWord = (key) => {
+    const row = (c.ctx?.rows ?? []).find((r) => r.key === key);
+    const type = row?.node?.type ?? (c.advisory?.advisory === key ? c.advisory.type : null);
+    return type ? `FAA ${programWord(type)}` : 'FAA program';
+  };
+  const lines = precedentLines(precedentGroups(dd.decision, dd.rows, 3), W.city, advWord);
+  if (!lines.length) {
+    box.hidden = false;
+    box.innerHTML = `<p class="dh">Decided before</p><p class="dwait">TailChain has decided no earlier delay that shares this one’s root airport, FAA program or aircraft.</p>`;
+    return;
+  }
+  const seg = (l) => {
+    const p = l.decisions[0];
+    const t = p ? `Opens the most recent: ${p.leg_id.split(':').slice(1, 3).join('')} ${p.leg_id.split(':')[3]}, ${+p.leg_id.slice(8, 10)} Sep` : '';
+    const text = l.by === 'tail' ? `${l.total.toLocaleString('en-US')} about this plane before` : l.text;
+    return p ? `<a class="dseg" href="?leg=${esc(p.leg_id)}" data-leg="${esc(p.leg_id)}" title="${esc(t)}">${esc(text)}</a>` : `<span class="dseg">${esc(text)}</span>`;
+  };
+  box.hidden = false;
+  box.innerHTML = `<p class="dh">Decided before <span class="dsub">TailChain’s own earlier verdicts, derived from BTS records${dd.pre ? '; precomputed rows until the stored decisions load' : '; live: precedents.cypher'}</span></p>
+    <p class="dline">${lines.map((l, i) => seg(l) + (i < lines.length - 1 ? '<span class="dsep" aria-hidden="true">&nbsp;·</span> ' : '')).join('')}</p>`;
+}
+
 const titleCase = (s) => String(s).toLowerCase().replace(/\b[a-z]/g, (m) => m.toUpperCase());
 
 // ---- Back panel ------------------------------------------------------------------------------------------------------
@@ -383,6 +469,12 @@ async function openSheet() {
     ['aircraft', { id: c.id }, 'The aircraft flying the leg (FLOWN_BY), its FAA model (OF_MODEL), who operated it and who sold it.'],
   ];
   if (c.root && !c.root.cancelled && c.d.decision !== 'untraceable') blocks.push(['advisory', { id: c.root.leg_id }, 'The FAA ground stops and delay programs at where the root was bound, in force while it waited.']);
+  const cardIds = cardLegs(c.res, c.d).map((l) => l.leg_id);
+  if (cardIds.length) blocks.push(['context', { ids: cardIds }, 'The graph card: what each shown flight links to (aircraft, airports, hub banks, FAA advisories), one row per relationship.']);
+  if (c.d.decision !== 'not_late') {
+    blocks.push(['decision', { id: c.id }, 'TailChain’s stored Decision about this flight (derived, not BTS data): its verdict, ROOTED_AT, VIA and CITES.']);
+    blocks.push(['precedents', { id: c.id }, 'The Decisions written before this one that share its root airport, an FAA program it cites, or its aircraft: the “Decided before” line.']);
+  }
   const body = $('#sheet-body');
   body.innerHTML = blocks.map(([name], i) => `<section class="qblock" id="qb-${i}"><h3>${name}.cypher</h3><p>${esc(blocks[i][2])}</p><div class="qb-in"><p class="kv">Loading…</p></div></section>`).join('')
     + '<section class="qblock" id="qb-qpp"><h3>The same root in one statement: why_root_qpp.cypher</h3><p>A Cypher 25 quantified path walks back while each inbound passes 15 min or more on, after the spare time on the ground over the learned minimum turn; the deepest hop reached is the root.</p><div class="qb-in"><p class="kv">Loading…</p></div></section>';
@@ -502,6 +594,7 @@ async function runBox() {
   }
 }
 async function onFullGraph() {
+  if (current?.decided?.pre) refreshDecided(current);
   try {
     const [labels, types] = await Promise.all([q('store_labels', {}), q('store_types', {})]);
     const n = labels.rows.reduce((s, r) => s + r.n, 0), m = types.rows.reduce((s, r) => s + r.n, 0);
@@ -537,7 +630,8 @@ function boot() {
     const b = e.target.closest('[data-f][data-d]');
     if (b) { lookup(b.dataset.f, b.dataset.d, { focus: e.detail === 0 }); return; }
     const leg = e.target.closest('[data-leg]');
-    if (leg) openLeg(leg.dataset.leg, { focus: true });
+    if (leg && (e.metaKey || e.ctrlKey || e.shiftKey)) return;   // a "Decided before" link opened in a new tab
+    if (leg) { e.preventDefault(); openLeg(leg.dataset.leg, { focus: true }); }
   });
   $('#back').addEventListener('click', () => showBack($('#back').getAttribute('aria-pressed') !== 'true'));
   $('#graphbtn').addEventListener('click', () => showGraph($('#graphbtn').getAttribute('aria-pressed') !== 'true'));
@@ -557,7 +651,7 @@ function boot() {
     }
   });
   let rz;
-  window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!$('#graph').hidden) showGraph(true); }, 150); });
+  window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!$('#graph').hidden) showGraph(true); if (current) drawCard(current); }, 150); });
   // deep links: ?leg=<id> or ?flight=DL1018&date=2026-09-20
   const p = new URLSearchParams(location.search);
   if (p.get('leg')) {

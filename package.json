@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "TailChain web tests (node --test); the page itself has no build step",
   "scripts": {
-    "test": "node --test tests/web/decision.test.mjs tests/web/engine.test.mjs tests/web/rail.test.mjs"
+    "test": "node --test tests/web/*.test.mjs"
   },
   "private": true
 }
