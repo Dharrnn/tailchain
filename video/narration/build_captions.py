@@ -9,36 +9,35 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OFFSETS = {"s1": 0.4, "s2": 8.3, "s3": 16.7, "s4": 27.3, "s5": 46.5, "s6": 57.7,
-           "s7": 68.1, "s8": 84.3, "s9": 97.6}  # s10 is the end card's own words: no caption
+OFFSETS = {"s1": 0.4, "s2": 10.2, "s3": 21.6, "s4": 37.6, "s5": 54.4, "s6": 65.4,
+           "s7": 76.8, "s8": 84.2, "s9": 94.6}  # s10 is the end card's own words: no caption
+DURATION = 114.6
 GROUPS = {
-    "s1": [("In September,", 2), ("of all US flight-delay minutes", 6), ("given a cause,", 3),
-           ("40.9% were filed", 3), ("as “late aircraft”.", 3)],
-    "s2": [("But “late aircraft” is a symptom,", 6), ("not a cause.", 3),
-           ("The cause sits on an earlier flight", 7), ("of the same plane.", 4),
-           ("So whose delay was it?", 5)],
-    "s3": [("TailChain loads every flight", 5), ("into a Relate graph,", 4), ("linking each one", 3),
-           ("to the same plane’s next flight.", 6), ("Then it walks a late flight back", 7),
-           ("to where the delay began.", 5)],
-    "s4": [("Take flight OH5376,", 3), ("Washington to Grand Rapids,", 4), ("140 minutes late.", 3),
-           ("Officially: “late aircraft”.", 3), ("TailChain walks the plane back.", 6),
-           ("It started three flights back,", 5), ("in Raleigh:", 2), ("an air-traffic delay", 4),
-           ("of 202 minutes.", 3), ("Not the airline.", 3)],
-    "s5": [("Same official reason:", 3), ("DL1018,", 1), ("Fort Lauderdale to Raleigh.", 4),
-           ("Traced back two flights", 4), ("to the airline’s own delay", 5), ("in Tampa.", 2),
-           ("The airline.", 2)],
-    "s6": [("And the context is connected.", 5), ("An FAA ground stop at Washington", 6),
-           ("was in force for 87", 5), ("of the 206 minutes", 4), ("that plane waited in Raleigh.", 5)],
-    "s7": [("Agents get the same walk", 5), ("as MCP tools.", 3), ("In a real Claude run,", 5),
-           ("it calls why_late,", 4), ("then precedents:", 2), ("TailChain had already decided", 5),
-           ("126 cases rooted at Raleigh.", 5), ("74 were air traffic,", 4),
-           ("none of them the airline’s.", 5)],
-    "s8": [("And it all runs in your browser.", 7), ("Relate, compiled to WebAssembly,", 4),
-           ("holds the whole graph in the tab,", 7), ("and shows the Cypher", 4),
-           ("behind each answer, timed live.", 5), ("Same answer, word for word,", 5),
-           ("as the command line.", 4)],
-    "s9": [("The Relate release", 3), ("is signature-verified before install.", 5),
-           ("One script checks it all.", 5)],
+    "s1": [("Your flight’s late.", 3), ("The airline says: “late aircraft”.", 5),
+           ("TailChain asks a Relate graph", 6), ("whose delay it really was.", 5),
+           ("For this flight: not the airline.", 6)],
+    "s2": [("In September, 40.9%", 3), ("of US delay minutes given a cause", 7),
+           ("were filed as “late aircraft”.", 5), ("That’s a symptom, not a cause.", 6),
+           ("It sits on an earlier flight", 6), ("of the same plane.", 4)],
+    "s3": [("Same official reason, opposite answer:", 5), ("DL1018 traces back two flights", 5),
+           ("to the airline’s own delay in Tampa.", 7), ("Type the ticket number, AA5376,", 5),
+           ("and the graph finds the flight", 6), ("American sold and PSA operated.", 5)],
+    "s4": [("It looks forward too.", 4), ("The delay rode into three later flights,", 7),
+           ("and left 35 hub departures", 5), ("it could no longer connect to,", 6),
+           ("at Washington and Philadelphia.", 4), ("Around Philadelphia,", 2), ("85 cancelled departures", 3),
+           ("reached 72 more flights,", 4), ("one to four hops later.", 5)],
+    "s5": [("What if OH5626 had left on time?", 8), ("In a Relate transaction,", 4),
+           ("the plane’s next eight legs", 5), ("lose 696 delay minutes.", 4), ("Then it rolls back.", 4)],
+    "s6": [("Agents get the same graph.", 5), ("Claude answered “was it the airline?”", 6),
+           ("correctly 24 of 24 times", 5), ("with TailChain’s tools,", 4), ("and 13 of 24", 4),
+           ("with only the flight’s own record.", 6)],
+    "s7": [("Three Claude Sonnet agents", 4), ("judged open cases at once,", 5), ("in one shared Relate graph.", 5)],
+    "s8": [("And a live watcher flagged OH5376", 8), ("3 h 28 min ahead.", 6), ("Over a whole day,", 4),
+           ("83.5% of its flags were right.", 6)],
+    "s9": [("It’s all a single 18 MB Relate file:", 8), ("Cypher 25 paths,", 3),
+           ("full-text search, then the graph,", 6), ("WebAssembly in your browser tab,", 6),
+           ("and two MCP servers on the same file.", 8), ("The signed release is verified,", 5),
+           ("and every check passes.", 4)],
 }
 
 
@@ -70,7 +69,7 @@ def render(groups):
         gid = f"cap-{k}"
         divs.append(f'      <div id="{gid}" class="cap"><span>{html.escape(g["text"])}</span></div>')
         js.append(f'    show("#{gid}", {g["start"]:.2f}, {g["end"]:.2f});')
-    return TEMPLATE.replace("%DIVS%", "\n".join(divs)).replace("%JS%", "\n".join(js))
+    return TEMPLATE.replace("%DIVS%", "\n".join(divs)).replace("%JS%", "\n".join(js)).replace("%DUR%", str(DURATION))
 
 
 TEMPLATE = """<template>
@@ -82,7 +81,7 @@ TEMPLATE = """<template>
       box-shadow: 0 4px 12px rgba(17,17,19,.08); letter-spacing: -0.005em; }
   </style>
   <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
-    <div id="cap-all" class="clip" data-start="0" data-duration="108" data-layout-allow-caption-zone>
+    <div id="cap-all" class="clip" data-start="0" data-duration="%DUR%" data-layout-allow-caption-zone>
 %DIVS%
     </div>
   </div>

@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #fafaf9; font-family: "Inter", sans-serif; color: #111113; overflow: hidden; }
+    #e-q { position: absolute; left: 192px; top: 110px; font-size: 64px; font-weight: 700; letter-spacing: -0.03em; }
+    #e-q span { color: #71717a; font-weight: 600; }
+    .row { position: absolute; left: 192px; width: 1536px; }
+    #e-a { top: 250px; } #e-d { top: 450px; } #e-b { top: 650px; }
+    .row .lab { font-size: 38px; font-weight: 700; letter-spacing: -0.015em; }
+    .row .lab small { display: block; font-size: 28px; font-weight: 500; color: #52525b; letter-spacing: 0; margin-top: 4px; }
+    .row .score { position: absolute; right: 0; top: -8px; font-size: 96px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+    .row .score small { font-size: 44px; color: #71717a; font-weight: 600; }
+    .dots { display: flex; gap: 14px; margin-top: 18px; }
+    .dots i { display: block; width: 42px; height: 42px; border-radius: 50%; border: 4px solid #d4d4d8; background: transparent; }
+    #e-foot { position: absolute; left: 192px; top: 846px; width: 1536px; font-size: 26px; color: #71717a; line-height: 1.4; }
+  </style>
+  <div id="root" data-composition-id="evals" data-width="1920" data-height="1080">
+    <div id="e-stage" class="clip" data-start="0" data-duration="11.4">
+      <div id="e-q">“Was it the airline’s own delay?” <span>24 late flights</span></div>
+      <div id="e-a" class="row"><div class="lab">With TailChain’s graph tools<small>why_late and five more; the tool hands it TailChain’s computed verdict</small></div><div class="score" id="e-sa">24<small> / 24</small></div><div class="dots" id="e-da"></div></div>
+      <div id="e-d" class="row"><div class="lab">With only the raw Relate graph<small>Relate’s own read_cypher, stored verdicts deleted: 23 of 24 runs walked NEXT_ON_TAIL themselves</small></div><div class="score" id="e-sd">18<small> / 24</small></div><div class="dots" id="e-dd"></div></div>
+      <div id="e-b" class="row"><div class="lab">With only the flight’s own record<small>what a flight-status API gives</small></div><div class="score" id="e-sb">13<small> / 24</small></div><div class="dots" id="e-db"></div></div>
+      <div id="e-foot">Claude Sonnet, one run per flight, n = 24 flights BTS codes “late aircraft”; correct = matches the independent BTS-codes rule. docs/agent-eval.md</div>
+    </div>
+  </div>
+  <script>
+    // 24 dots per row, written once at build (static markup, no timing); the timeline only colours them
+    for (const id of ["#e-da", "#e-dd", "#e-db"]) document.querySelector(id).innerHTML = "<i></i>".repeat(24);
+    const tl = gsap.timeline({ paused: true });
+    const E = "expo.out";
+    tl.fromTo("#e-q", { opacity: 1, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 0);
+    tl.fromTo(["#e-a .lab", "#e-d .lab", "#e-b .lab", ".dots"], { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.08 }, 0.3);
+    // "correctly 24 of 24 times"
+    tl.fromTo("#e-da i", { backgroundColor: "rgba(17,17,19,0)", borderColor: "#d4d4d8" }, { backgroundColor: "rgba(17,17,19,1)", borderColor: "#111113", duration: 0.12, stagger: 0.035 }, 4.3);
+    tl.fromTo("#e-sa", { opacity: 0, scale: 1.12, transformOrigin: "100% 60%" }, { opacity: 1, scale: 1, duration: 0.4, ease: E }, 4.4);
+    // "and 13 of 24 with only the flight's own record"
+    tl.fromTo("#e-db i:nth-child(-n+13)", { backgroundColor: "rgba(17,17,19,0)", borderColor: "#d4d4d8" }, { backgroundColor: "rgba(17,17,19,1)", borderColor: "#111113", duration: 0.12, stagger: 0.035 }, 8.15);
+    tl.fromTo("#e-sb", { opacity: 0, scale: 1.12, transformOrigin: "100% 60%" }, { opacity: 1, scale: 1, duration: 0.4, ease: E }, 8.25);
+    // the raw graph, no stored verdicts: 18 of 24 (on screen only, after the voice's two numbers)
+    tl.fromTo("#e-dd i:nth-child(-n+18)", { backgroundColor: "rgba(17,17,19,0)", borderColor: "#d4d4d8" }, { backgroundColor: "rgba(82,82,91,1)", borderColor: "#52525b", duration: 0.1, stagger: 0.03 }, 9.6);
+    tl.fromTo("#e-sd", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 9.7);
+    tl.fromTo("#e-foot", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.6);
+    window.__timelines["evals"] = tl;
+  </script>
+</template>

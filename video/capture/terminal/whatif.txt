@@ -1,0 +1,1 @@
+If OH5626 RDU→DCA had left on time, N613NN's next 8 legs through 2026-09-22 would have arrived with 696 fewer delay minutes (4 late legs → 0), simulated in a Relate transaction and rolled back.

@@ -1,1 +1,1 @@
-TailChain loads every flight into a Relate graph, linking each one to the same plane's next flight. Then it walks a late flight back to where the delay began.
+Same official reason, opposite answer: D L ten eighteen traces back two flights, to the airline's own delay in Tampa. Type the ticket number, A. A. fifty-three seventy-six, and the graph finds the flight American sold and PSA operated.

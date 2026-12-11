@@ -1,152 +1,182 @@
 [
   {
-    "text": "and",
-    "start": 0.04,
-    "end": 0.23,
+    "text": "Agents",
+    "start": 0.03,
+    "end": 0.48,
     "id": "w0"
   },
   {
-    "text": "the",
-    "start": 0.23,
-    "end": 0.45,
+    "text": "get",
+    "start": 0.48,
+    "end": 0.69,
     "id": "w1"
   },
   {
-    "text": "context",
-    "start": 0.47,
-    "end": 1.01,
+    "text": "the",
+    "start": 0.78,
+    "end": 0.96,
     "id": "w2"
   },
   {
-    "text": "is",
-    "start": 1.01,
-    "end": 1.16,
+    "text": "same",
+    "start": 0.96,
+    "end": 1.24,
     "id": "w3"
   },
   {
-    "text": "connected.",
-    "start": 1.16,
-    "end": 2.14,
+    "text": "graph.",
+    "start": 1.24,
+    "end": 1.96,
     "id": "w4"
   },
   {
-    "text": "An",
-    "start": 2.18,
-    "end": 2.31,
+    "text": "Claude",
+    "start": 1.99,
+    "end": 2.36,
     "id": "w5"
   },
   {
-    "text": "FAA",
-    "start": 2.36,
-    "end": 2.58,
+    "text": "answered,",
+    "start": 2.42,
+    "end": 3.05,
     "id": "w6"
   },
   {
-    "text": "ground",
-    "start": 2.61,
-    "end": 3.15,
+    "text": "was",
+    "start": 3.05,
+    "end": 3.18,
     "id": "w7"
   },
   {
-    "text": "stop",
-    "start": 3.15,
-    "end": 3.52,
+    "text": "it",
+    "start": 3.19,
+    "end": 3.26,
     "id": "w8"
   },
   {
-    "text": "at",
-    "start": 3.52,
-    "end": 3.67,
+    "text": "the",
+    "start": 3.26,
+    "end": 3.4,
     "id": "w9"
   },
   {
-    "text": "Washington",
-    "start": 4.29,
-    "end": 4.68,
+    "text": "airline",
+    "start": 3.4,
+    "end": 3.44,
     "id": "w10"
   },
   {
-    "text": "was",
-    "start": 4.68,
-    "end": 4.86,
+    "text": "correctly",
+    "start": 4,
+    "end": 4.36,
     "id": "w11"
   },
   {
-    "text": "in",
-    "start": 4.86,
-    "end": 5,
+    "text": "24",
+    "start": 4.36,
+    "end": 5.03,
     "id": "w12"
   },
   {
-    "text": "force",
+    "text": "of",
     "start": 5.04,
-    "end": 5.43,
+    "end": 5.22,
     "id": "w13"
   },
   {
-    "text": "for",
-    "start": 5.48,
-    "end": 5.71,
+    "text": "24",
+    "start": 5.22,
+    "end": 5.75,
     "id": "w14"
   },
   {
-    "text": "87",
-    "start": 5.71,
-    "end": 6.25,
+    "text": "times",
+    "start": 5.79,
+    "end": 6.26,
     "id": "w15"
   },
   {
-    "text": "of",
-    "start": 6.28,
-    "end": 6.39,
+    "text": "with",
+    "start": 6.29,
+    "end": 6.57,
     "id": "w16"
   },
   {
-    "text": "the",
-    "start": 6.44,
-    "end": 6.67,
+    "text": "tail",
+    "start": 6.57,
+    "end": 6.79,
     "id": "w17"
   },
   {
-    "text": "206",
-    "start": 6.79,
-    "end": 6.97,
+    "text": "chains",
+    "start": 6.88,
+    "end": 7.35,
     "id": "w18"
   },
   {
-    "text": "minutes",
-    "start": 7.6,
-    "end": 8.2,
+    "text": "tools",
+    "start": 7.35,
+    "end": 7.56,
     "id": "w19"
   },
   {
-    "text": "that",
-    "start": 8.2,
-    "end": 8.43,
+    "text": "and",
+    "start": 7.56,
+    "end": 8.3,
     "id": "w20"
   },
   {
-    "text": "plane",
-    "start": 8.43,
-    "end": 8.72,
+    "text": "13",
+    "start": 8.3,
+    "end": 8.58,
     "id": "w21"
   },
   {
-    "text": "waited",
-    "start": 8.72,
-    "end": 9.07,
+    "text": "of",
+    "start": 8.58,
+    "end": 8.72,
     "id": "w22"
   },
   {
-    "text": "in",
-    "start": 9.07,
-    "end": 9.18,
+    "text": "24",
+    "start": 8.77,
+    "end": 9.32,
     "id": "w23"
   },
   {
-    "text": "Raleigh.",
-    "start": 9.18,
-    "end": 9.79,
+    "text": "with",
+    "start": 9.35,
+    "end": 9.54,
     "id": "w24"
+  },
+  {
+    "text": "only",
+    "start": 9.54,
+    "end": 9.72,
+    "id": "w25"
+  },
+  {
+    "text": "the",
+    "start": 9.78,
+    "end": 9.86,
+    "id": "w26"
+  },
+  {
+    "text": "flight's",
+    "start": 9.94,
+    "end": 10.32,
+    "id": "w27"
+  },
+  {
+    "text": "own",
+    "start": 10.38,
+    "end": 10.54,
+    "id": "w28"
+  },
+  {
+    "text": "record?",
+    "start": 10.54,
+    "end": 11.09,
+    "id": "w29"
   }
 ]

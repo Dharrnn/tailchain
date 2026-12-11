@@ -2,77 +2,36 @@
   <style>
     #root { position: absolute; inset: 0; background: #fafaf9; font-family: "Inter", sans-serif; color: #111113; overflow: hidden; }
     #root .mono { font-family: "JetBrains Mono", monospace; }
-    #z-term { position: absolute; left: 192px; top: 80px; width: 1536px; height: 740px; background: #111113; border-radius: 16px; box-shadow: 0 24px 60px rgba(17,17,19,.22); overflow: hidden; font-family: "JetBrains Mono", monospace; color: #e4e4e7; }
-    #z-bar { height: 58px; border-bottom: 1px solid #2a2a2e; display: flex; align-items: center; padding: 0 24px; gap: 10px; font-size: 24px; color: #a1a1aa; }
-    #z-bar i { width: 14px; height: 14px; border-radius: 50%; background: #3f3f46; display: block; }
-    #z-bar span { margin-left: 16px; }
-    #z-body { padding: 18px 40px; font-size: 25px; line-height: 1.5; }
-    #z-body p { margin: 0; white-space: pre; }
-    .h { color: #a1a1aa; }
-    .ok { color: #ffffff; }
-    .pass { color: #34d399; font-weight: 700; }
-    #z-sig mark { background: #ffffff; color: #111113; padding: 0 4px; border-radius: 4px; }
-    #z-final { color: #34d399; font-weight: 700; margin-top: 8px !important; }
-    #z-tests { position: absolute; left: 192px; top: 844px; font-size: 30px; color: #52525b; }
-    #z-tests b { color: #111113; }
-    #z-end { position: absolute; inset: 0; background: #fafaf9; }
-    #z-mark { position: absolute; left: 540px; top: 300px; width: 168px; height: 168px; }
-    #z-word { position: absolute; left: 740px; top: 290px; font-size: 156px; font-weight: 700; letter-spacing: -0.045em; line-height: 1.1; }
-    #z-line { position: absolute; left: 546px; top: 520px; font-size: 72px; font-weight: 700; letter-spacing: -0.03em; color: #52525b; }
+    #z-mark { position: absolute; left: 540px; top: 270px; width: 168px; height: 168px; }
+    #z-word { position: absolute; left: 740px; top: 260px; font-size: 156px; font-weight: 700; letter-spacing: -0.045em; line-height: 1.1; }
+    #z-line { position: absolute; left: 546px; top: 490px; font-size: 72px; font-weight: 700; letter-spacing: -0.03em; color: #52525b; }
     #z-line span { display: inline-block; margin-right: 0.22em; }
-    #z-repo { position: absolute; left: 548px; top: 664px; font-size: 38px; color: #111113; }
-    #z-event { position: absolute; left: 548px; top: 728px; font-size: 28px; color: #71717a; }
+    .url { position: absolute; left: 548px; font-size: 38px; }
+    .url small { font-family: "Inter", sans-serif; font-size: 28px; color: #71717a; margin-left: 14px; }
+    #z-live { top: 630px; } #z-repo { top: 690px; }
+    #z-event { position: absolute; left: 548px; top: 770px; font-size: 28px; color: #71717a; }
   </style>
   <div id="root" data-composition-id="close" data-width="1920" data-height="1080">
-    <div id="z-trust" class="clip" data-start="0" data-duration="6.7">
-      <div id="z-term">
-        <div id="z-bar"><i></i><i></i><i></i><span>tailchain · ./judge.sh</span></div>
-        <div id="z-body">
-          <p class="ok">$ ./judge.sh</p>
-          <p class="h z-a">== 1/3 verify the Relate 1.6.0 pin (signature, then hashes)</p>
-          <p id="z-sig" class="ok z-a"><mark>signature ok</mark>: vendor/SHA256SUMS (relate-release, ed25519)</p>
-          <p class="ok z-a">hashes ok: vendor/assets.json matches vendor/SHA256SUMS</p>
-          <p class="ok z-a">pins ok: requirements-judge.txt lists the 5 relate-db 1.6.0 wheels of vendor/assets.json</p>
-          <p class="h z-b">== 2/3 install relate-db==1.6.0 into .venv</p>
-          <p class="ok z-b">installed from PyPI (hash-pinned)</p>
-          <p class="h z-b">== 3/3 the judge's three checks (committed demo bundle, no month stores)</p>
-          <p class="ok z-b">-- (a) why: the hero flight traced back to its root</p>
-          <p class="pass z-b">  PASS</p>
-          <p class="ok z-b">-- (b) blast: PHL departures cancelled 14:00-18:00 UTC on 2026-09-21</p>
-          <p class="pass z-b">  PASS</p>
-          <p class="ok z-b">-- (c) why: same official reason (late aircraft), the opposite answer</p>
-          <p class="pass z-b">  PASS</p>
-          <p id="z-final">judge.sh: all checks PASS in 4s</p>
-        </div>
-      </div>
-      <div id="z-tests">and <b>80 Python tests</b> and <b>36 node tests</b> pass</div>
-    </div>
-    <div id="z-end" class="clip" data-start="6.5" data-duration="5.2">
+    <div id="z-end" class="clip" data-start="0" data-duration="4.8">
       <svg id="z-mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#111113"/><path id="z-mline" d="M11.5 18.3 20.5 13.7" stroke="#fff" stroke-width="2" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110"/><circle id="z-d1" cx="9" cy="20" r="3.2" fill="#b45309"/><circle id="z-d2" cx="23" cy="12" r="3.2" fill="#fff"/></svg>
       <div id="z-word">TailChain</div>
       <div id="z-line"><span>Blame</span><span>follows</span><span>the</span><span>plane.</span></div>
-      <div id="z-repo" class="mono" data-var-text="repo">github.com/Dharrnn/tailchain</div>
+      <div id="z-live" class="url mono">dharrnn.github.io/tailchain<small>try it in your browser</small></div>
+      <div id="z-repo" class="url mono" data-var-text="repo">github.com/Dharrnn/tailchain</div>
       <div id="z-event">Relate by Neo4j Hackathon 2026 · Context, connected</div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     const E = "expo.out";
-    tl.fromTo("#z-term", { y: 40, opacity: 1 }, { y: 0, opacity: 1, duration: 0.45, ease: E }, 0);
-    tl.fromTo(".z-a", { opacity: 0 }, { opacity: 1, duration: 0.12, stagger: 0.1 }, 0.45);
-    tl.fromTo("#z-sig mark", { backgroundColor: "rgba(255,255,255,0)", color: "#ffffff" }, { backgroundColor: "rgba(255,255,255,1)", color: "#111113", duration: 0.2 }, 1.8);
-    tl.fromTo(".z-b", { opacity: 0 }, { opacity: 1, duration: 0.1, stagger: 0.06 }, 3.4);
-    tl.fromTo("#z-final", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.3, ease: E }, 4.15);
-    tl.fromTo("#z-tests", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.4);
-    // end card: the mark is a tail chain (two legs, one link), drawn in
-    tl.fromTo("#z-end", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 6.5);
-    tl.fromTo("#z-mark", { scale: 0.8, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.5, ease: E }, 6.55);
-    tl.fromTo("#z-d1", { scale: 0, transformOrigin: "9px 20px" }, { scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 6.75);
-    tl.fromTo("#z-mline", { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 6.95);
-    tl.fromTo("#z-d2", { scale: 0, transformOrigin: "23px 12px" }, { scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 7.2);
-    tl.fromTo("#z-word", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 6.9);
-    tl.fromTo("#z-line span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.07 }, 8.0);
-    tl.fromTo(["#z-repo", "#z-event"], { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.15 }, 9.0);
+    // the mark is a tail chain (two legs, one link), drawn in
+    tl.fromTo("#z-mark", { scale: 0.8, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.5, ease: E }, 0);
+    tl.fromTo("#z-d1", { scale: 0, transformOrigin: "9px 20px" }, { scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 0.15);
+    tl.fromTo("#z-mline", { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 0.35);
+    tl.fromTo("#z-d2", { scale: 0, transformOrigin: "23px 12px" }, { scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 0.6);
+    tl.fromTo("#z-word", { opacity: 1, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 0);
+    tl.fromTo("#z-line span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.07 }, 1.45);
+    tl.fromTo(["#z-live", "#z-repo", "#z-event"], { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.12 }, 2.3);
     window.__timelines["close"] = tl;
   </script>
 </template>

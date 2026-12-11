@@ -11,3 +11,5 @@ snapshots/
 assets/capture/
 # raw TTS takes before loudness normalisation
 assets/voice/raw/
+assets/capture-cut1/
+poster/*.png

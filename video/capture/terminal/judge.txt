@@ -5,6 +5,7 @@ pins ok: requirements-judge.txt lists the 5 relate-db 1.6.0 wheels of vendor/ass
 == 2/3 install relate-db==1.6.0 into .venv
 installed from PyPI (hash-pinned)
 relate binding imported
+relate CLI: Relate v1.6.0 (tools/relate)
 == 3/3 the judge's three checks (committed demo bundle, no month stores)
 -- (a) why: the hero flight traced back to its root
 $ tailchain why OH5376 --date 2026-09-21

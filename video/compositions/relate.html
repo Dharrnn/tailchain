@@ -1,0 +1,92 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #fafaf9; font-family: "Inter", sans-serif; color: #111113; overflow: hidden; }
+    #root .mono { font-family: "JetBrains Mono", monospace; }
+    .pane { position: absolute; inset: 0; }
+    .cap { position: absolute; left: 192px; top: 96px; font-size: 52px; font-weight: 700; letter-spacing: -0.025em; }
+    .cap span { color: #71717a; font-weight: 600; }
+    .code { position: absolute; left: 192px; top: 200px; width: 1536px; background: #111113; border-radius: 16px; padding: 28px 36px; font-family: "JetBrains Mono", monospace; font-size: 26px; line-height: 1.55; color: #d4d4d8; box-shadow: 0 24px 60px rgba(17,17,19,.22); white-space: pre-wrap; }
+    .code .k { color: #93c5fd; } .code .c { color: #71717a; } .code .p { color: #a1a1aa; }
+    .hl { background: rgba(245,158,11,0.18); border-radius: 6px; box-shadow: 0 0 0 4px rgba(245,158,11,0.18); color: #ffffff; }
+    /* 1. the file */
+    #r-file { position: absolute; left: 192px; top: 230px; width: 1536px; height: 520px; background: #fff; border-radius: 16px; box-shadow: 0 16px 40px rgba(17,17,19,.10), 0 0 0 1px #e4e4e7; padding: 56px 64px; }
+    #r-file .icon { position: absolute; left: 64px; top: 64px; width: 150px; height: 190px; background: #111113; border-radius: 10px 44px 10px 10px; }
+    #r-file .icon::after { content: ".rl"; position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 40px; color: #fde68a; }
+    #r-file .name { position: absolute; left: 260px; top: 66px; font-family: "JetBrains Mono", monospace; font-size: 64px; font-weight: 700; }
+    #r-file .size { position: absolute; left: 260px; top: 160px; font-size: 40px; color: #52525b; font-weight: 600; }
+    #r-file .what { position: absolute; left: 64px; top: 320px; right: 64px; font-size: 36px; line-height: 1.5; }
+    #r-file .what b { font-family: "JetBrains Mono", monospace; font-weight: 700; }
+    /* 4. the page */
+    #r-page { position: absolute; left: 96px; top: 190px; width: 1728px; height: 660px; border-radius: 14px; overflow: hidden; box-shadow: 0 16px 40px rgba(17,17,19,.12), 0 0 0 1px #e4e4e7; background: #fafaf9; }
+    #r-pcam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    #r-pcam img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #r-ci { position: absolute; left: 192px; top: 800px; font-size: 34px; font-weight: 700; display: flex; gap: 16px; align-items: center; }
+    #r-ci i { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: #047857; }
+    #r-ci span { font-weight: 500; color: #52525b; }
+  </style>
+  <div id="root" data-composition-id="relate" data-width="1920" data-height="1080">
+    <div id="r-p1" class="pane clip" data-start="0" data-duration="3.35">
+      <div class="cap">One Relate file <span>· the whole graph</span></div>
+      <div id="r-file"><div class="icon"></div><div class="name">bundles/demo.rl</div><div class="size">18 MB, one file, 19-23 Sep 2026</div>
+        <div class="what"><b>75,448</b> legs · <b>67,072</b> NEXT_ON_TAIL · <b>5,224</b> aircraft · <b>349</b> airports · <b>4,304</b> hub banks · <b>199</b> FAA programs · <b>15,392</b> weather hours · <b>22,323</b> Decisions</div></div>
+    </div>
+    <div id="r-p2" class="pane clip" data-start="3.3" data-duration="1.75">
+      <div class="cap">Cypher 25 <span>· the walk back as one quantified path</span></div>
+      <div class="code"><span class="k">CYPHER 25</span>
+<span class="k">MATCH</span> (l:Leg {id: $id})
+<span class="k">MATCH</span> p = (l) <span class="hl">((b:Leg)&lt;-[r:NEXT_ON_TAIL]-(a:Leg)</span>
+              <span class="k">WHERE NOT</span> a.cancelled <span class="k">AND</span> a.arr_delay - <span class="c">…turn slack…</span> &gt;= $threshold)<span class="hl">{1,6}</span> (root:Leg)
+<span class="k">RETURN</span> root.id <span class="k">AS</span> root_leg_id, length(p) <span class="k">AS</span> hops
+<span class="c">// queries/why_root_qpp.cypher: agrees with the walk on 8,218 of 8,699 Decisions rooted 1+ flights back</span></div>
+    </div>
+    <div id="r-p3" class="pane clip" data-start="5.0" data-duration="2.15">
+      <div class="cap">Full-text SEARCH <span>· then the graph</span></div>
+      <div class="code"><span class="p">$</span> ./tailchain.sh search thunderstorms chicago
+5 FAA programs match 'thunderstorms chicago' (full-text, then the graph):
+  20260919-027 ground stop MDW, thunderstorms, …: 6 flights waited while it was in force …
+<span class="hl">  20260919-020 ground stop ORD, thunderstorms, 2026-09-19T09:30Z-10:52Z: 60 flights waited while it was in force (2346 min), 80 departed under it; 179 TailChain decisions cite it</span> (179 not the airline's, 0 the airline's)
+  20260919-028 ground stop ORD, thunderstorms, …: 123 flights waited while it was in force …</div>
+    </div>
+    <div id="r-p4" class="pane clip" data-start="7.1" data-duration="1.85">
+      <div class="cap">Relate WASM <span>· in your browser tab, kept in OPFS</span></div>
+      <div id="r-page"><div id="r-pcam"><img src="assets/capture/oh-top.png" alt="The page: 75,448 legs loaded into Relate 1.6.0 WASM in this tab, kept for the next visit"></div></div>
+    </div>
+    <div id="r-p5" class="pane clip" data-start="8.9" data-duration="2.75">
+      <div class="cap">Two MCP servers <span>· one file</span></div>
+      <div class="code"><span class="c">// demo/mcp.json</span>
+"tailchain": { "command": ".venv/bin/python",
+               "args": ["-m", "tailchain.cli", "mcp", "--store", <span class="hl">"bundles/demo.rl"</span>] },
+"relate":    { "command": "tools/relate",
+               "args": ["serve", "--database", <span class="hl">"bundles/demo.rl"</span>, "--mcp", "stdio", "--read-only"] }
+<span class="c">// TailChain's tools (why_late, precedents, …) next to Relate's own read_cypher and get_schema</span></div>
+    </div>
+    <div id="r-p6" class="pane clip" data-start="11.6" data-duration="3.8">
+      <div class="cap">Signed, checked <span>· ./judge.sh</span></div>
+      <div class="code" style="top:180px;font-size:24px;line-height:1.45"><span class="p">$</span> ./judge.sh
+== 1/3 verify the Relate 1.6.0 pin (signature, then hashes)
+<span class="hl">signature ok: vendor/SHA256SUMS (relate-release, ed25519)</span>
+hashes ok: vendor/assets.json matches vendor/SHA256SUMS
+…
+-- (a) why: the hero flight traced back to its root
+  PASS
+-- (b) blast: PHL departures cancelled 14:00-18:00 UTC on 2026-09-21
+  PASS
+-- (c) why: same official reason (late aircraft), the opposite answer
+  PASS
+<span id="r-pass" style="color:#34d399;font-weight:700">judge.sh: all checks PASS in 4s</span></div>
+      <div id="r-ci"><i></i>CI on GitHub Actions: success <span>· judge.sh, unit and web tests on Ubuntu and macOS</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const E = "expo.out";
+    const swap = (sel, at) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15 }, at);
+    tl.fromTo("#r-file", { y: 30 }, { y: 0, duration: 0.45, ease: E }, 0);
+    swap("#r-p2", 3.3); swap("#r-p3", 5.0); swap("#r-p4", 7.1); swap("#r-p5", 8.9); swap("#r-p6", 11.6);
+    // the page: the load line, 75,448 legs in the tab, kept for the next visit
+    tl.fromTo("#r-pcam", { x: 864 - 700 * 1.45, y: 330 - 566 * 1.45, scale: 1.45 }, { x: 864 - 700 * 1.45, y: 330 - 566 * 1.45, scale: 1.45, duration: 0.01 }, 7.1);
+    tl.fromTo("#r-pass", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 13.8);
+    tl.fromTo("#r-ci", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 14.0);
+    window.__timelines["relate"] = tl;
+  </script>
+</template>

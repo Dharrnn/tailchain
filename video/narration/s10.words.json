@@ -1,38 +1,38 @@
 [
   {
-    "text": "Tail",
-    "start": 0.02,
-    "end": 0.44,
+    "text": "tail",
+    "start": 0.03,
+    "end": 0.4,
     "id": "w0"
   },
   {
     "text": "chain,",
-    "start": 0.44,
-    "end": 1.1,
+    "start": 0.4,
+    "end": 1.03,
     "id": "w1"
   },
   {
     "text": "blame",
-    "start": 1.1,
-    "end": 1.35,
+    "start": 1.03,
+    "end": 1.27,
     "id": "w2"
   },
   {
     "text": "follows",
-    "start": 1.44,
-    "end": 1.72,
+    "start": 1.37,
+    "end": 1.67,
     "id": "w3"
   },
   {
     "text": "the",
-    "start": 1.72,
-    "end": 1.86,
+    "start": 1.75,
+    "end": 1.92,
     "id": "w4"
   },
   {
     "text": "plane.",
-    "start": 1.91,
-    "end": 2.31,
+    "start": 1.92,
+    "end": 2.3,
     "id": "w5"
   }
 ]

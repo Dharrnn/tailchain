@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #fafaf9; font-family: "Inter", sans-serif; color: #111113; overflow: hidden; }
+    #t-pair { position: absolute; inset: 0; background: #fafaf9; }
+    #t-title { position: absolute; left: 192px; top: 150px; font-size: 92px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.04; }
+    #t-title span { display: inline-block; margin-right: 0.22em; }
+    #t-cards { position: absolute; left: 192px; top: 400px; width: 1536px; height: 501px; }
+    #t-frame { position: absolute; inset: 0; overflow: hidden; background: #fafaf9; }
+    #t-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    #t-video, #t-last { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: fill; }
+  </style>
+  <div id="root" data-composition-id="twin" data-width="1920" data-height="1080">
+    <div id="t-frame">
+      <div id="t-cam">
+        <video id="t-video" class="clip" src="assets/capture/twin.mp4" data-start="2.0" data-duration="12.6" data-media-start="0.2" data-track-index="1" muted playsinline></video>
+        <img id="t-last" class="clip" src="assets/capture/twin-last.png" data-start="14.55" data-duration="1.45" data-track-index="2" alt="">
+      </div>
+    </div>
+    <div id="t-pair" class="clip" data-start="0" data-duration="2.1">
+      <div id="t-title"><span>Same</span><span>official</span><span>reason.</span><br><span>Opposite</span><span>answers.</span></div>
+      <img id="t-cards" src="assets/capture/pair.png" alt="The page's two flights: OH5376 not the airline, DL1018 the airline">
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const E = "expo.out", M = "power2.inOut";
+    // the page's own two cards
+    tl.fromTo("#t-title span", { opacity: 1, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, stagger: 0.05 }, 0);
+    tl.fromTo("#t-cards", { y: 20, filter: "blur(6px)" }, { y: 0, filter: "blur(0px)", duration: 0.4, ease: E }, 0);
+    tl.to("#t-pair", { opacity: 0, duration: 0.12 }, 1.98);
+    // the real page (video media time = scene time - 1.8); frame a CSS point (cx, cy) at screen centre with scale s
+    const at = (cx, cy, s) => ({ x: 960 - cx * s, y: 500 - cy * s, scale: s });
+    tl.fromTo("#t-cam", { ...at(930, 560, 1.3), filter: "blur(8px)" }, { ...at(930, 560, 1.3), filter: "blur(0px)", duration: 0.25, ease: E }, 2.0);
+    // DL1018's answer lands and the page scrolls to it: follow
+    tl.to("#t-cam", { ...at(955, 690, 1.4), duration: 0.6, ease: M }, 4.25);
+    // back to the box for the ticket number (the page jumps to the top at media 6.5)
+    tl.set("#t-cam", at(930, 560, 1.3), 8.3);
+    // AA5376: sold by American, operated by OH as OH5376
+    tl.to("#t-cam", { ...at(955, 470, 1.4), duration: 0.6, ease: M }, 10.25);
+    window.__timelines["twin"] = tl;
+  </script>
+</template>

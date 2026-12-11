@@ -2,7 +2,8 @@
 
 <!-- Type: Explanation -->
 
-- **Status:** Live (A was built; B and C were not)
+- **Status:** Outdated. Cut 1 built A. Cut 2 follows the lead's beat sheet in `SPEC.md`, written after
+  judges reviewed cut 1.
 - **Last reviewed:** 2026-12-11
 
 ## A. Follow the plane (built, recommended)

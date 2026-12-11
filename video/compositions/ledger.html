@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #fafaf9; font-family: "Inter", sans-serif; color: #111113; overflow: hidden; }
+    #l-head { position: absolute; left: 192px; top: 96px; font-size: 52px; font-weight: 700; letter-spacing: -0.025em; }
+    #l-sub { position: absolute; left: 192px; top: 170px; font-size: 30px; color: #52525b; }
+    #l-term { position: absolute; left: 192px; top: 240px; width: 1536px; height: 620px; background: #111113; border-radius: 16px; padding: 26px 36px; font-family: "JetBrains Mono", monospace; font-size: 24px; line-height: 1.5; color: #e4e4e7; box-shadow: 0 24px 60px rgba(17,17,19,.22); }
+    #l-term p { margin: 0; }
+    .p { color: #a1a1aa; }
+    .dec { color: #a1a1aa; margin-top: 10px !important; }
+    .ag { color: #ffffff; font-weight: 700; margin-top: 16px !important; }
+    .ag span { color: #f87171; }
+    .why { color: #d4d4d8; padding-left: 28px; }
+    mark { background: #fde68a; color: #111113; padding: 0 4px; border-radius: 4px; }
+  </style>
+  <div id="root" data-composition-id="ledger" data-width="1920" data-height="1080">
+    <div id="l-stage" class="clip" data-start="0" data-duration="7.4">
+      <div id="l-head">The Judgment Ledger: 24 judgments, 48 commits</div>
+      <div id="l-sub">three agents, 12 open Decisions, one shared Relate graph · the two agents on each Decision agreed on 11 of 12</div>
+      <div id="l-term">
+        <p><span class="p">$</span> ./tailchain.sh ledger show 2026-09-21:AA:2976:ORD --ledger bundles/ledger-demo.rl</p>
+        <p class="dec">why:2026-09-21:AA:2976:ORD: TailChain decided untraceable (cause unknown, confidence low, rules agree, needs judgment)</p>
+        <p class="ag l-a1">#1 agent-b (claude sonnet (Claude Code -p)) … commit 44: <span>controllable</span>, confidence 0.90</p>
+        <p class="why l-a1">AA2976 ORD-CLT arrived +615, and BTS codes <mark>511 min as carrier</mark> on this leg itself (carrier_min 511, late aircraft 104, NAS and weather 0). …</p>
+        <p class="ag l-a2">#1 agent-a (claude sonnet (Claude Code -p)) … commit 46: <span>controllable</span>, confidence 0.90</p>
+        <p class="why l-a2">AA2976 arrived +615: BTS codes <mark>carrier 511</mark> on its own leg, with late_aircraft 104 and NAS/weather 0. … the 511 carrier minutes dominate and were added at AA2976 itself, so the airline's own delay is clear …</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const E = "expo.out";
+    tl.fromTo("#l-head", { opacity: 1, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 0);
+    tl.fromTo("#l-term", { y: 40 }, { y: 0, duration: 0.45, ease: E }, 0);
+    tl.fromTo("#l-sub", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.8);
+    tl.fromTo(".l-a1", { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.12 }, 2.2);
+    tl.fromTo(".l-a2", { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.12 }, 3.6);
+    window.__timelines["ledger"] = tl;
+  </script>
+</template>

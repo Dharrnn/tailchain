@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #fafaf9; font-family: "Inter", sans-serif; color: #111113; overflow: hidden; }
+    .win { position: absolute; left: 96px; top: 50px; width: 1728px; height: 830px; border-radius: 14px; overflow: hidden; background: #fafaf9; box-shadow: 0 16px 40px rgba(17,17,19,.12), 0 0 0 1px #e4e4e7; }
+    .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    #n-cam1, #n-cam1 img { width: 2640px; height: 2600px; }
+    #n-cam2, #n-cam2 img { width: 2640px; height: 1728px; }
+    #n-cam3, #n-cam3 img { width: 2640px; height: 2200px; }
+    .cam img { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="next" data-width="1920" data-height="1080">
+    <div id="n-fwd" class="clip" data-start="0" data-duration="4.35">
+      <div class="win"><div id="n-cam1" class="cam"><img src="assets/capture/next-fwd.png" alt="What happens next: the plane's later flights, forward to what it reached"></div></div>
+    </div>
+    <div id="n-bank" class="clip" data-start="4.2" data-duration="5.9">
+      <div class="win"><div id="n-cam2" class="cam"><img src="assets/capture/next-bank.png" alt="Connections it made impossible at the hub: 35 departures"></div></div>
+    </div>
+    <div id="n-blast" class="clip" data-start="10.0" data-duration="6.8">
+      <div class="win"><div id="n-cam3" class="cam"><img src="assets/capture/blast.png" alt="Blast radius around PHL: 85 cancelled departures, 72 downstream legs"></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const E = "expo.out", M = "power2.inOut";
+    // frame an image point (cx, cy) at the window centre (864, 415) with scale s
+    const at = (cx, cy, s) => ({ x: 864 - cx * s, y: 415 - cy * s, scale: s });
+    // 1. this plane's next flights, forward from where it started
+    tl.fromTo("#n-cam1", { ...at(1320, 640, 0.66), filter: "blur(8px)" }, { ...at(1320, 640, 0.66), filter: "blur(0px)", duration: 0.3, ease: E }, 0);
+    tl.to("#n-cam1", { ...at(1100, 1380, 0.72), duration: 0.9, ease: M }, 2.4);
+    // 2. the hub: 35 departures it could not connect to
+    tl.fromTo("#n-bank", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 4.2);
+    tl.fromTo("#n-cam2", at(1320, 780, 0.66), { ...at(1320, 780, 0.66), duration: 0.01 }, 4.2);
+    tl.to("#n-cam2", { ...at(1100, 760, 0.8), duration: 0.9, ease: M }, 7.4);
+    // 3. the blast radius around PHL: 85 cancelled, 72 reached 1-4 hops later
+    tl.fromTo("#n-blast", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 10.0);
+    tl.fromTo("#n-cam3", at(1300, 1000, 0.62), { ...at(1300, 1000, 0.62), duration: 0.01 }, 10.0);
+    tl.to("#n-cam3", { ...at(1930, 1260, 1.05), duration: 0.9, ease: M }, 12.9);
+    window.__timelines["next"] = tl;
+  </script>
+</template>

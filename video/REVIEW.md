@@ -1,4 +1,4 @@
-# Review: TailChain demo film
+# Review: TailChain demo film (cut 2)
 
 <!-- Type: Reference -->
 
@@ -8,120 +8,106 @@
 
 ## What was built
 
-- **Film:** `tailchain-demo.mp4`, 1920 x 1080, 30 fps, 109 s (1:49). **Poster:** `poster.png`,
-  1280 x 720, taken from the frame at 45.6 s.
-- **Storyline:** A, "Follow the plane" (`STORYLINES.md`). The other two were not built:
-  - B, a courtroom, which invites "owed" language.
-  - C, a departure board, which never tells the walk.
+- **Film:** `tailchain-demo.mp4`, 1920 x 1080, 30 fps, 1:54.6. The target was 1:50 and the hard cap is
+  2:00. **Poster:** `poster.png`, 1280 x 720, made from `poster/poster.html` (the graph card under "Same
+  official reason. Opposite answers.").
+- **Storyline:** the lead's cut-2 beat sheet (`SPEC.md`). Cut 1's scenes are retired.
 
 ### Scenes
 
-| Time | Scene | What plays |
+| Film time | Scene | What plays |
 |---|---|---|
-| 0-16.4 | `hook` | The 40.9% bar. "Late aircraft" is struck through as a symptom. OH5376's card with three unknown earlier legs. |
-| 16.4-27 | `graph` | `:Leg` nodes and `NEXT_ON_TAIL`, thousands of chains, three counts, then the real page's graph view. |
-| 27-46.2 | `walk` | Three hops back to OH5626, NAS 202. "Not the airline." |
-| 46.2-57.4 | `contrast` | Real screencast: DL1018 typed and looked up, "The airline". Then the page's two cards. |
-| 57.4-67.8 | `context` | The real graph's `WAITED_DURING {overlap_min: 87}`, then the timeline of the 206-minute wait. |
-| 67.8-84 | `agent` | The real Claude run on the MCP tools, with 126, 74 and 17 highlighted. |
-| 84-97.3 | `browser` | Live badge and the 75,448-leg load line, Under the hood counts, the Cypher sheet with PROFILE, and the CLI next to the page with the same words. |
-| 97.3-109 | `close` | `judge.sh` output, then the end card. |
+| 0-10 | `hook` | Departure board (OH5376, DELAYED, LATE AIRCRAFT), then the real answer and its graph card, "Not the airline." |
+| 10-21.4 | `fact` | 40.9% (September 2026, BTS) as a symptom, not a cause; the graph card walked back to the ROOT. |
+| 21.4-37.4 | `twin` | The page's two cards; screencast: DL1018, "The airline"; AA5376, the ticket number (MARKETED_BY). |
+| 37.4-54.2 | `next` | Forward panel, hub card (35 departures), blast map (85 cancelled, 72 reached). |
+| 54.2-65.2 | `whatif` | `./tailchain.sh whatif` output; -696 delay minutes, 4 late legs → 0, rolled back. |
+| 65.2-76.6 | `evals` | Agent eval: 24/24 with the tools, 18/24 with the raw graph, 13/24 with the flight record only. |
+| 76.6-84 | `ledger` | The Judgment Ledger, `ledger show` for AA2976. |
+| 84-94.4 | `watch` | The live watcher's OH5626 alert; 83.5% right over the day, median warning 193 min. |
+| 94.4-109.8 | `relate` | One .rl file, a Cypher 25 quantified path, SEARCH then the graph, WASM with OPFS, two MCP servers, `judge.sh` and CI. |
+| 109.8-114.6 | `close` | "TailChain. Blame follows the plane." and both links. |
 
-## Real and designed
+## Every on-screen number, and where it was checked
 
-### Real
+| Claim | Source |
+|---|---|
+| 40.9%, 3.70 M of 9.05 M, carrier 29.6%, NAS 24.6% | re-summed from `data/raw/bts/2026-09.zip` |
+| The graph card, DL1018 and AA5376 answers | real page, captured after the full graph loaded |
+| 35 departures at Washington and Philadelphia; three later flights, up to 190 min | the page's hub and forward cards (`facts.json`) |
+| 85 cancelled, 72 legs reached in 1-4 hops (22, 19, 16, 15 per hop) | the page's blast panel; same as `./tailchain.sh blast --airport PHL ...` |
+| -696 minutes, 8 legs, 4 → 0 late, rolled back | `./tailchain.sh whatif OH5376 --date 2026-09-21` (`capture/terminal/whatif.txt`) |
+| 24/24, 18/24, 13/24; Claude Sonnet, n = 24 | `results/agent_eval_before_after.json`, `docs/agent-eval.md` |
+| 24 judgments, 48 commits, 12 Decisions, 11 of 12 agree; AA2976 cites 511 carrier minutes | `results/ledger_summary.json`; `ledger show` (`capture/terminal/ledger.txt`) |
+| OH5376 +178 carried, 3 h 28 min ahead | a real `replay` + `watch` run (`capture/terminal/watch.txt`) |
+| 83.5% of 3,729 flags right, median 193 min, base rate 33.5% | `results/live_alert_quality.json` (3,113 of 3,729; 6,749 of 20,119) |
+| The O'Hare ground stop: 60 waited, 179 cite it | `./tailchain.sh search thunderstorms chicago` (`capture/terminal/search.txt`) |
+| `bundles/demo.rl` is 18 MB (18,042,880 bytes), and the node and relationship counts | `ls`, README, and the page's Under the hood |
+| The QPP agrees on 8,218 of 8,699 Decisions | README |
+| `judge.sh: all checks PASS in 4s`; CI success | a fresh `./judge.sh` on this checkout; `gh run list --workflow CI` (latest completed run: success) |
 
-- Every page frame is the real page, served from the repo and captured live in a fresh Chromium
-  profile after the whole graph loaded ("Live in 18.9 s: 75,448 legs ..."). That covers
-  `assets/capture/*.png` and the DL1018 screencast.
-- The terminal text is real output:
-  - `tailchain why`, saved in `capture/terminal/why-*.txt`.
-  - `./judge.sh`, saved in `capture/terminal/judge.txt`. The film shows lines from it unchanged.
-- The agent lines are quoted unedited from `demo/agent-runs/oh5376.md`.
-- The tool results are excerpts of that file's JSON. The keys and values are unchanged and only
-  compacted onto fewer lines.
+## Choices that go beyond the beat sheet
 
-### Designed
-
-- The hook bar, drawn from BTS September 2026 numbers that were re-summed from
-  `data/raw/bts/2026-09.zip`: 40.9 / 29.6 / 24.6 / 4.7 / 0.1%, 3.70 M of 9.05 M.
-- The leg cards and hops. Their numbers come from the CLI's chain.
-- The node field. It is illustrative, and the counts on it are real.
-- The FAA timeline. Its times come from the page and the brief.
-- The end card.
-
-### Taken from the lead, not re-run here
-
-- "80 Python tests and 36 node tests pass". `.venv` has no pytest.
+- **The eval shows a third row, the raw Relate graph at 18/24.** `docs/agent-eval.md` now says the 24/24
+  arm relays TailChain's computed verdict. The row text says so, and the raw-graph arm (no stored
+  verdicts, 23 of 24 runs walked `NEXT_ON_TAIL` themselves) is the honest test of the graph. The voice
+  says only 24 and 13, as briefed.
+- **The page's forward card says "Flagged 3 h 30 min ahead" for OH5376.** The watcher's alert says
+  3 h 28 min. They are different moments, the departure at 21:28Z against the 21:30Z replay step. Only
+  the watcher's figure is spoken or enlarged.
+- **Display text is shortened in two places, never edited:**
+  - Terminal paths: `--into live/` is shortened from the scratch path the replay actually wrote to.
+  - Ledger and watcher lines are cut with "…".
 
 ## Measured, looked at, and not checked
 
 ### Measured
 
 - `hyperframes check`: 0 errors.
-- Loudness of each voice clip: normalised to -16 LUFS, peak -1.5 dBTP.
-- The music bed sits at volume 0.15 under the voice. That is about -30 LUFS.
-- The rendered mix (`hyperframes audio`) measures -14.7 LUFS integrated, -1.0 dBTP true peak, with
-  no clipping. To get there, the voice clips play at `data-volume` 0.85. The first render measured
-  -13.4 LUFS.
+- Voice clips normalised to -16 LUFS and played at 0.85.
+- The rendered mix measures -14.9 LUFS integrated, -2.1 dBTP true peak, with no clipping
+  (`hyperframes audio`).
 
 ### Looked at
 
-- Snapshot sheets at the QA times in `SPEC.md`.
-- The review set: beats, 7 seams, and the phone sheet.
+- Snapshot sheets at every QA time.
+- The review set: beats, 9 seams, and the phone sheets.
+- Blank frames at four seams were fixed: the incoming scenes now enter by blur or by a slide, not from
+  empty.
 
 ### Not checked
 
-- Nobody listened to the sound. Levels and hit times were measured, not heard.
-- The voice is Kokoro `af_heart`, read locally.
-- The transcript heard "Claude" as "clod". Kokoro may say it slightly oddly.
-
-## Fixed in review
-
-| Time | Shot | Problem → fix |
-|---|---|---|
-| 15.6 s | Hook card | The route wrapped and pushed the "late aircraft" line out of the card → set the route as codes (`DCA → GRR`) with a city line, like the walk cards. |
-| 48.5 s | Contrast | Page coordinates were taken from the wrong capture scale, so the form sat off-frame → re-measured from the screencast. The camera now follows the page's own scroll. |
-| 63-66 s | Context | Dashed drop lines crossed the advisory and wait labels → moved both labels clear of the lines. |
-| 95.5 s | Browser | The page summary rendered at about 15 px → re-captured `#dir .summary` in a 900 px tab (`oh-summary-narrow.png`), so it shows at about 34 px. |
-| 16.4, 27, 67.8, 97.3 s | Seams | Incoming scenes faded up from an empty ground for 2-3 frames → they now enter by blur or by a slide only. |
-| 17-23 s | Graph counts | The counts swapped too fast to read → they now stack, each held until the cut. |
+- Nobody listened to the sound.
+- The narration is Kokoro `af_heart`, read locally. HeyGen voices were refused on this sign-in
+  (`hf_subscription_required`).
 
 ## Warnings kept on purpose
 
-- **`text_below_floor`:**
-  - Browser chrome URLs are marked `data-layout-ignore`.
-  - `NEXT_ON_TAIL` labels on the zoomed-out field.
-  - Card details at the 0.7 overview. Each was read at full size during its hop.
-  - Terminal footers.
 - **`line_unread`:**
-  - The long CLI summary and the agent's FAA line are on screen to show they exist and match, not
-    to be read in full.
-  - The hop labels are read during the hop.
+  - The montage code panels in `relate`. The highlighted line is the read, not the whole panel.
+  - The long CLI and ledger lines, which show that the real output exists.
+- **`text_below_floor`:**
+  - The departure board's column labels.
+  - Terminal headers and footers.
+- **`nested_media_start_basis_ambiguous`:** the screencast's `data-start` is meant to be local to its
+  scene.
 
 ## Weakest shot, and what I would change with more time
 
-- **Weakest shot:** the zoomed-out graph field (19-23 s). It reads as "many chains", but the
-  chains are abstract.
-- **What I would change:** a real sample of tail chains from `bundles/demo.rl`, laid out by
-  aircraft, would make it true as well as illustrative.
-
-## The voice
-
-- HeyGen Voice Turbo was refused on this sign-in with `hf_subscription_required` ("a HyperFrames
-  Pro feature"), so nothing was charged.
-- The narration is Kokoro-82M `af_heart`, run locally (`npx hyperframes tts`).
-- To re-voice with HeyGen once a plan allows it, regenerate `assets/voice/s1..s10.wav` from
-  `narration/s*.txt`. Then re-transcribe to `narration/s*.words.json`, run
-  `python3 narration/build_captions.py`, and re-time the scene cues if the clip lengths change.
+- **Weakest shot:** the Relate montage (94-110 s). Each panel holds about 2 s, so it reads as proof
+  that the pieces exist, not as an explanation.
+- **What I would change:** with more time, cut one panel and hold the SEARCH → graph panel longer.
 
 ## Re-capture and re-render
 
 1. Serve the repo root:
    `python3 -m http.server 8940 --bind 127.0.0.1 --directory ..`.
-2. From `video/`, run `npm i`, then `node capture/capture.mjs`. To redo only some parts, set
-   `ONLY=oh,lookup,dl,narrow`.
-3. Render: `npx hyperframes render -q delivery --video-frame-format png -o tailchain-demo.mp4`.
+2. From `video/`, run `node capture/capture.mjs`. To redo only some parts, set `ONLY=oh,twin,hood,pair`.
+3. Copy `assets/capture/oh-cx-3x.png` to `poster/`.
+4. Render the film: `npx hyperframes render -q delivery --video-frame-format png -o tailchain-demo.mp4`.
+5. Render the poster: `npx hyperframes snapshot poster/poster.html --at 0`, then scale the frame to
+   1280 x 720.
 
-The DL1018 screencast timing drives the `contrast` scene and the typing and click sounds (47.6 s
-and 49.12 s). After a re-capture, check them with `npx hyperframes snapshot --at 47.6,49.2,51,55`.
+The twin screencast's event times are in `assets/capture/twin.marks.json`. The `twin` scene assumes the
+DL1018 typing at 0.8 s and AA5376 at 7.0 s (media time). After a re-capture, check them with
+`npx hyperframes snapshot --at 24,27.5,31.5,35`.

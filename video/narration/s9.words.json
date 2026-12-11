@@ -1,80 +1,242 @@
 [
   {
-    "text": "The",
-    "start": 0.03,
-    "end": 0.18,
+    "text": "It's",
+    "start": 0.04,
+    "end": 0.32,
     "id": "w0"
   },
   {
-    "text": "relate",
-    "start": 0.18,
-    "end": 0.55,
+    "text": "all",
+    "start": 0.32,
+    "end": 0.46,
     "id": "w1"
   },
   {
-    "text": "release",
-    "start": 0.55,
-    "end": 0.98,
+    "text": "a",
+    "start": 0.6,
+    "end": 0.64,
     "id": "w2"
   },
   {
-    "text": "is",
-    "start": 0.98,
-    "end": 1.07,
+    "text": "single",
+    "start": 0.64,
+    "end": 1.13,
     "id": "w3"
   },
   {
-    "text": "signature",
-    "start": 1.23,
-    "end": 1.63,
+    "text": "18",
+    "start": 1.19,
+    "end": 1.62,
     "id": "w4"
   },
   {
-    "text": "verified",
-    "start": 1.66,
-    "end": 2.15,
+    "text": "megabyte",
+    "start": 1.62,
+    "end": 2.21,
     "id": "w5"
   },
   {
-    "text": "before",
-    "start": 2.21,
-    "end": 2.79,
+    "text": "relate",
+    "start": 2.36,
+    "end": 2.65,
     "id": "w6"
   },
   {
-    "text": "install.",
-    "start": 2.79,
-    "end": 3.5,
+    "text": "file.",
+    "start": 2.65,
+    "end": 3.16,
     "id": "w7"
   },
   {
-    "text": "One",
-    "start": 3.53,
-    "end": 3.67,
+    "text": "Cypher",
+    "start": 3.16,
+    "end": 3.58,
     "id": "w8"
   },
   {
-    "text": "script",
-    "start": 3.67,
-    "end": 4.01,
+    "text": "25",
+    "start": 3.72,
+    "end": 4.17,
     "id": "w9"
   },
   {
-    "text": "checks",
-    "start": 4.01,
-    "end": 4.29,
+    "text": "paths,",
+    "start": 4.17,
+    "end": 4.78,
     "id": "w10"
   },
   {
-    "text": "it",
-    "start": 4.36,
-    "end": 4.37,
+    "text": "full",
+    "start": 4.82,
+    "end": 5.2,
     "id": "w11"
   },
   {
-    "text": "all.",
-    "start": 4.46,
-    "end": 4.81,
+    "text": "text",
+    "start": 5.2,
+    "end": 5.59,
     "id": "w12"
+  },
+  {
+    "text": "search,",
+    "start": 5.59,
+    "end": 6.2,
+    "id": "w13"
+  },
+  {
+    "text": "then",
+    "start": 6.24,
+    "end": 6.42,
+    "id": "w14"
+  },
+  {
+    "text": "the",
+    "start": 6.42,
+    "end": 6.59,
+    "id": "w15"
+  },
+  {
+    "text": "graph,",
+    "start": 6.59,
+    "end": 7,
+    "id": "w16"
+  },
+  {
+    "text": "web",
+    "start": 7,
+    "end": 7.1,
+    "id": "w17"
+  },
+  {
+    "text": "assembly",
+    "start": 7.2,
+    "end": 7.74,
+    "id": "w18"
+  },
+  {
+    "text": "in",
+    "start": 7.74,
+    "end": 7.86,
+    "id": "w19"
+  },
+  {
+    "text": "your",
+    "start": 7.86,
+    "end": 8.13,
+    "id": "w20"
+  },
+  {
+    "text": "browser",
+    "start": 8.13,
+    "end": 8.59,
+    "id": "w21"
+  },
+  {
+    "text": "tab,",
+    "start": 8.59,
+    "end": 8.8,
+    "id": "w22"
+  },
+  {
+    "text": "and",
+    "start": 8.84,
+    "end": 9.08,
+    "id": "w23"
+  },
+  {
+    "text": "two",
+    "start": 9.08,
+    "end": 9.26,
+    "id": "w24"
+  },
+  {
+    "text": "MCP",
+    "start": 9.4,
+    "end": 9.64,
+    "id": "w25"
+  },
+  {
+    "text": "servers",
+    "start": 9.64,
+    "end": 10.31,
+    "id": "w26"
+  },
+  {
+    "text": "on",
+    "start": 10.31,
+    "end": 10.46,
+    "id": "w27"
+  },
+  {
+    "text": "the",
+    "start": 10.5,
+    "end": 10.78,
+    "id": "w28"
+  },
+  {
+    "text": "same",
+    "start": 10.78,
+    "end": 11.01,
+    "id": "w29"
+  },
+  {
+    "text": "file.",
+    "start": 11.16,
+    "end": 11.88,
+    "id": "w30"
+  },
+  {
+    "text": "The",
+    "start": 11.92,
+    "end": 12.07,
+    "id": "w31"
+  },
+  {
+    "text": "signed",
+    "start": 12.07,
+    "end": 12.34,
+    "id": "w32"
+  },
+  {
+    "text": "release",
+    "start": 12.48,
+    "end": 12.9,
+    "id": "w33"
+  },
+  {
+    "text": "is",
+    "start": 12.9,
+    "end": 13.02,
+    "id": "w34"
+  },
+  {
+    "text": "verified",
+    "start": 13.07,
+    "end": 13.54,
+    "id": "w35"
+  },
+  {
+    "text": "and",
+    "start": 13.58,
+    "end": 13.74,
+    "id": "w36"
+  },
+  {
+    "text": "every",
+    "start": 13.74,
+    "end": 14.04,
+    "id": "w37"
+  },
+  {
+    "text": "check",
+    "start": 14.04,
+    "end": 14.33,
+    "id": "w38"
+  },
+  {
+    "text": "passes.",
+    "start": 14.33,
+    "end": 14.89,
+    "id": "w39"
   }
 ]

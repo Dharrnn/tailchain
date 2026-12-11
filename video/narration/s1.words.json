@@ -1,104 +1,152 @@
 [
   {
-    "text": "In",
-    "start": 0.03,
-    "end": 0.13,
+    "text": "Your",
+    "start": 0.05,
+    "end": 0.14,
     "id": "w0"
   },
   {
-    "text": "September,",
-    "start": 0.13,
-    "end": 0.88,
+    "text": "flight's",
+    "start": 0.25,
+    "end": 0.66,
     "id": "w1"
   },
   {
-    "text": "of",
-    "start": 1,
-    "end": 1.01,
+    "text": "late,",
+    "start": 0.66,
+    "end": 1,
     "id": "w2"
   },
   {
-    "text": "all",
-    "start": 1.01,
+    "text": "the",
+    "start": 1.06,
     "end": 1.21,
     "id": "w3"
   },
   {
-    "text": "U.S.",
+    "text": "airline",
     "start": 1.21,
-    "end": 1.73,
+    "end": 1.71,
     "id": "w4"
   },
   {
-    "text": "flight",
-    "start": 1.73,
-    "end": 2.14,
+    "text": "says,",
+    "start": 1.71,
+    "end": 2.16,
     "id": "w5"
   },
   {
-    "text": "delay",
-    "start": 2.14,
-    "end": 2.56,
+    "text": "late",
+    "start": 2.18,
+    "end": 2.61,
     "id": "w6"
   },
   {
-    "text": "minutes",
-    "start": 2.56,
-    "end": 2.87,
+    "text": "aircraft.",
+    "start": 2.61,
+    "end": 3.52,
     "id": "w7"
   },
   {
-    "text": "given",
-    "start": 2.93,
-    "end": 3.09,
+    "text": "Tail",
+    "start": 3.57,
+    "end": 3.82,
     "id": "w8"
   },
   {
-    "text": "a",
-    "start": 3.09,
-    "end": 3.13,
+    "text": "Chain",
+    "start": 3.82,
+    "end": 4.19,
     "id": "w9"
   },
   {
-    "text": "cause,",
-    "start": 3.18,
-    "end": 3.78,
+    "text": "asks",
+    "start": 4.19,
+    "end": 4.34,
     "id": "w10"
   },
   {
-    "text": "40.9%",
-    "start": 4.12,
-    "end": 5.09,
+    "text": "a",
+    "start": 4.34,
+    "end": 4.58,
     "id": "w11"
   },
   {
-    "text": "were",
-    "start": 5.09,
-    "end": 5.41,
+    "text": "relate",
+    "start": 4.58,
+    "end": 5.01,
     "id": "w12"
   },
   {
-    "text": "filed",
-    "start": 5.46,
-    "end": 5.85,
+    "text": "graph",
+    "start": 5.01,
+    "end": 5.4,
     "id": "w13"
   },
   {
-    "text": "as",
-    "start": 5.85,
-    "end": 6.02,
+    "text": "whose",
+    "start": 5.4,
+    "end": 5.52,
     "id": "w14"
   },
   {
-    "text": "late",
-    "start": 6.02,
-    "end": 6.36,
+    "text": "delay",
+    "start": 5.7,
+    "end": 5.92,
     "id": "w15"
   },
   {
-    "text": "aircraft.",
-    "start": 6.36,
-    "end": 7.28,
+    "text": "it",
+    "start": 6.02,
+    "end": 6.08,
     "id": "w16"
+  },
+  {
+    "text": "really",
+    "start": 6.08,
+    "end": 6.36,
+    "id": "w17"
+  },
+  {
+    "text": "was.",
+    "start": 6.36,
+    "end": 7.08,
+    "id": "w18"
+  },
+  {
+    "text": "For",
+    "start": 7.13,
+    "end": 7.22,
+    "id": "w19"
+  },
+  {
+    "text": "this",
+    "start": 7.33,
+    "end": 7.47,
+    "id": "w20"
+  },
+  {
+    "text": "flight,",
+    "start": 7.47,
+    "end": 7.9,
+    "id": "w21"
+  },
+  {
+    "text": "not",
+    "start": 7.9,
+    "end": 8.14,
+    "id": "w22"
+  },
+  {
+    "text": "the",
+    "start": 8.14,
+    "end": 8.26,
+    "id": "w23"
+  },
+  {
+    "text": "airline.",
+    "start": 8.26,
+    "end": 8.84,
+    "id": "w24"
   }
 ]

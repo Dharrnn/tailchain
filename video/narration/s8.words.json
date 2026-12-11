@@ -1,218 +1,146 @@
 [
   {
     "text": "and",
-    "start": 0.04,
-    "end": 0.21,
+    "start": 0.05,
+    "end": 0.27,
     "id": "w0"
   },
   {
-    "text": "it",
-    "start": 0.21,
-    "end": 0.35,
+    "text": "a",
+    "start": 0.27,
+    "end": 0.36,
     "id": "w1"
   },
   {
-    "text": "all",
-    "start": 0.35,
-    "end": 0.56,
+    "text": "live",
+    "start": 0.36,
+    "end": 0.72,
     "id": "w2"
   },
   {
-    "text": "runs",
-    "start": 0.56,
-    "end": 0.85,
+    "text": "watcher",
+    "start": 0.72,
+    "end": 1.34,
     "id": "w3"
   },
   {
-    "text": "in",
-    "start": 0.85,
-    "end": 0.97,
+    "text": "flagged",
+    "start": 1.37,
+    "end": 1.97,
     "id": "w4"
   },
   {
-    "text": "your",
-    "start": 1.03,
-    "end": 1.28,
+    "text": "OH",
+    "start": 2.05,
+    "end": 2.11,
     "id": "w5"
   },
   {
-    "text": "browser.",
-    "start": 1.28,
-    "end": 2.04,
+    "text": "53",
+    "start": 2.2,
+    "end": 2.72,
     "id": "w6"
   },
   {
-    "text": "Relate",
-    "start": 2.08,
-    "end": 2.47,
+    "text": "76",
+    "start": 2.72,
+    "end": 3.25,
     "id": "w7"
   },
   {
-    "text": "compiled",
-    "start": 2.47,
-    "end": 3,
+    "text": "three",
+    "start": 3.38,
+    "end": 3.6,
     "id": "w8"
   },
   {
-    "text": "to",
-    "start": 3.08,
-    "end": 3.23,
+    "text": "hours",
+    "start": 3.6,
+    "end": 3.97,
     "id": "w9"
   },
   {
-    "text": "WebAssembly",
-    "start": 3.23,
-    "end": 3.54,
+    "text": "and",
+    "start": 4.25,
+    "end": 4.35,
     "id": "w10"
   },
   {
-    "text": "holds",
-    "start": 4.12,
-    "end": 4.42,
+    "text": "28",
+    "start": 4.38,
+    "end": 4.79,
     "id": "w11"
   },
   {
-    "text": "the",
-    "start": 4.42,
-    "end": 4.62,
+    "text": "minutes",
+    "start": 4.79,
+    "end": 4.95,
     "id": "w12"
   },
   {
-    "text": "whole",
-    "start": 4.62,
-    "end": 4.96,
+    "text": "ahead.",
+    "start": 5,
+    "end": 5.92,
     "id": "w13"
   },
   {
-    "text": "graph",
-    "start": 4.96,
-    "end": 5.3,
+    "text": "Over",
+    "start": 5.97,
+    "end": 6.23,
     "id": "w14"
   },
   {
-    "text": "in",
-    "start": 5.3,
-    "end": 5.42,
+    "text": "a",
+    "start": 6.23,
+    "end": 6.3,
     "id": "w15"
   },
   {
-    "text": "the",
-    "start": 5.42,
-    "end": 5.59,
+    "text": "whole",
+    "start": 6.3,
+    "end": 6.68,
     "id": "w16"
   },
   {
-    "text": "tab",
-    "start": 5.59,
-    "end": 5.92,
+    "text": "day,",
+    "start": 6.68,
+    "end": 7.07,
     "id": "w17"
   },
   {
-    "text": "and",
-    "start": 5.92,
-    "end": 6.07,
+    "text": "83.5%",
+    "start": 7.07,
+    "end": 8.03,
     "id": "w18"
   },
   {
-    "text": "shows",
-    "start": 6.07,
-    "end": 6.39,
+    "text": "of",
+    "start": 8.11,
+    "end": 8.2,
     "id": "w19"
   },
   {
-    "text": "the",
-    "start": 6.39,
-    "end": 6.58,
+    "text": "its",
+    "start": 8.3,
+    "end": 8.45,
     "id": "w20"
   },
   {
-    "text": "cipher",
-    "start": 6.58,
-    "end": 7,
+    "text": "flags",
+    "start": 8.45,
+    "end": 8.84,
     "id": "w21"
   },
   {
-    "text": "behind",
-    "start": 7,
-    "end": 7.38,
+    "text": "were",
+    "start": 8.84,
+    "end": 9.15,
     "id": "w22"
   },
   {
-    "text": "each",
-    "start": 7.38,
-    "end": 7.95,
+    "text": "right.",
+    "start": 9.15,
+    "end": 9.84,
     "id": "w23"
-  },
-  {
-    "text": "answer,",
-    "start": 7.95,
-    "end": 8.28,
-    "id": "w24"
-  },
-  {
-    "text": "timed",
-    "start": 8.36,
-    "end": 8.87,
-    "id": "w25"
-  },
-  {
-    "text": "live.",
-    "start": 8.87,
-    "end": 9.6,
-    "id": "w26"
-  },
-  {
-    "text": "Same",
-    "start": 9.64,
-    "end": 9.92,
-    "id": "w27"
-  },
-  {
-    "text": "answer,",
-    "start": 9.92,
-    "end": 10.54,
-    "id": "w28"
-  },
-  {
-    "text": "word",
-    "start": 10.54,
-    "end": 10.85,
-    "id": "w29"
-  },
-  {
-    "text": "for",
-    "start": 10.85,
-    "end": 11.1,
-    "id": "w30"
-  },
-  {
-    "text": "word,",
-    "start": 11.1,
-    "end": 11.6,
-    "id": "w31"
-  },
-  {
-    "text": "as",
-    "start": 11.67,
-    "end": 11.71,
-    "id": "w32"
-  },
-  {
-    "text": "the",
-    "start": 11.71,
-    "end": 11.88,
-    "id": "w33"
-  },
-  {
-    "text": "command",
-    "start": 11.88,
-    "end": 12.28,
-    "id": "w34"
-  },
-  {
-    "text": "line.",
-    "start": 12.28,
-    "end": 12.68,
-    "id": "w35"
   }
 ]

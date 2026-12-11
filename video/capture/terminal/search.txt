@@ -1,0 +1,6 @@
+5 FAA programs match 'thunderstorms chicago' (full-text, then the graph):
+  20260919-027 ground stop MDW, thunderstorms, 2026-09-19T10:38Z-11:39Z: 6 flights waited while it was in force (300 min), 8 departed under it; 22 TailChain decisions cite it (22 not the airline's, 0 the airline's)
+  20260919-034 ground stop MDW, thunderstorms, 2026-09-19T11:26Z-12:54Z: 14 flights waited while it was in force (915 min), 18 departed under it; 48 TailChain decisions cite it (48 not the airline's, 0 the airline's)
+  20260919-020 ground stop ORD, thunderstorms, 2026-09-19T09:30Z-10:52Z: 60 flights waited while it was in force (2346 min), 80 departed under it; 179 TailChain decisions cite it (179 not the airline's, 0 the airline's)
+  20260919-028 ground stop ORD, thunderstorms, 2026-09-19T10:27Z-12:00Z: 123 flights waited while it was in force (8030 min), 111 departed under it; 340 TailChain decisions cite it (336 not the airline's, 4 the airline's)
+  20260919-063 ground stop ORD, thunderstorms, 2026-09-19T13:19Z-14:24Z: 87 flights waited while it was in force (4914 min), 19 departed under it; 234 TailChain decisions cite it (228 not the airline's, 6 the airline's)

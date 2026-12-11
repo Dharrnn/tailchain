@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #fafaf9; font-family: "Inter", sans-serif; color: #111113; overflow: hidden; }
+    #f-num { position: absolute; left: 186px; top: 150px; font-size: 220px; font-weight: 700; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+    #f-numsub { position: absolute; left: 192px; top: 390px; font-size: 40px; font-weight: 600; color: #52525b; letter-spacing: -0.01em; }
+    #f-bar { position: absolute; left: 192px; top: 480px; width: 1536px; height: 120px; display: flex; }
+    #f-la { width: 628.2px; background: #71717a; border-radius: 6px 0 0 6px; }
+    #f-carrier { width: 454.7px; background: #b91c1c; opacity: .3; }
+    #f-nas { width: 377.9px; background: #b45309; opacity: .3; }
+    #f-wx { width: 72.2px; background: #d97706; opacity: .3; }
+    #f-sec { width: 3.2px; background: #92400e; border-radius: 0 6px 6px 0; opacity: .3; }
+    .lab { position: absolute; top: 626px; font-size: 32px; font-weight: 700; }
+    .lab span { display: block; font-size: 28px; color: #71717a; font-weight: 500; margin-top: 4px; }
+    #f-l1 { left: 192px; font-size: 44px; } #f-l2 { left: 834px; color: #b91c1c; opacity: .55; } #f-l3 { left: 1290px; color: #b45309; opacity: .55; }
+    #f-strike { position: absolute; left: 188px; top: 652px; width: 350px; height: 5px; background: #111113; transform-origin: 0 50%; }
+    #f-symptom { position: absolute; left: 192px; top: 712px; font-size: 52px; font-weight: 700; letter-spacing: -0.02em; }
+    #f-src { position: absolute; left: 192px; top: 810px; font-size: 28px; color: #71717a; }
+    #f-card { position: absolute; left: 96px; top: 60px; width: 1728px; height: 820px; border-radius: 14px; overflow: hidden; background: #fcfcfb; box-shadow: 0 16px 40px rgba(17,17,19,.12), 0 0 0 1px #e4e4e7; }
+    #f-cam { position: absolute; left: 0; top: 0; width: 2508px; height: 936px; transform-origin: 0 0; }
+    #f-cam img { position: absolute; left: 0; top: 0; width: 2508px; height: 936px; }
+  </style>
+  <div id="root" data-composition-id="fact" data-width="1920" data-height="1080">
+    <div id="f-stat" class="clip" data-start="0" data-duration="8.75">
+      <div id="f-num">0.0%</div>
+      <div id="f-numsub">of US delay minutes given a cause, filed as one reason</div>
+      <div id="f-bar"><div id="f-la"></div><div id="f-carrier"></div><div id="f-nas"></div><div id="f-wx"></div><div id="f-sec"></div></div>
+      <div id="f-l1" class="lab">“late aircraft”<span id="f-l1s">3.70 M of 9.05 M minutes</span></div>
+      <div id="f-l2" class="lab">carrier 29.6%</div>
+      <div id="f-l3" class="lab">air traffic 24.6%</div>
+      <div id="f-strike"></div>
+      <div id="f-symptom">a symptom, not a cause</div>
+      <div id="f-src">BTS On-Time data, September 2026</div>
+    </div>
+    <div id="f-graph" class="clip" data-start="8.55" data-duration="2.85">
+      <div id="f-card"><div id="f-cam"><img src="assets/capture/oh-cx.png" alt="The answer's graph card: the legs of N613NN on NEXT_ON_TAIL, back to the root"></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const E = "expo.out";
+    // "In September, 40.9%"
+    const n = { v: 0 };
+    tl.fromTo("#f-num", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 1.15);
+    tl.fromTo(n, { v: 0 }, { v: 40.9, duration: 1.1, ease: "power3.out", onUpdate: () => { document.querySelector("#f-num").textContent = n.v.toFixed(1) + "%"; } }, 1.15);
+    tl.fromTo("#f-bar", { clipPath: "inset(0 59% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.out" }, 0.1);
+    tl.fromTo(["#f-l2", "#f-l3", "#f-src"], { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.1 }, 0.5);
+    tl.fromTo("#f-numsub", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 2.3);
+    // "that's a symptom, not a cause"
+    tl.fromTo("#f-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 6.7);
+    tl.to("#f-l1s", { opacity: 0, duration: 0.15 }, 6.7);
+    tl.fromTo("#f-symptom", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 6.85);
+    // "it sits on an earlier flight of the same plane": the real graph card, walked from the asked leg to the root
+    const s = 1.35;
+    const at = (cx, cy) => ({ x: 864 - cx * s, y: 410 - cy * s, scale: s });
+    tl.fromTo("#f-cam", { ...at(1900, 440), filter: "blur(8px)" }, { ...at(1900, 440), filter: "blur(0px)", duration: 0.3, ease: E }, 8.55);
+    tl.to("#f-cam", { ...at(760, 470), duration: 1.5, ease: "power2.inOut" }, 9.0);
+    window.__timelines["fact"] = tl;
+  </script>
+</template>

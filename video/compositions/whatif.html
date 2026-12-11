@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #fafaf9; font-family: "Inter", sans-serif; color: #111113; overflow: hidden; }
+    #root .mono { font-family: "JetBrains Mono", monospace; }
+    #w-term { position: absolute; left: 192px; top: 80px; width: 1536px; height: 330px; background: #111113; border-radius: 16px; padding: 30px 40px; font-family: "JetBrains Mono", monospace; font-size: 28px; line-height: 1.5; color: #e4e4e7; box-shadow: 0 24px 60px rgba(17,17,19,.22); }
+    #w-term .p { color: #a1a1aa; }
+    #w-out { margin-top: 14px; color: #ffffff; }
+    #w-big { position: absolute; left: 186px; top: 452px; font-size: 176px; font-weight: 700; letter-spacing: -0.045em; line-height: 1; color: #111113; }
+    #w-bigsub { position: absolute; left: 640px; top: 492px; width: 1090px; font-size: 40px; font-weight: 600; color: #52525b; line-height: 1.25; }
+    #w-legs { position: absolute; left: 192px; top: 662px; font-size: 56px; font-weight: 700; letter-spacing: -0.02em; }
+    #w-tx { position: absolute; left: 192px; top: 770px; font-size: 29px; color: #52525b; }
+    #w-tx b { font-family: "JetBrains Mono", monospace; color: #111113; font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="whatif" data-width="1920" data-height="1080">
+    <div id="w-stage" class="clip" data-start="0" data-duration="11.0">
+      <div id="w-term">
+        <div id="w-cmd"><span class="p">$</span> ./tailchain.sh whatif OH5376 --date 2026-09-21</div>
+        <div id="w-out">If OH5626 RDU→DCA had left on time, N613NN's next 8 legs through 2026-09-22 would have arrived with 696 fewer delay minutes (4 late legs → 0), simulated in a Relate transaction and rolled back.</div>
+      </div>
+      <div id="w-big">−696</div>
+      <div id="w-bigsub">delay minutes on N613NN’s next 8 legs, if OH5626 had left Raleigh on time</div>
+      <div id="w-legs">4 late legs → 0</div>
+      <div id="w-tx"><b>BEGIN</b> · the root’s own minutes removed · carry rule stepped along <b>NEXT_ON_TAIL</b> · <b>ROLLBACK</b> · store unchanged</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const E = "expo.out";
+    tl.fromTo("#w-term", { y: 40 }, { y: 0, duration: 0.45, ease: E }, 0);
+    tl.fromTo("#w-cmd", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.9, ease: "none" }, 0.3);
+    tl.fromTo("#w-out", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 3.7);
+    tl.fromTo("#w-big", { opacity: 0, scale: 1.12, transformOrigin: "0 60%" }, { opacity: 1, scale: 1, duration: 0.45, ease: E }, 6.85);
+    tl.fromTo("#w-bigsub", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 7.05);
+    tl.fromTo("#w-legs", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 7.9);
+    tl.fromTo("#w-tx", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 9.6);
+    window.__timelines["whatif"] = tl;
+  </script>
+</template>

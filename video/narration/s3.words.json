@@ -1,182 +1,200 @@
 [
   {
-    "text": "tail",
-    "start": 0.03,
-    "end": 0.28,
+    "text": "Same",
+    "start": 0.13,
+    "end": 0.29,
     "id": "w0"
   },
   {
-    "text": "chain",
-    "start": 0.34,
-    "end": 0.74,
+    "text": "official",
+    "start": 0.29,
+    "end": 0.85,
     "id": "w1"
   },
   {
-    "text": "loads",
-    "start": 0.74,
-    "end": 1.02,
+    "text": "reason,",
+    "start": 0.92,
+    "end": 1.45,
     "id": "w2"
   },
   {
-    "text": "every",
-    "start": 1.18,
-    "end": 1.56,
+    "text": "opposite",
+    "start": 1.45,
+    "end": 2.01,
     "id": "w3"
   },
   {
-    "text": "flight",
-    "start": 1.56,
-    "end": 2.05,
+    "text": "answer.",
+    "start": 2.02,
+    "end": 2.56,
     "id": "w4"
   },
   {
-    "text": "into",
-    "start": 2.05,
-    "end": 2.38,
+    "text": "DL-1018",
+    "start": 2.69,
+    "end": 3.67,
     "id": "w5"
   },
   {
-    "text": "a",
-    "start": 2.38,
-    "end": 2.46,
+    "text": "traces",
+    "start": 3.82,
+    "end": 4.26,
     "id": "w6"
   },
   {
-    "text": "relate",
-    "start": 2.46,
-    "end": 2.9,
+    "text": "back",
+    "start": 4.26,
+    "end": 4.57,
     "id": "w7"
   },
   {
-    "text": "graph,",
-    "start": 2.9,
-    "end": 3.43,
+    "text": "two",
+    "start": 4.58,
+    "end": 4.66,
     "id": "w8"
   },
   {
-    "text": "linking",
-    "start": 3.43,
-    "end": 3.9,
+    "text": "flights",
+    "start": 5.14,
+    "end": 5.44,
     "id": "w9"
   },
   {
-    "text": "each",
-    "start": 3.9,
-    "end": 4.19,
+    "text": "to",
+    "start": 5.57,
+    "end": 5.6,
     "id": "w10"
   },
   {
-    "text": "one",
-    "start": 4.19,
-    "end": 4.4,
+    "text": "the",
+    "start": 5.6,
+    "end": 5.79,
     "id": "w11"
   },
   {
-    "text": "to",
-    "start": 4.4,
-    "end": 4.5,
+    "text": "airline's",
+    "start": 5.87,
+    "end": 6.55,
     "id": "w12"
   },
   {
-    "text": "the",
-    "start": 4.58,
-    "end": 4.75,
+    "text": "own",
+    "start": 6.7,
+    "end": 6.8,
     "id": "w13"
   },
   {
-    "text": "same",
-    "start": 4.75,
-    "end": 5.04,
+    "text": "delay",
+    "start": 6.8,
+    "end": 7.2,
     "id": "w14"
   },
   {
-    "text": "plane's",
-    "start": 5.04,
-    "end": 5.54,
+    "text": "in",
+    "start": 7.2,
+    "end": 7.36,
     "id": "w15"
   },
   {
-    "text": "next",
-    "start": 5.54,
-    "end": 5.83,
+    "text": "Tampa.",
+    "start": 7.36,
+    "end": 8.04,
     "id": "w16"
   },
   {
-    "text": "flight.",
-    "start": 5.83,
-    "end": 6.36,
+    "text": "Type",
+    "start": 8.17,
+    "end": 8.29,
     "id": "w17"
   },
   {
-    "text": "Then",
-    "start": 6.55,
-    "end": 6.8,
+    "text": "the",
+    "start": 8.29,
+    "end": 8.39,
     "id": "w18"
   },
   {
-    "text": "it",
-    "start": 6.8,
-    "end": 6.93,
+    "text": "ticket",
+    "start": 8.47,
+    "end": 8.84,
     "id": "w19"
   },
   {
-    "text": "walks",
-    "start": 6.96,
-    "end": 7.29,
+    "text": "number,",
+    "start": 8.84,
+    "end": 9.36,
     "id": "w20"
   },
   {
-    "text": "a",
-    "start": 7.29,
-    "end": 7.36,
+    "text": "AA-5376,",
+    "start": 9.36,
+    "end": 11.48,
     "id": "w21"
   },
   {
-    "text": "late",
-    "start": 7.36,
-    "end": 7.54,
+    "text": "and",
+    "start": 11.61,
+    "end": 11.68,
     "id": "w22"
   },
   {
-    "text": "flight",
-    "start": 7.7,
-    "end": 8.08,
+    "text": "the",
+    "start": 11.68,
+    "end": 11.83,
     "id": "w23"
   },
   {
-    "text": "back",
-    "start": 8.08,
-    "end": 8.4,
+    "text": "graph",
+    "start": 11.91,
+    "end": 12.21,
     "id": "w24"
   },
   {
-    "text": "to",
-    "start": 8.4,
-    "end": 8.5,
+    "text": "finds",
+    "start": 12.21,
+    "end": 12.56,
     "id": "w25"
   },
   {
-    "text": "where",
-    "start": 8.54,
-    "end": 8.82,
+    "text": "the",
+    "start": 12.56,
+    "end": 12.59,
     "id": "w26"
   },
   {
-    "text": "the",
-    "start": 8.82,
-    "end": 9,
+    "text": "flight",
+    "start": 12.74,
+    "end": 12.98,
     "id": "w27"
   },
   {
-    "text": "delay",
-    "start": 9,
-    "end": 9.3,
+    "text": "Americans",
+    "start": 13.01,
+    "end": 13.56,
     "id": "w28"
   },
   {
-    "text": "began.",
-    "start": 9.3,
-    "end": 9.76,
+    "text": "sold",
+    "start": 13.56,
+    "end": 13.59,
     "id": "w29"
+  },
+  {
+    "text": "and",
+    "start": 14.17,
+    "end": 14.29,
+    "id": "w30"
+  },
+  {
+    "text": "PSA",
+    "start": 14.29,
+    "end": 14.53,
+    "id": "w31"
+  },
+  {
+    "text": "operated.",
+    "start": 14.53,
+    "end": 15.5,
+    "id": "w32"
   }
 ]

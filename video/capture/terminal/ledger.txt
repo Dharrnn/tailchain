@@ -1,0 +1,7 @@
+why:2026-09-21:AA:2976:ORD: TailChain decided untraceable (cause unknown, confidence low, rules agree, needs judgment)
+  #1 agent-b (claude sonnet (Claude Code -p)) at 2026-12-11T17:16:10Z, commit 44: controllable, confidence 0.90
+      AA2976 ORD-CLT arrived +615, and BTS codes 511 min as carrier on this leg itself (carrier_min 511, late aircraft 104, NAS and weather 0). That is about 83% of the delay, and it is the airline's own. The remaining 104 late-aircraft minutes come from AA2131 SAN-ORD (+113, carrier 7, late aircraft 106) and AA2131 ORD-SAN (+118, late aircraft 110, NAS 7). Those upstream legs have no clear cause, so TailChain's untraceable is too cautious. Carrier minutes alone decide it.
+      cites 2026-09-21:AA:2131:ORD (chain), 2026-09-21:AA:2131:SAN (chain), 2026-09-21:AA:2976:ORD (root)
+  #1 agent-a (claude sonnet (Claude Code -p)) at 2026-12-11T17:16:13Z, commit 46: controllable, confidence 0.90
+      AA2976 arrived +615: BTS codes carrier 511 on its own leg, with late_aircraft 104 and NAS/weather 0. The inherited ~104 min trace back to AA2131 ORD→SAN→ORD (+118/+113, late_aircraft 110/106, no coded root), which stays untraceable. Even so, the 511 carrier minutes dominate and were added at AA2976 itself, so the airline's own delay is clear, and I disagree with the untraceable verdict from both rules.
+      cites 2026-09-21:AA:2131:SAN (chain), 2026-09-21:AA:2131:ORD (context), 2026-09-21:AA:2976:ORD (root)

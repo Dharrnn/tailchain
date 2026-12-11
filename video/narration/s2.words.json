@@ -1,152 +1,188 @@
 [
   {
-    "text": "But",
-    "start": 0.03,
-    "end": 0.24,
+    "text": "In",
+    "start": 0.04,
+    "end": 0.13,
     "id": "w0"
   },
   {
-    "text": "late",
-    "start": 0.24,
-    "end": 0.56,
+    "text": "September,",
+    "start": 0.21,
+    "end": 0.91,
     "id": "w1"
   },
   {
-    "text": "aircraft",
-    "start": 0.56,
-    "end": 1.2,
+    "text": "40.9%",
+    "start": 1.04,
+    "end": 1.82,
     "id": "w2"
   },
   {
-    "text": "is",
-    "start": 1.22,
-    "end": 1.37,
+    "text": "of",
+    "start": 1.82,
+    "end": 1.96,
     "id": "w3"
   },
   {
-    "text": "a",
-    "start": 1.37,
-    "end": 1.42,
+    "text": "U.S.",
+    "start": 1.96,
+    "end": 2.52,
     "id": "w4"
   },
   {
-    "text": "symptom,",
-    "start": 1.5,
-    "end": 2.15,
+    "text": "delay",
+    "start": 2.52,
+    "end": 2.87,
     "id": "w5"
   },
   {
-    "text": "not",
-    "start": 2.22,
-    "end": 2.42,
+    "text": "minutes",
+    "start": 2.87,
+    "end": 3.37,
     "id": "w6"
   },
   {
-    "text": "a",
-    "start": 2.42,
-    "end": 2.49,
+    "text": "given",
+    "start": 3.43,
+    "end": 3.63,
     "id": "w7"
   },
   {
-    "text": "cause.",
-    "start": 2.49,
-    "end": 3.2,
+    "text": "a",
+    "start": 3.63,
+    "end": 3.7,
     "id": "w8"
   },
   {
-    "text": "The",
-    "start": 3.23,
-    "end": 3.38,
+    "text": "cause",
+    "start": 3.7,
+    "end": 4.11,
     "id": "w9"
   },
   {
-    "text": "cause",
-    "start": 3.38,
-    "end": 3.69,
+    "text": "were",
+    "start": 4.2,
+    "end": 4.42,
     "id": "w10"
   },
   {
-    "text": "sits",
-    "start": 3.69,
-    "end": 3.93,
+    "text": "filed",
+    "start": 4.51,
+    "end": 4.89,
     "id": "w11"
   },
   {
-    "text": "on",
-    "start": 3.93,
-    "end": 4.05,
+    "text": "as",
+    "start": 4.89,
+    "end": 5.2,
     "id": "w12"
   },
   {
-    "text": "an",
-    "start": 4.05,
-    "end": 4.17,
+    "text": "late",
+    "start": 5.2,
+    "end": 5.44,
     "id": "w13"
   },
   {
-    "text": "earlier",
-    "start": 4.17,
-    "end": 4.6,
+    "text": "aircraft.",
+    "start": 5.44,
+    "end": 6.4,
     "id": "w14"
   },
   {
-    "text": "flight",
-    "start": 4.6,
-    "end": 4.94,
+    "text": "That's",
+    "start": 6.44,
+    "end": 6.82,
     "id": "w15"
   },
   {
-    "text": "of",
-    "start": 5.1,
-    "end": 5.17,
+    "text": "a",
+    "start": 6.82,
+    "end": 6.89,
     "id": "w16"
   },
   {
-    "text": "the",
-    "start": 5.17,
-    "end": 5.35,
+    "text": "symptom,",
+    "start": 6.89,
+    "end": 7.53,
     "id": "w17"
   },
   {
-    "text": "same",
-    "start": 5.42,
-    "end": 5.76,
+    "text": "not",
+    "start": 7.53,
+    "end": 7.7,
     "id": "w18"
   },
   {
-    "text": "plane,",
-    "start": 5.76,
-    "end": 6.2,
+    "text": "a",
+    "start": 7.8,
+    "end": 7.81,
     "id": "w19"
   },
   {
-    "text": "so",
-    "start": 6.23,
-    "end": 6.32,
+    "text": "cause.",
+    "start": 7.81,
+    "end": 8.42,
     "id": "w20"
   },
   {
-    "text": "whose",
-    "start": 6.32,
-    "end": 6.52,
+    "text": "It",
+    "start": 8.46,
+    "end": 8.54,
     "id": "w21"
   },
   {
-    "text": "delay",
-    "start": 6.62,
-    "end": 6.92,
+    "text": "sits",
+    "start": 8.54,
+    "end": 8.78,
     "id": "w22"
   },
   {
-    "text": "was",
-    "start": 6.92,
-    "end": 7.07,
+    "text": "on",
+    "start": 8.78,
+    "end": 8.9,
     "id": "w23"
   },
   {
-    "text": "it?",
-    "start": 7.16,
-    "end": 7.42,
+    "text": "an",
+    "start": 8.9,
+    "end": 9.02,
     "id": "w24"
+  },
+  {
+    "text": "earlier",
+    "start": 9.02,
+    "end": 9.15,
+    "id": "w25"
+  },
+  {
+    "text": "flight",
+    "start": 9.46,
+    "end": 9.72,
+    "id": "w26"
+  },
+  {
+    "text": "of",
+    "start": 9.82,
+    "end": 9.93,
+    "id": "w27"
+  },
+  {
+    "text": "the",
+    "start": 9.93,
+    "end": 10.11,
+    "id": "w28"
+  },
+  {
+    "text": "same",
+    "start": 10.11,
+    "end": 10.29,
+    "id": "w29"
+  },
+  {
+    "text": "plane.",
+    "start": 10.36,
+    "end": 10.88,
+    "id": "w30"
   }
 ]

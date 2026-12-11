@@ -1,128 +1,152 @@
 [
   {
-    "text": "Same",
-    "start": 0.13,
-    "end": 0.33,
+    "text": "What",
+    "start": 0.05,
+    "end": 0.4,
     "id": "w0"
   },
   {
-    "text": "official",
-    "start": 0.33,
-    "end": 1,
+    "text": "if",
+    "start": 0.4,
+    "end": 0.6,
     "id": "w1"
   },
   {
-    "text": "reason,",
-    "start": 1,
-    "end": 1.66,
+    "text": "OH",
+    "start": 0.6,
+    "end": 0.8,
     "id": "w2"
   },
   {
-    "text": "DL-1018,",
-    "start": 1.66,
-    "end": 3.09,
+    "text": "5626",
+    "start": 0.8,
+    "end": 1.98,
     "id": "w3"
   },
   {
-    "text": "Fort",
-    "start": 3.09,
-    "end": 3.33,
+    "text": "had",
+    "start": 1.98,
+    "end": 2.28,
     "id": "w4"
   },
   {
-    "text": "Lauderdale",
-    "start": 3.34,
-    "end": 4.01,
+    "text": "left",
+    "start": 2.28,
+    "end": 2.68,
     "id": "w5"
   },
   {
-    "text": "to",
-    "start": 4.01,
-    "end": 4.14,
+    "text": "on",
+    "start": 2.68,
+    "end": 2.88,
     "id": "w6"
   },
   {
-    "text": "Raleigh,",
-    "start": 4.14,
-    "end": 4.72,
+    "text": "time?",
+    "start": 2.88,
+    "end": 3.6,
     "id": "w7"
   },
   {
-    "text": "traced",
-    "start": 4.72,
-    "end": 4.96,
+    "text": "In",
+    "start": 3.65,
+    "end": 3.75,
     "id": "w8"
   },
   {
-    "text": "back",
-    "start": 5,
-    "end": 5.18,
+    "text": "a",
+    "start": 3.75,
+    "end": 3.82,
     "id": "w9"
   },
   {
-    "text": "two",
-    "start": 5.31,
-    "end": 5.44,
+    "text": "relate",
+    "start": 3.82,
+    "end": 4.27,
     "id": "w10"
   },
   {
-    "text": "flights",
-    "start": 5.44,
-    "end": 5.94,
+    "text": "transaction,",
+    "start": 4.27,
+    "end": 5.12,
     "id": "w11"
   },
   {
-    "text": "to",
-    "start": 6.01,
-    "end": 6.04,
+    "text": "the",
+    "start": 5.17,
+    "end": 5.3,
     "id": "w12"
   },
   {
-    "text": "the",
-    "start": 6.04,
-    "end": 6.18,
+    "text": "plane's",
+    "start": 5.3,
+    "end": 5.73,
     "id": "w13"
   },
   {
-    "text": "airline's",
-    "start": 6.31,
-    "end": 6.86,
+    "text": "next",
+    "start": 5.73,
+    "end": 5.97,
     "id": "w14"
   },
   {
-    "text": "own",
-    "start": 6.86,
-    "end": 7.09,
+    "text": "eight",
+    "start": 5.97,
+    "end": 6.29,
     "id": "w15"
   },
   {
-    "text": "delay",
-    "start": 7.09,
-    "end": 7.33,
+    "text": "legs",
+    "start": 6.29,
+    "end": 6.55,
     "id": "w16"
   },
   {
-    "text": "in",
-    "start": 7.33,
-    "end": 7.71,
+    "text": "lose",
+    "start": 6.56,
+    "end": 6.97,
     "id": "w17"
   },
   {
-    "text": "Tampa,",
-    "start": 7.71,
-    "end": 8.15,
+    "text": "696",
+    "start": 6.97,
+    "end": 7.86,
     "id": "w18"
   },
   {
-    "text": "the",
-    "start": 8.15,
-    "end": 8.38,
+    "text": "delay",
+    "start": 7.88,
+    "end": 8.21,
     "id": "w19"
   },
   {
-    "text": "airline.",
-    "start": 8.38,
-    "end": 9.18,
+    "text": "minutes.",
+    "start": 8.74,
+    "end": 9.48,
     "id": "w20"
+  },
+  {
+    "text": "Then",
+    "start": 9.53,
+    "end": 9.71,
+    "id": "w21"
+  },
+  {
+    "text": "it",
+    "start": 9.71,
+    "end": 9.81,
+    "id": "w22"
+  },
+  {
+    "text": "rolls",
+    "start": 9.82,
+    "end": 10.11,
+    "id": "w23"
+  },
+  {
+    "text": "back.",
+    "start": 10.11,
+    "end": 10.5,
+    "id": "w24"
   }
 ]

@@ -1,52 +1,53 @@
 {
  "voice": "af_heart",
- "voice_name": "Kokoro-82M af_heart (local, npx hyperframes tts). HeyGen voice refused: hf_subscription_required on this sign-in.",
- "note": "spoken = what the TTS reads (codes and numbers spelled out); display = caption text. Numbers verified against the repo (README, tests/test_demo_bundle.py, data/raw/bts/2026-09.zip, demo/agent-runs/oh5376.md).",
+ "voice_name": "Kokoro-82M af_heart (local). HeyGen voice refused: hf_subscription_required.",
+ "cut": 2,
+ "note": "spoken = TTS text; display = caption text. Numbers checked against the repo CLI output and results/*.json (see REVIEW.md).",
  "lines": [
   {
    "id": "s1",
-   "spoken": "In September, of all US flight-delay minutes given a cause, forty point nine percent were filed as late aircraft.",
-   "display": "In September, of all US flight-delay minutes given a cause, 40.9% were filed as “late aircraft”."
+   "spoken": "Your flight's late. The airline says: late aircraft. TailChain asks a Relate graph whose delay it really was. For this flight: not the airline.",
+   "display": "Your flight’s late. The airline says: “late aircraft”. TailChain asks a Relate graph whose delay it really was. For this flight: not the airline."
   },
   {
    "id": "s2",
-   "spoken": "But late aircraft is a symptom, not a cause. The cause sits on an earlier flight of the same plane. So whose delay was it?",
-   "display": "But “late aircraft” is a symptom, not a cause. The cause sits on an earlier flight of the same plane. So whose delay was it?"
+   "spoken": "In September, forty point nine percent of US delay minutes given a cause were filed as late aircraft. That's a symptom, not a cause: it sits on an earlier flight of the same plane.",
+   "display": "In September, 40.9% of US delay minutes given a cause were filed as “late aircraft”. That’s a symptom, not a cause: it sits on an earlier flight of the same plane."
   },
   {
    "id": "s3",
-   "spoken": "TailChain loads every flight into a Relate graph, linking each one to the same plane's next flight. Then it walks a late flight back to where the delay began.",
-   "display": "TailChain loads every flight into a Relate graph, linking each one to the same plane’s next flight. Then it walks a late flight back to where the delay began."
+   "spoken": "Same official reason, opposite answer: D L ten eighteen traces back two flights, to the airline's own delay in Tampa. Type the ticket number, A. A. fifty-three seventy-six, and the graph finds the flight American sold and PSA operated.",
+   "display": "Same official reason, opposite answer: DL1018 traces back two flights, to the airline’s own delay in Tampa. Type the ticket number, AA5376, and the graph finds the flight American sold and PSA operated."
   },
   {
    "id": "s4",
-   "spoken": "Take flight O H fifty-three seventy-six, Washington to Grand Rapids, a hundred and forty minutes late. Officially: late aircraft. TailChain walks the plane back. It started three flights back, in Raleigh: an air-traffic delay of two hundred and two minutes. Not the airline.",
-   "display": "Take flight OH5376, Washington to Grand Rapids, 140 minutes late. Officially: “late aircraft”. TailChain walks the plane back. It started three flights back, in Raleigh: an air-traffic delay of 202 minutes. Not the airline."
+   "spoken": "It looks forward too. The delay rode into three later flights, and left thirty-five hub departures it could no longer connect to, at Washington and Philadelphia. Around Philadelphia, eighty-five cancelled departures reached seventy-two more flights, one to four hops later.",
+   "display": "It looks forward too. The delay rode into three later flights, and left 35 hub departures it could no longer connect to, at Washington and Philadelphia. Around Philadelphia, 85 cancelled departures reached 72 more flights, one to four hops later."
   },
   {
    "id": "s5",
-   "spoken": "Same official reason: D L ten eighteen, Fort Lauderdale to Raleigh. Traced back two flights, to the airline's own delay in Tampa. The airline.",
-   "display": "Same official reason: DL1018, Fort Lauderdale to Raleigh. Traced back two flights, to the airline’s own delay in Tampa. The airline."
+   "spoken": "What if O H fifty-six twenty-six had left on time? In a Relate transaction, the plane's next eight legs lose six hundred and ninety-six delay minutes. Then it rolls back.",
+   "display": "What if OH5626 had left on time? In a Relate transaction, the plane’s next eight legs lose 696 delay minutes. Then it rolls back."
   },
   {
    "id": "s6",
-   "spoken": "And the context is connected. An FAA ground stop at Washington was in force for eighty-seven of the two hundred and six minutes that plane waited in Raleigh.",
-   "display": "And the context is connected. An FAA ground stop at Washington was in force for 87 of the 206 minutes that plane waited in Raleigh."
+   "spoken": "Agents get the same graph. Claude answered was it the airline correctly twenty-four of twenty-four times with TailChain's tools, and thirteen of twenty-four with only the flight's own record.",
+   "display": "Agents get the same graph. Claude answered “was it the airline?” correctly 24 of 24 times with TailChain’s tools, and 13 of 24 with only the flight’s own record."
   },
   {
    "id": "s7",
-   "spoken": "Agents get the same walk as MCP tools. In a real Claude run, it calls why late, then precedents: TailChain had already decided a hundred and twenty-six cases rooted at Raleigh. Seventy-four were air traffic, none of them the airline's.",
-   "display": "Agents get the same walk as MCP tools. In a real Claude run, it calls why_late, then precedents: TailChain had already decided 126 cases rooted at Raleigh. 74 were air traffic, none of them the airline’s."
+   "spoken": "Three Claude Sonnet agents judged open cases at once, in one shared Relate graph.",
+   "display": "Three Claude Sonnet agents judged open cases at once, in one shared Relate graph."
   },
   {
    "id": "s8",
-   "spoken": "And it all runs in your browser. Relate, compiled to WebAssembly, holds the whole graph in the tab, and shows the Cypher behind each answer, timed live. Same answer, word for word, as the command line.",
-   "display": "And it all runs in your browser. Relate, compiled to WebAssembly, holds the whole graph in the tab, and shows the Cypher behind each answer, timed live. Same answer, word for word, as the command line."
+   "spoken": "And a live watcher flagged O H fifty-three seventy-six three hours and twenty-eight minutes ahead. Over a whole day, eighty-three point five percent of its flags were right.",
+   "display": "And a live watcher flagged OH5376 3 h 28 min ahead. Over a whole day, 83.5% of its flags were right."
   },
   {
    "id": "s9",
-   "spoken": "The Relate release is signature-verified before install. One script checks it all.",
-   "display": "The Relate release is signature-verified before install. One script checks it all."
+   "spoken": "It's all a single eighteen-megabyte Relate file: Cypher twenty-five paths, full-text search, then the graph, WebAssembly in your browser tab, and two MCP servers on the same file. The signed release is verified, and every check passes.",
+   "display": "It’s all a single 18 MB Relate file: Cypher 25 paths, full-text search, then the graph, WebAssembly in your browser tab, and two MCP servers on the same file. The signed release is verified, and every check passes."
   },
   {
    "id": "s10",

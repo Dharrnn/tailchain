@@ -1,230 +1,86 @@
 [
   {
-    "text": "Agents",
-    "start": 0.04,
-    "end": 0.56,
+    "text": "Three",
+    "start": 0.09,
+    "end": 0.33,
     "id": "w0"
   },
   {
-    "text": "get",
-    "start": 0.65,
-    "end": 0.88,
+    "text": "Claude",
+    "start": 0.39,
+    "end": 0.75,
     "id": "w1"
   },
   {
-    "text": "the",
-    "start": 0.88,
-    "end": 1.17,
+    "text": "Sonnet",
+    "start": 0.75,
+    "end": 1.14,
     "id": "w2"
   },
   {
-    "text": "same",
-    "start": 1.17,
-    "end": 1.53,
+    "text": "agents",
+    "start": 1.15,
+    "end": 1.56,
     "id": "w3"
   },
   {
-    "text": "walk",
-    "start": 1.59,
-    "end": 1.95,
+    "text": "judged",
+    "start": 1.56,
+    "end": 1.97,
     "id": "w4"
   },
   {
-    "text": "as",
-    "start": 1.95,
-    "end": 2.13,
+    "text": "open",
+    "start": 1.97,
+    "end": 2.21,
     "id": "w5"
   },
   {
-    "text": "MCP",
-    "start": 2.14,
-    "end": 2.43,
+    "text": "cases",
+    "start": 2.24,
+    "end": 2.62,
     "id": "w6"
   },
   {
-    "text": "tools.",
-    "start": 2.43,
-    "end": 3.28,
+    "text": "at",
+    "start": 2.62,
+    "end": 2.9,
     "id": "w7"
   },
   {
-    "text": "In",
-    "start": 3.32,
-    "end": 3.46,
+    "text": "once",
+    "start": 2.9,
+    "end": 3.1,
     "id": "w8"
   },
   {
-    "text": "a",
-    "start": 3.46,
-    "end": 3.55,
+    "text": "in",
+    "start": 3.5,
+    "end": 3.61,
     "id": "w9"
   },
   {
-    "text": "real",
-    "start": 3.55,
+    "text": "one",
+    "start": 3.61,
     "end": 3.84,
     "id": "w10"
   },
   {
-    "text": "clod",
-    "start": 3.93,
-    "end": 4.27,
+    "text": "shared",
+    "start": 3.84,
+    "end": 4.19,
     "id": "w11"
   },
   {
-    "text": "run,",
-    "start": 4.27,
-    "end": 4.76,
+    "text": "relate",
+    "start": 4.19,
+    "end": 4.5,
     "id": "w12"
   },
   {
-    "text": "it",
-    "start": 4.76,
-    "end": 4.87,
+    "text": "graph.",
+    "start": 4.61,
+    "end": 4.95,
     "id": "w13"
-  },
-  {
-    "text": "calls",
-    "start": 4.96,
-    "end": 5.15,
-    "id": "w14"
-  },
-  {
-    "text": "why",
-    "start": 5.21,
-    "end": 5.41,
-    "id": "w15"
-  },
-  {
-    "text": "late,",
-    "start": 5.41,
-    "end": 5.82,
-    "id": "w16"
-  },
-  {
-    "text": "then",
-    "start": 5.84,
-    "end": 6.08,
-    "id": "w17"
-  },
-  {
-    "text": "precedence.",
-    "start": 6.58,
-    "end": 7.09,
-    "id": "w18"
-  },
-  {
-    "text": "Tail",
-    "start": 7.2,
-    "end": 7.43,
-    "id": "w19"
-  },
-  {
-    "text": "chain",
-    "start": 7.43,
-    "end": 7.72,
-    "id": "w20"
-  },
-  {
-    "text": "had",
-    "start": 7.81,
-    "end": 7.97,
-    "id": "w21"
-  },
-  {
-    "text": "already",
-    "start": 7.97,
-    "end": 8.42,
-    "id": "w22"
-  },
-  {
-    "text": "decided",
-    "start": 8.5,
-    "end": 8.96,
-    "id": "w23"
-  },
-  {
-    "text": "126",
-    "start": 8.96,
-    "end": 9.96,
-    "id": "w24"
-  },
-  {
-    "text": "cases",
-    "start": 10.46,
-    "end": 10.76,
-    "id": "w25"
-  },
-  {
-    "text": "rooted",
-    "start": 10.76,
-    "end": 11.26,
-    "id": "w26"
-  },
-  {
-    "text": "at",
-    "start": 11.26,
-    "end": 11.42,
-    "id": "w27"
-  },
-  {
-    "text": "Raleigh.",
-    "start": 11.42,
-    "end": 12.28,
-    "id": "w28"
-  },
-  {
-    "text": "74",
-    "start": 12.32,
-    "end": 12.81,
-    "id": "w29"
-  },
-  {
-    "text": "were",
-    "start": 12.81,
-    "end": 13.16,
-    "id": "w30"
-  },
-  {
-    "text": "air",
-    "start": 13.16,
-    "end": 13.42,
-    "id": "w31"
-  },
-  {
-    "text": "traffic,",
-    "start": 13.42,
-    "end": 14.23,
-    "id": "w32"
-  },
-  {
-    "text": "none",
-    "start": 14.24,
-    "end": 14.41,
-    "id": "w33"
-  },
-  {
-    "text": "of",
-    "start": 14.46,
-    "end": 14.57,
-    "id": "w34"
-  },
-  {
-    "text": "them",
-    "start": 14.57,
-    "end": 14.79,
-    "id": "w35"
-  },
-  {
-    "text": "the",
-    "start": 14.79,
-    "end": 14.96,
-    "id": "w36"
-  },
-  {
-    "text": "airlines.",
-    "start": 14.96,
-    "end": 15.61,
-    "id": "w37"
   }
 ]

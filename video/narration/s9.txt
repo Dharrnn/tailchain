@@ -1,1 +1,1 @@
-The Relate release is signature-verified before install. One script checks it all.
+It's all a single eighteen-megabyte Relate file: Cypher twenty-five paths, full-text search, then the graph, WebAssembly in your browser tab, and two MCP servers on the same file. The signed release is verified, and every check passes.

@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #fafaf9; font-family: "Inter", sans-serif; color: #111113; overflow: hidden; }
+    #wa-term { position: absolute; left: 152px; top: 90px; width: 1616px; background: #111113; border-radius: 16px; padding: 26px 34px; font-family: "JetBrains Mono", monospace; font-size: 24px; line-height: 1.5; color: #d4d4d8; overflow: hidden; box-shadow: 0 24px 60px rgba(17,17,19,.22); }
+    #wa-term p { margin: 0; }
+    .p { color: #a1a1aa; }
+    .cmd { color: #ffffff; }
+    .alert { color: #a1a1aa; margin-top: 6px !important; }
+    #wa-hero { color: #ffffff; margin-top: 10px !important; padding: 8px 12px; border-radius: 8px; background: rgba(245,158,11,0.16); border-left: 4px solid #f59e0b; }
+    #wa-hero b { color: #fde68a; }
+    #wa-stat { position: absolute; left: 192px; top: 640px; font-size: 52px; font-weight: 700; letter-spacing: -0.025em; }
+    #wa-stat span { color: #71717a; font-weight: 600; }
+    #wa-note { position: absolute; left: 192px; top: 718px; font-size: 28px; color: #52525b; }
+  </style>
+  <div id="root" data-composition-id="watch" data-width="1920" data-height="1080">
+    <div id="wa-stage" class="clip" data-start="0" data-duration="10.4">
+      <div id="wa-term">
+        <p class="cmd"><span class="p">$</span> ./tailchain.sh replay --day 2026-09-21 --into live/ --start 2026-09-21T21:15 --speed 100 &amp;</p>
+        <p class="cmd"><span class="p">$</span> ./tailchain.sh watch --live live/</p>
+        <p class="alert wa-l">[21:30Z] F92288 MCO→ORF departed +41 -> F93783 ORF→MCO sched 23:43Z +41 carried (2 h 13 min ahead) …</p>
+        <p class="alert wa-l">[21:30Z] MQ4114 DFW→PNS departed +51 -> MQ4114 PNS→DFW sched 23:07Z +45 carried (1 h 37 min ahead) …</p>
+        <p class="alert wa-l">[21:30Z] OH5606 CLT→HPN arrived +35 -> OH5401 HPN→DCA sched 21:23Z +35 carried (overdue) …</p>
+        <p id="wa-hero">[21:30Z] OH5626 RDU→DCA departed +206 -> OH5501 DCA→ALB sched 20:24Z +190 carried (overdue); OH5501 ALB→DCA sched 22:26Z +190 carried (0 h 56 min ahead); <b>OH5376 DCA→GRR sched 00:58Z +178 carried (3 h 28 min ahead)</b></p>
+      </div>
+      <div id="wa-stat">83.5% of 3,729 late-inbound flags right <span>· median warning 193 min</span></div>
+      <div id="wa-note">The whole of 21 Sep replayed and scored against what happened; 33.5% of all legs left 15+ min late or were cancelled.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const E = "expo.out";
+    tl.fromTo("#wa-term", { y: 40 }, { y: 0, duration: 0.45, ease: E }, 0);
+    tl.fromTo(".wa-l", { opacity: 0 }, { opacity: 1, duration: 0.1, stagger: 0.22 }, 0.6);
+    tl.fromTo("#wa-hero", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3, ease: E }, 1.7);
+    tl.fromTo("#wa-stat", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 7.35);
+    tl.fromTo("#wa-note", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 7.8);
+    window.__timelines["watch"] = tl;
+  </script>
+</template>

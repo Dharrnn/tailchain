@@ -1,218 +1,242 @@
 [
   {
-    "text": "Take",
+    "text": "It",
     "start": 0.04,
-    "end": 0.37,
+    "end": 0.16,
     "id": "w0"
   },
   {
-    "text": "flight",
-    "start": 0.37,
-    "end": 0.88,
+    "text": "looks",
+    "start": 0.16,
+    "end": 0.56,
     "id": "w1"
   },
   {
-    "text": "OH-53-76,",
-    "start": 0.93,
-    "end": 2.42,
+    "text": "forward",
+    "start": 0.56,
+    "end": 1.08,
     "id": "w2"
   },
   {
-    "text": "Washington",
-    "start": 2.69,
-    "end": 3.39,
+    "text": "too.",
+    "start": 1.36,
+    "end": 1.62,
     "id": "w3"
   },
   {
-    "text": "to",
-    "start": 3.39,
-    "end": 3.55,
+    "text": "The",
+    "start": 1.66,
+    "end": 1.81,
     "id": "w4"
   },
   {
-    "text": "Grand",
-    "start": 3.55,
-    "end": 3.93,
+    "text": "delay",
+    "start": 1.81,
+    "end": 2.13,
     "id": "w5"
   },
   {
-    "text": "Rapids,",
-    "start": 4,
-    "end": 4.58,
+    "text": "rode",
+    "start": 2.13,
+    "end": 2.31,
     "id": "w6"
   },
   {
-    "text": "140",
-    "start": 4.62,
-    "end": 5.29,
+    "text": "into",
+    "start": 2.38,
+    "end": 2.62,
     "id": "w7"
   },
   {
-    "text": "minutes",
-    "start": 5.29,
-    "end": 5.82,
+    "text": "three",
+    "start": 2.62,
+    "end": 2.71,
     "id": "w8"
   },
   {
-    "text": "late.",
-    "start": 5.82,
-    "end": 6.3,
+    "text": "later",
+    "start": 2.71,
+    "end": 3.27,
     "id": "w9"
   },
   {
-    "text": "Officially,",
-    "start": 6.44,
-    "end": 7.4,
+    "text": "flights",
+    "start": 3.27,
+    "end": 3.74,
     "id": "w10"
   },
   {
-    "text": "late",
-    "start": 7.48,
-    "end": 7.71,
+    "text": "and",
+    "start": 3.78,
+    "end": 3.96,
     "id": "w11"
   },
   {
-    "text": "aircraft.",
-    "start": 7.81,
-    "end": 8.8,
+    "text": "left",
+    "start": 4.01,
+    "end": 4.3,
     "id": "w12"
   },
   {
-    "text": "Tail",
-    "start": 8.83,
-    "end": 9.01,
+    "text": "35",
+    "start": 4.3,
+    "end": 4.78,
     "id": "w13"
   },
   {
-    "text": "chain",
-    "start": 9.14,
-    "end": 9.48,
+    "text": "hub",
+    "start": 4.78,
+    "end": 4.83,
     "id": "w14"
   },
   {
-    "text": "walks",
-    "start": 9.48,
-    "end": 9.8,
+    "text": "departures",
+    "start": 5.39,
+    "end": 5.84,
     "id": "w15"
   },
   {
-    "text": "the",
-    "start": 9.88,
-    "end": 10.08,
+    "text": "it",
+    "start": 5.84,
+    "end": 5.92,
     "id": "w16"
   },
   {
-    "text": "plane",
-    "start": 10.08,
-    "end": 10.38,
+    "text": "could",
+    "start": 5.92,
+    "end": 6.11,
     "id": "w17"
   },
   {
-    "text": "back.",
-    "start": 10.46,
-    "end": 11.01,
+    "text": "no",
+    "start": 6.11,
+    "end": 6.25,
     "id": "w18"
   },
   {
-    "text": "It",
-    "start": 11.05,
-    "end": 11.16,
+    "text": "longer",
+    "start": 6.25,
+    "end": 6.68,
     "id": "w19"
   },
   {
-    "text": "started",
-    "start": 11.16,
-    "end": 11.66,
+    "text": "connect",
+    "start": 6.68,
+    "end": 7.08,
     "id": "w20"
   },
   {
-    "text": "three",
-    "start": 11.66,
-    "end": 12.02,
+    "text": "to",
+    "start": 7.08,
+    "end": 7.62,
     "id": "w21"
   },
   {
-    "text": "flights",
-    "start": 12.02,
-    "end": 12.52,
+    "text": "at",
+    "start": 7.66,
+    "end": 7.78,
     "id": "w22"
   },
   {
-    "text": "back",
-    "start": 12.52,
-    "end": 12.81,
+    "text": "Washington",
+    "start": 7.78,
+    "end": 8.57,
     "id": "w23"
   },
   {
-    "text": "in",
-    "start": 12.81,
-    "end": 12.95,
+    "text": "and",
+    "start": 8.57,
+    "end": 8.7,
     "id": "w24"
   },
   {
-    "text": "Raleigh,",
-    "start": 12.95,
-    "end": 13.59,
+    "text": "Philadelphia.",
+    "start": 9.27,
+    "end": 10,
     "id": "w25"
   },
   {
-    "text": "an",
-    "start": 13.71,
-    "end": 13.73,
+    "text": "Around",
+    "start": 10.06,
+    "end": 10.38,
     "id": "w26"
   },
   {
-    "text": "air",
-    "start": 13.73,
-    "end": 13.93,
+    "text": "Philadelphia,",
+    "start": 10.45,
+    "end": 11.34,
     "id": "w27"
   },
   {
-    "text": "traffic",
-    "start": 13.94,
-    "end": 14.43,
+    "text": "85",
+    "start": 11.67,
+    "end": 11.76,
     "id": "w28"
   },
   {
-    "text": "delay",
-    "start": 14.43,
-    "end": 14.79,
+    "text": "canceled",
+    "start": 11.76,
+    "end": 12.32,
     "id": "w29"
   },
   {
-    "text": "of",
-    "start": 14.79,
-    "end": 14.94,
+    "text": "departures",
+    "start": 12.32,
+    "end": 13.02,
     "id": "w30"
   },
   {
-    "text": "202",
-    "start": 14.94,
-    "end": 15.59,
+    "text": "reached",
+    "start": 13.06,
+    "end": 13.52,
     "id": "w31"
   },
   {
-    "text": "minutes.",
-    "start": 15.64,
-    "end": 16.4,
+    "text": "72",
+    "start": 13.52,
+    "end": 13.95,
     "id": "w32"
   },
   {
-    "text": "Not",
-    "start": 16.43,
-    "end": 16.57,
+    "text": "more",
+    "start": 13.95,
+    "end": 14.1,
     "id": "w33"
   },
   {
-    "text": "the",
-    "start": 16.6,
-    "end": 16.76,
+    "text": "flights,",
+    "start": 14.67,
+    "end": 14.9,
     "id": "w34"
   },
   {
-    "text": "airline.",
-    "start": 16.76,
-    "end": 17.4,
+    "text": "one",
+    "start": 14.9,
+    "end": 15.09,
     "id": "w35"
+  },
+  {
+    "text": "to",
+    "start": 15.09,
+    "end": 15.21,
+    "id": "w36"
+  },
+  {
+    "text": "four",
+    "start": 15.21,
+    "end": 15.46,
+    "id": "w37"
+  },
+  {
+    "text": "hops",
+    "start": 15.46,
+    "end": 15.64,
+    "id": "w38"
+  },
+  {
+    "text": "later.",
+    "start": 15.78,
+    "end": 16.19,
+    "id": "w39"
   }
 ]
