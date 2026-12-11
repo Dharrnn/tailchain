@@ -106,7 +106,7 @@ function fwdPanel(c, n, quiet) {
     return b && b.exposed > 0 ? `<p class="turn nx-bank">${esc(bankLine(b, W, { yours: yoursIn(b) }))}</p>` : '';
   };
   const sub = fc.nothing ? 'The plane’s later flights, each given the delay minus the slack in its turn.'
-    : `At ${when} ${fl(seed)} had just left ${W.city(seed.origin)}. The columns are what the chain carried forward then, and what happened.`;
+    : `Carried forward from ${fl(seed)}’s actual departure, ${signed(seed.dep_delay)} at ${W.zulu(atIso)}, through each scheduled turn: each later flight gets what reached the one before minus the slack in its turn, as if it flew to schedule. These are a forecast from ${W.clock(atIso, seed.origin)}, not what BTS recorded; the graph card above counts the minutes each turn actually passed on, from each flight’s recorded arrival, so its numbers differ.`;
   const seedText = fc.nothing
     ? (seed.cancelled ? 'It was cancelled: the plane did not fly it, so the carry rule has no delay to send on from it.'
       : 'Its own departure delay was under 15 min, so the carry rule has nothing to send on from it.')
@@ -125,7 +125,7 @@ function fwdPanel(c, n, quiet) {
     return `<article class="col nx-${cls} ${yours ? 'asked' : ''}">
       <p class="tm">${esc(x.time)}</p>
       <h3>${esc(W.city(l.origin))} to ${esc(W.city(l.dest))}${yours ? ' (yours)' : ''}</h3>
-      ${x.fig != null ? `<p class="fig">${x.fig}<small>${esc(x.figNote)}</small></p>` : `<p class="fig nx-zero">0<small>min carried to it</small></p>`}
+      ${x.fig != null ? `<p class="fig">${x.fig}<small>${esc(x.figNote)}</small></p>` : `<p class="fig nx-zero">0<small>min carried forward</small></p>`}
       <p class="tx">${x.lead ? `<b>${esc(x.lead)}</b> ` : ''}${esc(x.text)}</p>
       <p class="tx nx-what">What happened: <b>${esc(x.happened)}</b>.</p>
       ${bankP(l.leg_id)}

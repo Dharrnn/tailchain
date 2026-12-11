@@ -6,7 +6,7 @@
 <title>TailChain: blame follows the plane</title>
 <meta name="description" content="40.9% of US flight-delay minutes have one official reason: the plane arrived late. TailChain follows the plane back through a Relate graph, running in your browser, to the flight where the delay started, and says whether it was the airline.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111113'/%3E%3Ccircle cx='9' cy='20' r='3.2' fill='%23b45309'/%3E%3Ccircle cx='23' cy='12' r='3.2' fill='%23fff'/%3E%3Cpath d='M11.5 18.3 20.5 13.7' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="first.css?v=8">
+<link rel="stylesheet" href="first.css?v=9">
 <link rel="stylesheet" href="trips.css?v=2"><!-- [trips] Your trips and the claim file -->
 <link rel="stylesheet" href="next.css?v=5"><!-- [next] What happens next? and the map tools -->
 </head>
@@ -69,6 +69,7 @@
       <button type="button" class="chip" data-f="YX3459" data-d="2026-09-21" aria-pressed="false"><span class="sd"></span><b>YX3459, 21 Sep</b> can't tell</button>
       <button type="button" class="chip" data-f="DL3161" data-d="2026-09-21" aria-pressed="false"><span class="sd outside"></span><b>DL3161, 21 Sep</b> delay added on the way</button>
       <button type="button" class="chip" data-f="AA5376" data-d="2026-09-21" aria-pressed="false"><span class="sd outside"></span><b>AA5376, 21 Sep</b> the ticket number</button>
+      <button type="button" class="chip" data-f="AA2976" data-d="2026-09-21" aria-pressed="false"><span class="sd"></span><b>AA2976, 21 Sep</b> · agents overrode</button>
     </div>
   </div>
   <p class="vh" id="lookup-hint">Carrier code and flight number, for example DL1018, or the number on a codeshare ticket, for example AA5376, and a date in the demo bundle (leg dates 2026-09-19..23, every US flight BTS reports). Lookups run on the live store in this tab.</p>
@@ -76,9 +77,23 @@
 
   <section class="answer pending" id="answer" aria-live="polite" tabindex="-1" aria-label="The answer">
     <p class="q">Was it the airline?</p>
-    <h2 class="a">Looking up OH5376 on 21 Sep 2026.</h2>
+    <h2 class="a" id="first-h">Looking up the flight.</h2>
     <p class="sub">The live store is opening in this page; the answer appears here as soon as it is open.</p>
   </section>
+  <script>
+  // The first heading names what the link asks for (?flight=&date=, ?leg=, else the story's flight) before any module loads.
+  (() => {
+    const p = new URLSearchParams(location.search);
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const day = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? `${+d.slice(8)} ${MON[+d.slice(5, 7) - 1] ?? ''} ${d.slice(0, 4)}` : null);
+    const flight = (p.get('flight') ?? '').replace(/\s+/g, '').toUpperCase().slice(0, 12);
+    const date = day(p.get('date') ?? '');
+    const leg = (p.get('leg') ?? '').slice(0, 40);
+    const head = leg ? `Looking up ${leg}.` : flight && date ? `Looking up ${flight} on ${date}.`
+      : flight || p.get('date') ? 'Looking up the flight.' : 'Looking up OH5376 on 21 Sep 2026.';
+    document.getElementById('first-h').textContent = head;
+  })();
+  </script>
 
   <section class="chainwrap" id="chainwrap" hidden aria-label="The plane's day">
     <p class="chaincap" id="chaincap"></p>
@@ -122,6 +137,12 @@
     <div class="counts" id="counts-labels"></div>
     <div class="counts" id="counts-types"></div>
   </div>
+  <div class="hblock" id="hood-ledger">
+    <h2>The Judgment Ledger</h2>
+    <p class="lede" id="ledger-lede">Counted live once the whole graph has loaded (ledger.cypher).</p>
+    <ul class="ledger-lines" id="ledger-lines"></ul>
+    <p class="ledger-links"><a href="https://github.com/Dharrnn/tailchain/tree/main/demo/ledger-runs" target="_blank" rel="noopener">The three agents’ runs (demo/ledger-runs/)</a> · <a href="?flight=AA2976&amp;date=2026-09-21#why">AA2976, where two agents overrode TailChain</a></p>
+  </div>
   <div class="hblock" id="hood-cypher">
     <h2>Run your own Cypher</h2>
     <h3>Your statement, on the live store, read-only</h3>
@@ -161,7 +182,7 @@
 
 <script type="module">
 // A static server sends no Cache-Control, so a browser may reuse older modules: revalidate them, then import.
-const files = ['worker.js', 'lib/engine.mjs', 'app.js', 'graph.mjs', 'ctxgraph.mjs', 'lib/decision.mjs', 'lib/answer.mjs', 'lib/cypher.mjs', 'lib/gather.mjs', 'lib/context.mjs',
+const files = ['worker.js', 'lib/engine.mjs', 'app.js', 'graph.mjs', 'ctxgraph.mjs', 'lib/decision.mjs', 'lib/answer.mjs', 'lib/cypher.mjs', 'lib/gather.mjs', 'lib/context.mjs', 'lib/ledger.mjs', 'lib/commitments.mjs',
   'lib/opfs-store.mjs', 'trips.mjs', 'trips-worker.js', 'lib/tripstore.mjs', 'lib/claim.mjs',   // [opfs] [trips]
   'forward.mjs', 'map.mjs', 'lib/next.mjs', 'lib/model.mjs', 'lib/usmap.mjs'];   // [next] [maps]
 await Promise.all(files.map((f) => fetch(f, { cache: 'no-cache' }).catch(() => {})));

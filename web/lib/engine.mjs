@@ -1,7 +1,7 @@
 // The browser store's loader (spec 08 §4): schema, the bulk CREATE statements (verbatim), the phased plan, and the
 // per-query readiness rules. No DOM: shared by the worker and the Node tests.
 
-export const STORE_VERSION = 6; // bump whenever the loader changes what it stores
+export const STORE_VERSION = 7; // bump whenever the loader changes what it stores (7: the Judgment Ledger, data/ledger.json.gz)
 export const storeKey = (meta) => `${STORE_VERSION}:${meta.version}`;
 
 export const SCHEMA = [
@@ -17,6 +17,7 @@ export const SCHEMA = [
   "CREATE INDEX advisory_id IF NOT EXISTS FOR (x:Advisory) ON (x.id)",
   "CREATE INDEX artcc_code IF NOT EXISTS FOR (c:ARTCC) ON (c.code)",
   "CREATE INDEX decision_id IF NOT EXISTS FOR (d:Decision) ON (d.id)",
+  "CREATE INDEX judgment_id IF NOT EXISTS FOR (j:Judgment) ON (j.id)",
 ];
 const LEG_COLS = ['id', 'date', 'carrier', 'flight', 'tail', 'origin', 'dest', 'sched_dep_utc', 'sched_arr_utc',
   'dep_utc', 'arr_utc', 'dep_delay', 'arr_delay', 'cancelled', 'cancel_code', 'diverted',
@@ -244,16 +245,50 @@ export function decisionSteps(demo, batch = 5000) {
   return steps;
 }
 
+// The Judgment Ledger (tailchain/ledger.py, exported by web/export/export_ledger.py): agents' Judgments ON TailChain's
+// Decisions, CITES_LEG {role} the legs they relied on, SUPERSEDES an agent's earlier one, and the ledger's Meta node.
+// Loaded after the Decisions they point at, in the same build, so a kept store holds them too.
+const LOAD_JUDGMENTS = `UNWIND $rows AS r
+MATCH (d:Decision {id: r.decision_id})
+CREATE (j:Judgment {id: r.id, by: r.by, model: r.model, verdict: r.verdict, confidence: r.confidence, rationale: r.rationale,
+                    evidence_cypher: r.evidence_cypher, at: r.at, seq: r.seq, commit: r.commit, decision_id: r.decision_id})
+CREATE (j)-[:ON]->(d)`;
+const LOAD_CITES_LEG = `UNWIND $rows AS r
+MATCH (j:Judgment {id: r[0]}), (l:Leg {id: r[1]})
+CREATE (j)-[:CITES_LEG {role: r[2]}]->(l)`;
+const LOAD_SUPERSEDES = pairLoader('SUPERSEDES', 'Judgment', 'id', 'Judgment', 'id');
+const LOAD_LEDGER_META = `CREATE (:Meta {key: 'ledger', n: $n, quorum: $quorum, docket: $docket, source: $source, created_at: $created_at,
+  version: $version, agents: $agents, model: $model, cost_usd: $cost_usd})`;
+export function ledgerSteps(ledger) {
+  if (!ledger?.judgments?.length) return [];
+  const l = ledger.ledger ?? {};
+  const s = ledger.summary ?? {};
+  return [
+    { n: ledger.judgments.length, k: 'judgments', fn: (db) => run(db, LOAD_JUDGMENTS, { rows: ledger.judgments }) },
+    { n: arr(ledger.cites).length, k: 'cites_leg', fn: (db) => run(db, LOAD_CITES_LEG, { rows: arr(ledger.cites) }) },
+    { n: arr(ledger.supersedes).length, k: 'supersedes', fn: (db) => run(db, LOAD_SUPERSEDES, { rows: arr(ledger.supersedes) }) },
+    { n: 1, k: 'ledger meta', fn: (db) => run(db, LOAD_LEDGER_META, { n: l.n ?? null, quorum: l.quorum ?? null, docket: l.docket ?? [],
+      source: l.source ?? null, created_at: l.created_at ?? null, version: ledger.version ?? null, agents: s.agents ?? [],
+      model: s.model ?? null, cost_usd: s.cost_usd ?? null }) },
+  ];
+}
+// What a build checks before its completion marker: the Judgments it was given are all in the store.
+export const LEDGER_COUNT = "MATCH (j:Judgment)-[:ON]->(:Decision) RETURN count(j) AS n";
+
 export const META_CREATE = `CREATE (:Meta {key: 'demo', version: $version, labels: 'all', dates: $dates, legs: $legs, complete: false})`;
 export const META_COMPLETE = `MATCH (m:Meta {key: 'demo'}) SET m.complete = true`;
 
-// Everything in order, synchronously (Node tests and exporters).
-export function loadDemo(db, demo) {
+// Everything in order, synchronously (Node tests, exporters and the build worker), the ledger's Judgments when given.
+export function loadDemo(db, demo, ledger = null) {
   const plan = planLoad(demo);
   db.begin();
   try {
     plan.phases.forEach((_, i) => phaseSteps(demo, plan, i).forEach((s) => s.fn(db)));
     decisionSteps(demo).forEach((s) => s.fn(db));
+    ledgerSteps(ledger).forEach((s) => s.fn(db));
+    if (ledger?.judgments?.length && query(db, LEDGER_COUNT).rows[0]?.n !== ledger.judgments.length) {
+      throw new EngineError(`the ledger's ${ledger.judgments.length} Judgments did not all load`);
+    }
     run(db, META_CREATE, { version: storeKey(demo.meta ?? {}), dates: demo.meta?.dates ?? [], legs: plan.rows.length });
     db.commit();
   } catch (err) {

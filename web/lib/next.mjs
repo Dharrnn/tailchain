@@ -89,7 +89,7 @@ export function laterWords(l, W, when) {
     const overdue = l.ahead != null && l.ahead <= 0;
     return {
       time: overdue ? `${fl(l)}, due out ${due}: already overdue at ${when}` : `${fl(l)}, due out ${due}, ${dur(l.ahead)} ahead`,
-      fig: l.carried, figNote: 'min carried to it',
+      fig: l.carried, figNote: 'min carried forward (forecast)',
       lead: overdue ? 'Already overdue.' : `Flagged ${dur(l.ahead)} ahead.`,
       text: overdue ? `At ${when} it should have left; the plane was still on its way. ${turn}`
         : `At ${when} it had not flown: outcome not known. ${turn}`,

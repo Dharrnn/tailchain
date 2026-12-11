@@ -20,7 +20,7 @@ and tells you, or your AI agent, whose delay it really was.
 **Demo video (1:55):** [`video/tailchain-demo.mp4`](video/tailchain-demo.mp4).
 
 - **Status:** Live (Relate by Neo4j Hackathon 2026, theme "Context, connected")
-- **Last reviewed:** 2026-12-11
+- **Last reviewed:** 2026-12-12
 - **Owner:** Dharrnn
 
 ## Use case
@@ -182,7 +182,9 @@ Decided before why:2026-09-21:OH:5376:DCA (not_controllable): 126 rooted at RDU 
   ```
 
 - **On the page:** under every answer, the graph card (legs, aircraft, airports, hub bank, FAA program, the derived
-  Decision), "Decided before" (TailChain's precedents), the forward panel and the hub-bank card ("35 departures it could
+  Decision and, where agents judged it, their Judgments), "Decided before" (TailChain's precedents), "Judged by agents"
+  (the Judgment Ledger's verdicts, rationales and cited legs, e.g. AA2976 on 21 Sep), for an airline's own delay the
+  commitments US DOT's dashboard lists for the airline that sold it (quoted, never "owed"), the forward panel and the hub-bank card ("35 departures it could
   not connect to at Washington and Philadelphia"), a blast-radius map and a 19-23 Sep event replay under "Under the
   hood", and **Your trips**: a private Relate store in your browser (OPFS) with Undo and a claim export. The demo graph
   is kept in OPFS, so a return visit opens it read-only without a download.
@@ -298,6 +300,7 @@ without it.
 | `bundles/demo.rl` | the graph: one Relate 1.6.0 single-file store, committed |
 | `bundles/generic/finrail-2026-11-30.rl`, `bundles/generic/flights-demo.rl` | the generic engine's stores (Finnish trains; flights in the generic schema) |
 | `web/data/demo.json.gz` | the same graph exported for the page, which loads it into Relate WASM |
+| `web/data/ledger.json.gz` | the Judgment Ledger's 24 Judgments for the page (`web/export/export_ledger.py`) |
 | `web/data/min_turn.json` | the minimum turn per carrier and airport, learned from 19,903 real turns |
 | `data/derived/` | the FAA advisories and weather hours joined to the demo days |
 | `queries/`, `web/queries/` | every Cypher statement, loaded by name by Python and the page ([index](queries/INDEX.md)) |

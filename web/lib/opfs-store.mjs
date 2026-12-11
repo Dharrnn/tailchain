@@ -131,17 +131,17 @@ export async function pruneDemoStores(keep) {
 // What the page says when the graph is not kept (spec 08 §5, "Persistence outcomes").
 export const QUOTA_RE = /QuotaExceeded|quota|storage refused a write|no space|disk full|out of memory/i;
 // The build worker runs beside the public worker, started by the page: the public worker asks with a `buildreq`
-// message (the downloaded bytes, the key, the store name) and gets `runBuild`'s result back. A worker started from
+// message (the downloaded bytes, the ledger's Judgments, the key, the store name) and gets `runBuild`'s result back. A worker started from
 // inside a worker does not start everywhere: the Chromium of the Claude desktop pane never fetches one on
 // http://127.0.0.1 (an ErrorEvent with no message), and Safari before 15.5 has no nested workers at all.
-export function runBuild(makeWorker, { blob, key, name }) {
+export function runBuild(makeWorker, { blob, ledger = null, key, name }) {
   return new Promise((resolve) => {
     let b = null;
     const end = (r) => { try { b?.terminate(); } catch { /* gone */ } resolve(r); };   // releases its handles even after a trap
     try { b = makeWorker(); } catch (err) { end({ type: 'buildfailed', message: keptMessage(err) }); return; }
     b.onmessage = (ev) => { if (ev.data?.type === 'built' || ev.data?.type === 'buildfailed') end(ev.data); };
     b.onerror = (e) => end({ type: 'buildfailed', message: keptMessage(new Error(e?.message || 'the build worker did not start')) });
-    b.postMessage({ type: 'build', blob, key, name });
+    b.postMessage({ type: 'build', blob, ledger, key, name });
   });
 }
 

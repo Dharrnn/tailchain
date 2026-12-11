@@ -63,9 +63,10 @@ class FakeWorker {
 test('runBuild: the page starts the build worker, relays built or buildfailed, and always terminates it', async () => {
   const blob = new Blob(['{}']);
   let w;
-  const ok = await runBuild(() => (w = new FakeWorker((me) => me.onmessage({ data: { type: 'built', ms: 12 } }))), { blob, key: 'k', name: 'n' });
+  const ledger = { judgments: [{ id: 'j' }] };   // the agents' Judgments go to the build with the bytes: it never re-fetches them
+  const ok = await runBuild(() => (w = new FakeWorker((me) => me.onmessage({ data: { type: 'built', ms: 12 } }))), { blob, ledger, key: 'k', name: 'n' });
   assert.deepEqual(ok, { type: 'built', ms: 12 });
-  assert.deepEqual(w.sent, [{ type: 'build', blob, key: 'k', name: 'n' }]);
+  assert.deepEqual(w.sent, [{ type: 'build', blob, ledger, key: 'k', name: 'n' }]);
   assert.equal(w.terminated, true);
   const dead = await runBuild(() => (w = new FakeWorker((me) => me.onerror({ message: '' }))), { blob, key: 'k', name: 'n' });
   assert.equal(dead.type, 'buildfailed');

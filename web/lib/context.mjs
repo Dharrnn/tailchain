@@ -14,7 +14,7 @@ export function cardLegs(res, d) {
   return path.slice(0, k + 1).reverse();
 }
 
-export function contextModel({ res, d, rows = [], decision = null, advisory = null, decisionLive = Boolean(decision) }) {
+export function contextModel({ res, d, rows = [], decision = null, advisory = null, decisionLive = Boolean(decision), judgments = [] }) {
   const legs = cardLegs(res, d);
   if (!legs.length) return { nodes: [], edges: [] };
   const asked = legs[legs.length - 1];
@@ -73,6 +73,14 @@ export function contextModel({ res, d, rows = [], decision = null, advisory = nu
     edges.push({ from: dn.id, to: asked.leg_id, type: 'ABOUT' });
     const rootId = decision ? decision.root_leg_id : root?.leg_id;
     if (rootId && ids.has(rootId)) edges.push({ from: dn.id, to: rootId, type: 'ROOTED_AT', long: rootId !== asked.leg_id });
+    // the agents' Judgments ON it (the Judgment Ledger, judgments.cypher): derived too, so dashed; CITES_LEG only to the
+    // legs this card shows (the card's legs are the walk's, never widened for a Judgment)
+    for (const j of (judgments ?? []).filter((x) => x.current !== false).slice(0, 3)) {
+      const jn = node({ id: `jd:${j.judgment_id}`, kind: 'Judgment', props: { id: j.judgment_id, by: j.by, verdict: j.verdict,
+        confidence: j.confidence, tailchain: j.tailchain_verdict, legs: j.legs ?? [] } });
+      edges.push({ from: jn.id, to: dn.id, type: 'ON' });
+      for (const l of j.legs ?? []) if (ids.has(l.leg_id)) edges.push({ from: jn.id, to: l.leg_id, type: 'CITES_LEG', role: l.role });
+    }
   }
   return { nodes, edges };
 }
@@ -82,6 +90,8 @@ export function contextModel({ res, d, rows = [], decision = null, advisory = nu
 // at the mean position of the legs it links to. Narrow (phone): the legs in a column, everything else in a band on the
 // right, the aircraft on top with FLOWN_BY as a bus down the left. Returns nodes with x, y, w, h (and r for circles).
 export const LEG = { w: 172, h: 64, minW: 150, gap: 112 };
+export const JUDGMENT = { w: 196, h: 50 };
+const JROW = 74;   // the Judgment row's height above the card, when an agent judged the Decision
 
 export function spread(items, lo, hi, gap) {
   // 1-D: keep the order of `want`, push apart to `gap`, then fit inside [lo, hi]. items: {want, size}; returns starts.
@@ -159,6 +169,15 @@ function layoutWide(model, width, lw, gap, labelOf) {
     b.want = at(b.id) + (b.kind === 'Advisory' ? -40 : 0);
   }
   spread(bottom.map((b) => ({ want: b.want, size: b.w })), 8, width - 8, 22).forEach((s, i) => { bottom[i].x = s; });
+  // the agents' Judgments: a row above everything, over the Decision they are ON
+  const judged = [...byId.values()].filter((x) => x.kind === 'Judgment');
+  if (judged.length) {
+    const dec = top.find((t) => t.kind === 'Decision');
+    for (const x of byId.values()) if (x.kind !== 'Judgment') x.y += JROW;
+    judged.forEach((j, i) => Object.assign(j, { w: JUDGMENT.w, h: JUDGMENT.h, y: 8,
+      want: (dec ? dec.x + dec.w / 2 : width / 2) + (i - (judged.length - 1) / 2) * (JUDGMENT.w + 24) }));
+    spread(judged.map((j) => ({ want: j.want, size: j.w })), 8, width - 8, 24).forEach((s, i) => { judged[i].x = s; });
+  }
   const nodes = [...byId.values()];
   const height = Math.max(...nodes.map((x) => x.y + x.h)) + 16;
   return { width, height, narrow: false, nodes, edges: model.edges };
@@ -183,9 +202,13 @@ function layoutNarrow(model, width) {
     b.w = Math.min(width - bx, 260);
     if (b.kind === 'Airport') { b.r = 16; b.h = 40; }
     else if (b.kind === 'Decision') b.h = 60;
+    else if (b.kind === 'Judgment') { b.h = JUDGMENT.h; b.w -= 10; }   // narrower: its ON line runs up the right
     else b.h = 54;
     b.want = b.kind === 'Decision' ? (legs[0].y + legs[legs.length - 1].y + LEG.h) / 2 : at(b.id);
   }
+  // the Judgments stack right under the Decision they are ON
+  const decN = band.find((b) => b.kind === 'Decision');
+  band.filter((b) => b.kind === 'Judgment').forEach((b, i) => { b.want = (decN?.want ?? top) + 1 + i; });
   const lo = ac ? top : 0;
   spread(band.map((b) => ({ want: b.want, size: b.h })), lo, Math.max(lo + 10, legs[legs.length - 1].y + LEG.h + 200), 10)
     .forEach((s, i) => { band[i].y = s; });

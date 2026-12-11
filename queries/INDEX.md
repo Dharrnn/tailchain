@@ -3,7 +3,7 @@
 # Query index
 
 - **Status:** Live
-- **Last reviewed:** 2026-12-11
+- **Last reviewed:** 2026-12-12
 - **Source:** index table of `replicate/06-queries.md`
 
 | File | Parameters | Purpose |
@@ -75,6 +75,8 @@
 | `web/queries/bank.cypher` | `$ids` | The hub bank each leg in $ids lands into (ARRIVES_IN), with every departure of that bank (DEPARTS_IN) and the ones scheduled to leave before the leg's actual arrival + 30 min (bank_exposure.cypher's r… |
 | `web/queries/events.cypher` | none | Web-only: disruption events (named centre and radius) drawn as rings on the replay map. |
 | `web/queries/forward.cypher` | `$id`, `$max_hops` | The aircraft's next legs after $id along NEXT_ON_TAIL, 1..6 hops forward (at most $max_hops), nearest first: what the delay could reach. |
+| `web/queries/judgments.cypher` | `$id` | The Judgment Ledger on the page: the agents' Judgments ON the Decision about leg $id, the legs each CITES_LEG {role} (hops back along NEXT_ON_TAIL), whether one is superseded, and TailChain's own verdict. |
+| `web/queries/ledger.cypher` | none | The Judgment Ledger counted live: Judgments, the Decisions they are ON, unanimous Decisions, overrides of TailChain, agents, models, and the Meta node's commits and quorum. |
 | `web/queries/legs.cypher` | `$ids` | Legs by id ($ids), with the scheduled times and delays a drawing needs (the what-if's two rotations). |
 | `web/queries/replay.cypher` | `$date` | Web-only: every leg on one operating date, for the event replay. |
 | `web/queries/store_labels.cypher` | none | The store: every node label and how many nodes carry it (the page's Meta marker node left out). |

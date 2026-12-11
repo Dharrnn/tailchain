@@ -72,3 +72,11 @@ export async function gatherDecided(c, q) {
   const p = await q('precedents', { id: c.id });
   return { decision, rows: p.rows, ms: p.ms, pre: Boolean(dec.pre && p.pre) };
 }
+
+// The agents' Judgments ON that Decision (judgments.cypher, the Judgment Ledger). They load after the Decisions, so on
+// a first visit this waits for the whole graph too (precomputed rows for the example flights paint first).
+export async function gatherJudged(c, q) {
+  if (c.d.decision === 'not_late') return { rows: [], pre: false };
+  const r = await q('judgments', { id: c.id });
+  return { rows: r.rows, ms: r.ms, pre: Boolean(r.pre) };
+}

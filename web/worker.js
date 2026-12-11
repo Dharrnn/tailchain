@@ -20,12 +20,12 @@ const post = (m) => self.postMessage(m);
 const state = { db: null, plan: null, reach: null, done: [], full: false, failed: null, dead: null, opened: null,
   texts: new Map(), loaded: 0, total: 0, t0: 0,
   // [opfs] where the graph lives: 'memory' (first visit) or 'opfs' (opened read-only from browser storage)
-  mode: 'memory', readOnly: false, info: null, raw: null, kept: null };
+  mode: 'memory', readOnly: false, info: null, raw: null, kept: null, ledger: null };
 let waiters = [];
 
 // ---- query texts: the page's own in web/queries/, the rest from the shared queries/ ------------------------------
 // Naming the page's own up front means no probe 404s (each shows as a console error); an unlisted name tries both.
-const WEB_QUERIES = new Set(['advisory', 'aircraft', 'airports', 'bank', 'context', 'events', 'forward', 'legs', 'replay', 'store_labels', 'store_schema', 'store_types', 'weather',
+const WEB_QUERIES = new Set(['advisory', 'aircraft', 'airports', 'bank', 'context', 'events', 'forward', 'judgments', 'ledger', 'legs', 'replay', 'store_labels', 'store_schema', 'store_types', 'weather',
   'x_aircraft', 'x_airports', 'x_artcc', 'x_banks', 'x_carriers', 'x_exposed', 'x_faa', 'x_leg', 'x_model', 'x_next', 'x_prev', 'x_scope', 'x_weather']);
 async function textOf(name) {
   if (!/^[a-z_0-9]+$/.test(name)) throw new Error(`not a query name: ${name}`);
@@ -109,6 +109,19 @@ function readyMsg(phase) {
     dates: state.demo?.meta?.dates ?? [], meta: state.demo?.meta ?? null, ms: Math.round(performance.now() - state.t0), marks: state.marks });
 }
 
+// The Judgment Ledger's agents' Judgments (data/ledger.json.gz, web/export/export_ledger.py), loaded after the Decisions
+// they are ON. A failed download leaves them out of this tab and keeps nothing in storage, so the next visit tries again.
+async function fetchLedger() {
+  try {
+    const r = await fetch(new URL('data/ledger.json.gz', import.meta.url));
+    if (!r.ok) return null;
+    const ledger = await decodeDemo(await r.blob());
+    return ledger?.judgments?.length ? ledger : null;
+  } catch {
+    return null;
+  }
+}
+
 const yieldNow = () => new Promise((r) => setTimeout(r, 0));
 // The page's reads come first: while a message is in flight, or one arrived in the last 250 ms, the loader waits.
 let inflight = 0, lastMsg = 0;
@@ -120,7 +133,8 @@ async function politeYield() {
 async function load(dataUrl) {
   state.t0 = performance.now();
   progress('Downloading the demo graph (75k legs)…', 'download', 0, true);
-  const demo = await fetchDemo(dataUrl);
+  const [demo, ledger] = await Promise.all([fetchDemo(dataUrl), fetchLedger()]);
+  state.ledger = ledger;
   state.marks = { parsed: Math.round(performance.now() - state.t0) };
   state.demo = demo;
   const plan = engine.planLoad(demo);
@@ -129,7 +143,7 @@ async function load(dataUrl) {
   const db = new RelateDb();
   state.db = db;
   const all = plan.phases.map((_, i) => engine.phaseSteps(demo, plan, i));
-  const dec = engine.decisionSteps(demo);
+  const dec = [...engine.decisionSteps(demo), ...engine.ledgerSteps(ledger)];   // the Judgments after the Decisions
   state.total = [...all.flat(), ...dec].reduce((s, x) => s + x.n, 0);
   // Phase 0: one transaction, run to its commit with no awaits (a read inside an open load transaction fails it).
   const p0 = plan.phases[0];
@@ -170,7 +184,7 @@ async function load(dataUrl) {
     for (const s of dec) {
       s.fn(db);
       state.loaded += s.n;
-      progress(`Live: every day. Loading the weather hours and TailChain's decisions (${pctOf()}% of the graph written)…`, 'decisions', pctOf());
+      progress(`Live: every day. Loading the weather hours, TailChain's decisions and the agents' judgments (${pctOf()}% of the graph written)…`, 'decisions', pctOf());
       if (performance.now() - t > 30) { await politeYield(); t = performance.now(); }
     }
     engine.run(db, engine.META_COMPLETE);
@@ -235,6 +249,7 @@ async function persist() {
     post({ type: 'kept', kept, message: message ?? null, ms: Math.round(performance.now() - t0), ...extra });
   };
   if (!opfs.opfsAvailable()) return done(false, opfs.keptMessage('no-opfs'));
+  if (!state.ledger) return done(false, 'The agents’ judgments did not download, so this graph is not kept in this browser; the next visit loads it again.');
   const name = opfs.demoStoreName(key);
   // already kept under the downloaded demo's own key (a first.json of another version sent the wrong key): no rebuild
   if (await opfs.storeExists(name)) {
@@ -249,7 +264,7 @@ async function persist() {
   // the page starts the build worker (opfs-store.mjs runBuild): a worker started from a worker does not start everywhere
   const r = await new Promise((resolve) => {
     buildReply = resolve;
-    post({ type: 'buildreq', blob: state.raw, key, name });
+    post({ type: 'buildreq', blob: state.raw, ledger: state.ledger, key, name });
   });
   if (r.type === 'built') {
     state.raw = null;
@@ -274,7 +289,8 @@ async function build(m) {
     db.reset();                                    // drop a half-built or older copy
     const demo = await decodeDemo(m.blob);
     if (engine.storeKey(demo.meta ?? {}) !== m.key) throw new Error('the downloaded graph changed version while it was being kept');
-    engine.loadDemo(db, demo);                     // one transaction, then the marker in its own transaction
+    if (!m.ledger?.judgments?.length) throw new Error('the agents’ judgments were not handed to the build');
+    engine.loadDemo(db, demo, m.ledger);           // one transaction (it checks every Judgment loaded), then the marker
     if (!opfs.hasDemo(db, m.key)) throw new Error('the completion marker did not read back');
     db.free();
     db = null;

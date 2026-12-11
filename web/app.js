@@ -7,7 +7,9 @@ import { makeWords, words, backNumber, turnLine, btsText, fl, signed, late, dur,
 import { inlineParams, cellText } from './lib/cypher.mjs';
 import { drawGraph } from './graph.mjs';
 import { drawContext } from './ctxgraph.mjs';
-import { gather, gatherContext, gatherDecided, resolveFlight, keyOf } from './lib/gather.mjs';
+import { gather, gatherContext, gatherDecided, gatherJudged, resolveFlight, keyOf } from './lib/gather.mjs';
+import { forAnswer as dotFor, commitmentWords } from './lib/commitments.mjs';
+import { judgedSummary, judgmentHead, citedLegs, currentOf, ledgerSummary } from './lib/ledger.mjs';
 import { cardLegs, contextModel, layoutContext, precedentGroups, precedentLines, forYou } from './lib/context.mjs';
 import { runBuild } from './lib/opfs-store.mjs';
 
@@ -48,8 +50,9 @@ const liveQ = (name, params) => call('query', { name, params });
 let FIRST = null;
 const firstLoaded = fetch(new URL('./data/first.json', import.meta.url), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null))
   .then((j) => { FIRST = j; }).catch(() => {});
-// Decisions load last (after every day), so their statements keep using the precomputed rows until the whole graph is in.
-const LATE = new Set(['decision', 'precedents']);
+// Decisions and the agents' Judgments load last (after every day), so their statements keep using the precomputed rows
+// until the whole graph is in.
+const LATE = new Set(['decision', 'precedents', 'judgments', 'ledger']);
 const q = (name, params) => {
   const k = keyOf(name, params);
   if ((!store.core || (LATE.has(name) && !store.full)) && FIRST?.calls && k in FIRST.calls) return Promise.resolve({ rows: FIRST.calls[k], ms: null, pre: true });
@@ -136,6 +139,11 @@ function onFailed(message) {
 let W = makeWords({});
 let TABLE = null;
 const minTurn = fetch(new URL('./data/min_turn.json', import.meta.url)).then((r) => r.json()).then((t) => (TABLE = t));
+// US DOT's "Commitments for Controllable Delays" table (data/dot_commitments.json, tailchain/commitments.py): quoted
+// under a controllable answer. Without it the answer keeps the dashboard link alone.
+let DOT = null;
+const dotLoaded = fetch(new URL('./data/dot_commitments.json', import.meta.url)).then((r) => (r.ok ? r.json() : null))
+  .then((t) => { DOT = t; }).catch(() => {});
 
 async function onCore() {
   tc.liveReadyMs = Math.round(performance.now() - tc.t0);
@@ -172,7 +180,9 @@ function setPressed(flight, date) {
   document.querySelectorAll('#suggest .chip, #pair .pcard').forEach((b) =>
     b.setAttribute('aria-pressed', String(b.dataset.f === flight && b.dataset.d === date)));
 }
-const dayLabel = (d) => `${+d.slice(8, 10)} Sep ${d.slice(0, 4)}`;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dayMonth = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d ?? '') && MONTHS[+d.slice(5, 7) - 1] ? `${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]}` : String(d ?? ''));
+const dayLabel = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d ?? '') ? `${dayMonth(d)} ${d.slice(0, 4)}` : String(d ?? ''));
 
 function stateBox(head, sub, extra = '') {
   const a = $('#answer');
@@ -204,8 +214,8 @@ async function lookup(raw, date, opts = {}) {
   if (r.kind === 'bad') {
     stateBox('That is not a flight number.', 'Type the airline’s two-character code and the number, for example OH5376 or DL1018.');
   } else if (r.kind === 'none') {
-    stateBox(`No flight ${r.carrier ?? ''}${r.flight} on ${dayLabel(date)} in this data.`,
-      'The demo bundle holds every US flight BTS reports with leg dates 19-23 Sep 2026. Check the number, or try one of these.', suggestions());
+    stateBox(`No flight ${r.carrier ?? ''}${r.flight} on ${dayMonth(date)} in this graph.`,
+      `This graph holds every US flight BTS reports with leg dates 19-23 Sep 2026, and no airline flew or sold ${esc(`${r.carrier ?? ''}${r.flight}`)} on ${esc(dayLabel(date))}. Check the number, or try one of these.`, suggestions());
   } else if (r.kind === 'many') {
     const head = r.marketed ? `${r.carrier}${r.flight} is sold on ${countWord(r.found.length)} flights other airlines operate on ${dayLabel(date)}. Which one?`
       : r.carrier ? `${r.carrier}${r.flight} flew ${countWord(r.found.length)} legs on ${dayLabel(date)}. Which one?`
@@ -219,7 +229,7 @@ async function lookup(raw, date, opts = {}) {
 
 async function openLeg(id, opts = {}) {
   const my = ++openSeq;
-  await Promise.all([minTurn, firstLoaded]);
+  await Promise.all([minTurn, firstLoaded, dotLoaded]);
   if (!store.core && !(FIRST?.calls && keyOf('why_late', { id, max_hops: 6 }) in FIRST.calls)) {
     queuedLookup = () => openLeg(id, opts);
     stateBox(`Looking up ${id}.`, 'The live store is opening in this page; the answer appears here as soon as it is open.');
@@ -276,7 +286,9 @@ function renderAnswer(c, opts = {}) {
     </figure>
     ${x.advisory ? `<p class="adv">${esc(x.advisory)}</p>` : ''}
     ${you ? `<p class="foryou"><b>What this means for you.</b> ${esc(you.text)}${you.link ? `<a href="${esc(you.link.href)}" target="_blank" rel="noopener">${esc(you.link.text)}</a>${esc(you.after ?? '')}` : ''}</p>` : ''}
+    ${dotHtml(c)}
     <div class="decided" id="decided" hidden></div>
+    <div class="judged" id="judged" hidden></div>
     <p class="subject">${esc(x.subject)}</p>
     ${x.bts ? `<p class="bts">${esc(x.bts)}</p>` : ''}
     <p class="meta"><span>${esc(x.meta)}</span><span class="src">${c.pre ? 'Precomputed rows of the same queries; checking live when Relate opens in this tab' : `Live: why_late.cypher ${c.ms.why.toFixed(1)} ms in Relate 1.6.0 WASM, this tab${c.same === true ? '; same answer as the precomputed rows' : c.same === false ? '; differs from the precomputed rows' : ''}`}</span></p>`;
@@ -293,6 +305,19 @@ function renderAnswer(c, opts = {}) {
   if (!c.pre) call('profile', { name: 'why_late', params: { id: c.id, max_hops: 6 }, runs: 5 }).then((p) => {
     if (current === c) $('#cypher').textContent = `The Cypher behind it, ${p.ms.toFixed(2)} ms`;
   }).catch(() => {});
+}
+
+// "What this means for you", for a controllable answer: what DOT's dashboard lists for the airline that sold it, quoted.
+function dotHtml(c) {
+  const dc = dotFor(c.d.decision, c.res.path[0], c.marketed ? c.marketed.flight.replace(/\d+$/, '') : c.aircraft?.sold_as, DOT);
+  const x = commitmentWords(dc, DOT, c.aircraft?.operator ? nameOf(c.aircraft.operator) : null);
+  if (!x) return '';
+  const q = (s) => `<li>“${esc(s)}”</li>`;
+  return `<div class="dotc"><p>${esc(x.lead)}</p>${x.commits.length ? `<ul class="dot-yes">${x.commits.map(q).join('')}</ul>` : ''}
+    ${x.waited ? `<p class="dot-wait">${esc(x.waited)}</p>` : ''}
+    ${x.not?.length ? `<p>${esc(x.notLead)}</p><ul class="dot-no">${x.not.map(q).join('')}</ul>` : ''}
+    ${x.cash ? `<p>${esc(x.cash)}</p>` : ''}${x.partner ? `<p class="dot-partner">${esc(x.partner)}</p>` : ''}
+    <p class="dot-cite">Quoted from the <a href="${esc(x.cite.href)}" target="_blank" rel="noopener">${esc(x.cite.text)}</a> (Commitments for Controllable Delays). It quotes what the airline says it commits to.</p></div>`;
 }
 
 function renderStrip(c, tone) {
@@ -335,12 +360,19 @@ function renderStrip(c, tone) {
 // leg), then from the live store: context.cypher as soon as the answer's legs are loaded, the Decision rows once the
 // whole graph is (they load last).
 function loadContext(c, prev) {
-  if (prev?.id === c.id) { c.ctx ??= prev.ctx; c.decided ??= prev.decided; }
+  if (prev?.id === c.id) { c.ctx ??= prev.ctx; c.decided ??= prev.decided; c.judged ??= prev.judged; }
   drawCard(c);
   drawDecided(c);
+  drawJudged(c);
   gatherContext(c, q).then((r) => { if (current !== c) return; c.ctx = r; drawCard(c); })
     .catch((err) => { if (current === c) $('#cx-src').textContent = `The graph card's query did not finish: ${err.message}`; });
   refreshDecided(c);
+  refreshJudged(c);
+}
+// The agents' Judgments ON this Decision (judgments.cypher): the card under "Decided before", and nodes in the graph card.
+function refreshJudged(c) {
+  gatherJudged(c, q).then((r) => { if (current !== c) return; c.judged = r; drawCard(c); drawJudged(c); })
+    .catch((err) => { if (current !== c) return; c.judged = { error: err.message, rows: [] }; drawJudged(c); });
 }
 function refreshDecided(c) {
   gatherDecided(c, q).then((r) => { if (current !== c) return; c.decided = r; drawCard(c); drawDecided(c); })
@@ -351,7 +383,7 @@ function drawCard(c) {
   const host = $('#cx-svg');
   if (!host || current !== c) return;
   const model = contextModel({ res: c.res, d: c.d, rows: c.ctx?.rows ?? [], decision: c.decided?.decision ?? null, advisory: c.advisory,
-    decisionLive: Boolean(c.decided?.decision && !c.decided.pre) });
+    decisionLive: Boolean(c.decided?.decision && !c.decided.pre), judgments: c.judged?.rows ?? [] });
   if (!model.nodes.length) { $('#cx').hidden = true; return; }
   $('#cx').hidden = false;
   const width = Math.max(280, Math.floor(host.clientWidth || 900));
@@ -396,6 +428,28 @@ function drawDecided(c) {
   box.hidden = false;
   box.innerHTML = `<p class="dh">Decided before <span class="dsub">TailChain’s own earlier verdicts, derived from BTS records${dd.pre ? '; precomputed rows until the stored decisions load' : '; live: precedents.cypher'}</span></p>
     <p class="dline">${lines.map((l, i) => seg(l) + (i < lines.length - 1 ? '<span class="dsep" aria-hidden="true">&nbsp;·</span> ' : '')).join('')}</p>`;
+}
+
+const RUNS = 'https://github.com/Dharrnn/tailchain/tree/main/demo/ledger-runs';
+function drawJudged(c) {
+  const box = $('#judged');
+  if (!box || current !== c) return;
+  const rows = currentOf(c.judged?.rows);
+  if (!rows.length) { box.hidden = true; return; }   // no agent judged it (or the query did not finish: the card says nothing)
+  const models = [...new Set(rows.map((j) => j.model))];
+  box.hidden = false;
+  box.innerHTML = `<p class="dh">Judged by agents <span class="dsub">the Judgment Ledger: AI agents’ verdicts on TailChain’s open Decisions, stored as <code>(:Judgment)-[:ON]-&gt;(:Decision)</code>${c.judged.pre ? '; precomputed rows until they load' : '; live: judgments.cypher'}</span></p>
+    <p class="jsum">${esc(judgedSummary(rows))}</p>
+    <div class="jlist">${rows.map((j) => {
+    const h = judgmentHead(j);
+    return `<article class="jcard ${toneOf(j.verdict)}">
+      <p class="jh"><b class="jby">${esc(h.by)}</b><span class="jv">${esc(h.verdict)}</span><span class="jc">${esc(h.confidence)}</span>${h.agrees ? '<span class="jo agree">agrees with TailChain</span>' : '<span class="jo">overrides TailChain</span>'}</p>
+      <p class="jr">${esc(j.rationale)}</p>
+      <p class="jl"><span class="jk">Cites</span>${citedLegs(j).map((l) => `<span class="jcite"><a class="jleg" href="?leg=${esc(l.leg_id)}" data-leg="${esc(l.leg_id)}" title="Open ${esc(l.leg_id)}">${esc(l.text)}</a> <span class="jrole">${esc(l.role)}, ${esc(l.where)}</span></span>`).join('')}</p>
+      <p class="jm">${esc(h.commit)} in the ledger</p>
+    </article>`;
+  }).join('')}</div>
+    <p class="jfoot">Derived, like TailChain’s Decision: ${models.length === 1 ? `every Judgment here is by one model (${esc(String(models[0]).replace(/\s*\(([^)]*)\)/, ', via $1'))}), so agreement is a consistency check, not independent proof` : 'agreement between agents is a consistency check, not proof'}. <a href="${RUNS}" target="_blank" rel="noopener">The agents’ runs (demo/ledger-runs/)</a></p>`;
 }
 
 const titleCase = (s) => String(s).toLowerCase().replace(/\b[a-z]/g, (m) => m.toUpperCase());
@@ -505,6 +559,7 @@ async function openSheet() {
   if (c.d.decision !== 'not_late') {
     blocks.push(['decision', { id: c.id }, 'TailChain’s stored Decision about this flight (derived, not BTS data): its verdict, ROOTED_AT, VIA and CITES.']);
     blocks.push(['precedents', { id: c.id }, 'The Decisions written before this one that share its root airport, an FAA program it cites, or its aircraft: the “Decided before” line.']);
+    if (currentOf(c.judged?.rows).length) blocks.push(['judgments', { id: c.id }, 'The agents’ Judgments ON this Decision (the Judgment Ledger), the legs each CITES_LEG, and TailChain’s own verdict: the “Judged by agents” card.']);
   }
   const body = $('#sheet-body');
   body.innerHTML = blocks.map(([name], i) => `<section class="qblock" id="qb-${i}"><h3>${name}.cypher</h3><p>${esc(blocks[i][2])}</p><div class="qb-in"><p class="kv">Loading…</p></div></section>`).join('')
@@ -626,6 +681,13 @@ async function runBox() {
 }
 async function onFullGraph() {
   if (current?.decided?.pre) refreshDecided(current);
+  if (current?.judged?.pre || current?.judged?.error) refreshJudged(current);
+  q('ledger', {}).then(({ rows }) => {
+    const sum = ledgerSummary(rows[0]);
+    if (!sum) { $('#ledger-lede').textContent = 'This store holds no Judgment Ledger.'; return; }
+    $('#ledger-lede').textContent = `${sum.head}, counted live in this tab (ledger.cypher).`;
+    $('#ledger-lines').innerHTML = sum.lines.map((l) => `<li>${esc(l)}</li>`).join('');
+  }).catch((err) => { $('#ledger-lede').textContent = `The ledger's counts did not load (${err.message}).`; });
   try {
     const [labels, types] = await Promise.all([q('store_labels', {}), q('store_types', {})]);
     const n = labels.rows.reduce((s, r) => s + r.n, 0), m = types.rows.reduce((s, r) => s + r.n, 0);

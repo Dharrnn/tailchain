@@ -134,14 +134,44 @@ export function drawContext(host, insp, L, { W, tone, aircraft }) {
       g('path', { d: `M${dec.x} ${sy} C ${dec.x - 22} ${sy}, ${ex + 22} ${ey}, ${ex} ${ey}`, ...attrs }, edgesG);
       once.add(e.type);
     } else if (e.type === 'ROOTED_AT' && e.long) {
-      const sx = dec.x + 26, sy = dec.y - 1, ex = l.x + l.w * 0.16, ey = l.y - 2;
-      g('path', { d: `M${sx} ${sy} C ${sx} 2, ${ex} 2, ${ex} ${ey}`, ...attrs }, edgesG);
-      label(ex + 8, 30, 'ROOTED_AT', { 'text-anchor': 'start', fill: col });
+      const sx = dec.x + 26, sy = dec.y - 1, ex = l.x + l.w * 0.16, ey = l.y - 2, cy = dec.y - 38;
+      g('path', { d: `M${sx} ${sy} C ${sx} ${cy}, ${ex} ${cy}, ${ex} ${ey}`, ...attrs }, edgesG);
+      label(ex + 8, dec.y - 10, 'ROOTED_AT', { 'text-anchor': 'start', fill: col });
     } else {
       const fx = e.type === 'ABOUT' ? 0.74 : 0.9;
       const sx = dec.x + dec.w * (e.type === 'ABOUT' ? 0.5 : 0.75), sy = dec.y + dec.h, ex = l.x + l.w * fx, ey = l.y - 2;
       g('path', { d: `M${sx} ${sy} L ${ex} ${ey}`, ...attrs }, edgesG);
       label((sx + ex) / 2 + 6, (sy + ey) / 2 + 3, e.type, { 'text-anchor': 'start', fill: col });
+    }
+  }
+  // the agents' Judgments (the Judgment Ledger): ON the Decision, CITES_LEG the shown legs it relied on; dashed, derived
+  const judged = L.nodes.filter((n) => n.kind === 'Judgment');
+  let citesLabel = false;
+  for (const e of L.edges.filter((x) => x.type === 'ON' || x.type === 'CITES_LEG')) {
+    const j = byId.get(e.from), to = byId.get(e.to);
+    if (!j || !to) continue;
+    const i = judged.indexOf(j);
+    once.add(e.type);
+    if (e.type === 'ON') {
+      const attrs = { fill: 'none', stroke: '#71717a', 'stroke-width': 1.4, 'stroke-dasharray': '5 4', 'marker-end': 'url(#cx-d)' };
+      if (L.narrow) {
+        const lane = to.x + to.w - 5;
+        g('path', { d: `M${j.x + j.w} ${j.y + j.h / 2} H ${lane} V ${to.y + to.h + 2}`, ...attrs }, edgesG);
+      } else {
+        const sx = j.x + j.w / 2, ex = Math.min(to.x + to.w - 16, Math.max(to.x + 16, sx));
+        g('path', { d: `M${sx} ${j.y + j.h} L ${ex} ${to.y - 2}`, ...attrs }, edgesG);
+        if (i === 0) label((sx + ex) / 2 + 6, (j.y + j.h + to.y) / 2 + 3, 'ON', { 'text-anchor': 'start', fill: '#71717a' });
+      }
+    } else {
+      const attrs = { fill: 'none', stroke: '#a1a1aa', 'stroke-width': 1, 'stroke-dasharray': '2 3', 'marker-end': 'url(#cx-a)' };
+      if (L.narrow) {
+        const sy = j.y + j.h * 0.5, ex = to.x + to.w + 2, ey = to.y + to.h * (0.2 + 0.12 * i);
+        g('path', { d: `M${j.x} ${sy} C ${j.x - 26} ${sy}, ${ex + 26} ${ey}, ${ex} ${ey}`, ...attrs }, edgesG);
+      } else {
+        const sx = j.x + j.w * (0.2 + 0.1 * i), sy = j.y + j.h, ex = to.x + to.w * (0.06 + 0.06 * i), ey = to.y - 2;
+        g('path', { d: `M${sx} ${sy} C ${sx} ${sy + 60}, ${ex} ${ey - 70}, ${ex} ${ey}`, ...attrs }, edgesG);
+        if (!citesLabel) { citesLabel = true; label(sx - 6, sy + 14, 'CITES_LEG', { 'text-anchor': 'end' }); }
+      }
     }
   }
 
@@ -208,6 +238,21 @@ export function drawContext(host, insp, L, { W, tone, aircraft }) {
         if (!L.narrow) text(x.x + x.w - 12, x.y + 18, `${W.clock(b.dep_first_utc, b.airport)}–${W.clock(b.dep_last_utc, b.airport)}`, { 'text-anchor': 'end', 'font-size': 11, fill: '#71717a' }, grp);
         return `:Bank, ${b.carrier} departures at ${b.airport} from ${W.clock(b.dep_first_utc, b.airport)}`;
       }
+      if (x.kind === 'Judgment') {   // an agent's Judgment: derived, dashed like the Decision
+        const p = x.props;
+        const col = { controllable: '#b91c1c', not_controllable: '#b45309' }[p.verdict] ?? '#52525b';
+        g('rect', { x: x.x, y: x.y, width: x.w, height: x.h, rx: 10, fill: '#fafaf9', stroke: col, 'stroke-width': 1.25, 'stroke-dasharray': '6 4' }, grp);
+        const conf = Number(p.confidence).toFixed(2);
+        if (L.narrow) {   // a phone's band is narrow: who and how sure on top, the verdict below
+          text(x.x + 9, x.y + 17, fit(`${p.by} · ${conf}`, x.w - 16, 10), { 'font-family': MONO, 'font-size': 10, fill: '#71717a' }, grp);
+          text(x.x + 9, x.y + 37, fit(VERDICT_SHORT[p.verdict] ?? p.verdict, x.w - 14, 12), { 'font-size': 12, 'font-weight': 700, fill: col }, grp);
+        } else {
+          text(x.x + 10, x.y + 17, fit(`:Judgment · ${p.by}`, x.w - 20, 10.5), { 'font-family': MONO, 'font-size': 10.5, fill: '#71717a' }, grp);
+          text(x.x + 10, x.y + 37, fit(VERDICT[p.verdict] ?? p.verdict, x.w - 64, 13.5), { 'font-size': 13.5, 'font-weight': 700, fill: col }, grp);
+          text(x.x + x.w - 10, x.y + 37, conf, { 'text-anchor': 'end', 'font-family': MONO, 'font-size': 11.5, fill: '#52525b' }, grp);
+        }
+        return `:Judgment by ${p.by}: ${VERDICT[p.verdict] ?? p.verdict}, confidence ${p.confidence}${p.verdict !== p.tailchain ? ', overrides TailChain' : ''}`;
+      }
       // Decision: derived by TailChain, dashed
       const p = x.props;
       const col = { controllable: '#b91c1c', not_controllable: '#b45309' }[p.verdict] ?? '#52525b';
@@ -223,7 +268,8 @@ export function drawContext(host, insp, L, { W, tone, aircraft }) {
     const key = document.createElement('p');
     key.className = 'cx-nkey';
     const say = { FROM: 'FROM / TO: airports', TO: null, WAITED_DURING: 'WAITED_DURING: FAA advisory', UNDER_ADVISORY: 'UNDER_ADVISORY: FAA advisory',
-      DEPARTS_IN: 'DEPARTS_IN / ARRIVES_IN: hub bank', ARRIVES_IN: null, ABOUT: 'ABOUT / ROOTED_AT (dashed): TailChain’s Decision', ROOTED_AT: null };
+      DEPARTS_IN: 'DEPARTS_IN / ARRIVES_IN: hub bank', ARRIVES_IN: null, ABOUT: 'ABOUT / ROOTED_AT (dashed): TailChain’s Decision', ROOTED_AT: null,
+      ON: 'ON (dashed): an agent’s Judgment of the Decision', CITES_LEG: 'CITES_LEG (dotted): a flight the agent relied on' };
     const parts = [...once].map((t) => say[t] ?? (t === 'TO' && !once.has('FROM') ? 'TO: airport' : t === 'ARRIVES_IN' && !once.has('DEPARTS_IN') ? 'ARRIVES_IN: hub bank'
       : t === 'ROOTED_AT' && !once.has('ABOUT') ? 'ROOTED_AT: TailChain’s Decision' : null)).filter(Boolean);
     key.innerHTML = `Lines to the right, by type: ${parts.map((p) => `<code>${esc(p.split(':')[0])}</code>${esc(p.slice(p.indexOf(':')))}`).join(' · ')}`;
@@ -247,6 +293,11 @@ function inspect(n, W, aircraft) {
   if (n.kind === 'Bank') {
     const b = n.props ?? {};
     return `<b>:Bank ${esc(b.id)}</b> · a wave of ${esc(b.carrier)} departures at ${esc(b.airport)}, ${esc(W.clock(b.dep_first_utc, b.airport))}-${esc(W.clock(b.dep_last_utc, b.airport))}. Your flight left in it (<code>DEPARTS_IN</code>).`;
+  }
+  if (n.kind === 'Judgment') {
+    const p = n.props;
+    return `<b>:Judgment ${esc(p.id)}</b> · derived: agent ${esc(p.by)} judged it ${esc(p.verdict)}, confidence ${esc(p.confidence)}${p.verdict !== p.tailchain ? `, overriding TailChain’s ${esc(p.tailchain)}` : ', as TailChain did'}. `
+      + `<code>CITES_LEG</code> ${esc((p.legs ?? []).map((l) => `${l.carrier}${l.flight} ${l.origin} (${l.role})`).join(', '))}. Read from the store (judgments.cypher); its rationale is under “Judged by agents”.`;
   }
   const p = n.props;
   return `<b>:Decision ${esc(p.id)}</b> · derived: TailChain’s own verdict (${esc(p.verdict)}${p.cause ? `, ${esc(p.cause)}` : ''}${p.confidence ? `, confidence ${esc(p.confidence)}` : ''}), not BTS source data. `
