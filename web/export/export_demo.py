@@ -113,7 +113,7 @@ def fetched_date():
         dates = [v.get("fetched") for v in json.loads(lock.read_text())["sources"].values() if v.get("fetched")]
         if dates:
             return max(dates)
-    return "2026-12-09"
+    return "2026-12-11"  # this build fetched every source on 2026-12-11 (no sources.lock.json yet)
 
 
 def main(bundle=None, out=None):

@@ -1,0 +1,128 @@
+[
+  {
+    "text": "Same",
+    "start": 0.13,
+    "end": 0.33,
+    "id": "w0"
+  },
+  {
+    "text": "official",
+    "start": 0.33,
+    "end": 1,
+    "id": "w1"
+  },
+  {
+    "text": "reason,",
+    "start": 1,
+    "end": 1.66,
+    "id": "w2"
+  },
+  {
+    "text": "DL-1018,",
+    "start": 1.66,
+    "end": 3.09,
+    "id": "w3"
+  },
+  {
+    "text": "Fort",
+    "start": 3.09,
+    "end": 3.33,
+    "id": "w4"
+  },
+  {
+    "text": "Lauderdale",
+    "start": 3.34,
+    "end": 4.01,
+    "id": "w5"
+  },
+  {
+    "text": "to",
+    "start": 4.01,
+    "end": 4.14,
+    "id": "w6"
+  },
+  {
+    "text": "Raleigh,",
+    "start": 4.14,
+    "end": 4.72,
+    "id": "w7"
+  },
+  {
+    "text": "traced",
+    "start": 4.72,
+    "end": 4.96,
+    "id": "w8"
+  },
+  {
+    "text": "back",
+    "start": 5,
+    "end": 5.18,
+    "id": "w9"
+  },
+  {
+    "text": "two",
+    "start": 5.31,
+    "end": 5.44,
+    "id": "w10"
+  },
+  {
+    "text": "flights",
+    "start": 5.44,
+    "end": 5.94,
+    "id": "w11"
+  },
+  {
+    "text": "to",
+    "start": 6.01,
+    "end": 6.04,
+    "id": "w12"
+  },
+  {
+    "text": "the",
+    "start": 6.04,
+    "end": 6.18,
+    "id": "w13"
+  },
+  {
+    "text": "airline's",
+    "start": 6.31,
+    "end": 6.86,
+    "id": "w14"
+  },
+  {
+    "text": "own",
+    "start": 6.86,
+    "end": 7.09,
+    "id": "w15"
+  },
+  {
+    "text": "delay",
+    "start": 7.09,
+    "end": 7.33,
+    "id": "w16"
+  },
+  {
+    "text": "in",
+    "start": 7.33,
+    "end": 7.71,
+    "id": "w17"
+  },
+  {
+    "text": "Tampa,",
+    "start": 7.71,
+    "end": 8.15,
+    "id": "w18"
+  },
+  {
+    "text": "the",
+    "start": 8.15,
+    "end": 8.38,
+    "id": "w19"
+  },
+  {
+    "text": "airline.",
+    "start": 8.38,
+    "end": 9.18,
+    "id": "w20"
+  }
+]

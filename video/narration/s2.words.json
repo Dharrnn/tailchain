@@ -1,0 +1,152 @@
+[
+  {
+    "text": "But",
+    "start": 0.03,
+    "end": 0.24,
+    "id": "w0"
+  },
+  {
+    "text": "late",
+    "start": 0.24,
+    "end": 0.56,
+    "id": "w1"
+  },
+  {
+    "text": "aircraft",
+    "start": 0.56,
+    "end": 1.2,
+    "id": "w2"
+  },
+  {
+    "text": "is",
+    "start": 1.22,
+    "end": 1.37,
+    "id": "w3"
+  },
+  {
+    "text": "a",
+    "start": 1.37,
+    "end": 1.42,
+    "id": "w4"
+  },
+  {
+    "text": "symptom,",
+    "start": 1.5,
+    "end": 2.15,
+    "id": "w5"
+  },
+  {
+    "text": "not",
+    "start": 2.22,
+    "end": 2.42,
+    "id": "w6"
+  },
+  {
+    "text": "a",
+    "start": 2.42,
+    "end": 2.49,
+    "id": "w7"
+  },
+  {
+    "text": "cause.",
+    "start": 2.49,
+    "end": 3.2,
+    "id": "w8"
+  },
+  {
+    "text": "The",
+    "start": 3.23,
+    "end": 3.38,
+    "id": "w9"
+  },
+  {
+    "text": "cause",
+    "start": 3.38,
+    "end": 3.69,
+    "id": "w10"
+  },
+  {
+    "text": "sits",
+    "start": 3.69,
+    "end": 3.93,
+    "id": "w11"
+  },
+  {
+    "text": "on",
+    "start": 3.93,
+    "end": 4.05,
+    "id": "w12"
+  },
+  {
+    "text": "an",
+    "start": 4.05,
+    "end": 4.17,
+    "id": "w13"
+  },
+  {
+    "text": "earlier",
+    "start": 4.17,
+    "end": 4.6,
+    "id": "w14"
+  },
+  {
+    "text": "flight",
+    "start": 4.6,
+    "end": 4.94,
+    "id": "w15"
+  },
+  {
+    "text": "of",
+    "start": 5.1,
+    "end": 5.17,
+    "id": "w16"
+  },
+  {
+    "text": "the",
+    "start": 5.17,
+    "end": 5.35,
+    "id": "w17"
+  },
+  {
+    "text": "same",
+    "start": 5.42,
+    "end": 5.76,
+    "id": "w18"
+  },
+  {
+    "text": "plane,",
+    "start": 5.76,
+    "end": 6.2,
+    "id": "w19"
+  },
+  {
+    "text": "so",
+    "start": 6.23,
+    "end": 6.32,
+    "id": "w20"
+  },
+  {
+    "text": "whose",
+    "start": 6.32,
+    "end": 6.52,
+    "id": "w21"
+  },
+  {
+    "text": "delay",
+    "start": 6.62,
+    "end": 6.92,
+    "id": "w22"
+  },
+  {
+    "text": "was",
+    "start": 6.92,
+    "end": 7.07,
+    "id": "w23"
+  },
+  {
+    "text": "it?",
+    "start": 7.16,
+    "end": 7.42,
+    "id": "w24"
+  }
+]

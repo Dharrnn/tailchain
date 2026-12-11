@@ -1,0 +1,104 @@
+[
+  {
+    "text": "In",
+    "start": 0.03,
+    "end": 0.13,
+    "id": "w0"
+  },
+  {
+    "text": "September,",
+    "start": 0.13,
+    "end": 0.88,
+    "id": "w1"
+  },
+  {
+    "text": "of",
+    "start": 1,
+    "end": 1.01,
+    "id": "w2"
+  },
+  {
+    "text": "all",
+    "start": 1.01,
+    "end": 1.21,
+    "id": "w3"
+  },
+  {
+    "text": "U.S.",
+    "start": 1.21,
+    "end": 1.73,
+    "id": "w4"
+  },
+  {
+    "text": "flight",
+    "start": 1.73,
+    "end": 2.14,
+    "id": "w5"
+  },
+  {
+    "text": "delay",
+    "start": 2.14,
+    "end": 2.56,
+    "id": "w6"
+  },
+  {
+    "text": "minutes",
+    "start": 2.56,
+    "end": 2.87,
+    "id": "w7"
+  },
+  {
+    "text": "given",
+    "start": 2.93,
+    "end": 3.09,
+    "id": "w8"
+  },
+  {
+    "text": "a",
+    "start": 3.09,
+    "end": 3.13,
+    "id": "w9"
+  },
+  {
+    "text": "cause,",
+    "start": 3.18,
+    "end": 3.78,
+    "id": "w10"
+  },
+  {
+    "text": "40.9%",
+    "start": 4.12,
+    "end": 5.09,
+    "id": "w11"
+  },
+  {
+    "text": "were",
+    "start": 5.09,
+    "end": 5.41,
+    "id": "w12"
+  },
+  {
+    "text": "filed",
+    "start": 5.46,
+    "end": 5.85,
+    "id": "w13"
+  },
+  {
+    "text": "as",
+    "start": 5.85,
+    "end": 6.02,
+    "id": "w14"
+  },
+  {
+    "text": "late",
+    "start": 6.02,
+    "end": 6.36,
+    "id": "w15"
+  },
+  {
+    "text": "aircraft.",
+    "start": 6.36,
+    "end": 7.28,
+    "id": "w16"
+  }
+]

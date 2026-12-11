@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TailChain: blame follows the plane</title>
-<meta name="description" content="40% of US flight-delay minutes have one official reason: the plane arrived late. TailChain follows the plane back through a Relate graph, running in your browser, to the flight where the delay started, and says whether it was the airline.">
+<meta name="description" content="41% of US flight-delay minutes have one official reason: the plane arrived late. TailChain follows the plane back through a Relate graph, running in your browser, to the flight where the delay started, and says whether it was the airline.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111113'/%3E%3Ccircle cx='9' cy='20' r='3.2' fill='%23b45309'/%3E%3Ccircle cx='23' cy='12' r='3.2' fill='%23fff'/%3E%3Cpath d='M11.5 18.3 20.5 13.7' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="first.css?v=6">
 </head>
@@ -29,7 +29,7 @@
   <div class="intro">
     <div>
       <h1 id="why-h">Same official reason. Opposite answers.</h1>
-      <p class="s-sub">40% of US flight-delay minutes have one official reason: the plane arrived late.<sup><a href="#fn1" aria-label="footnote 1">1</a></sup> TailChain follows each plane back to the flight where its delay began, and reads that flight’s own record.</p>
+      <p class="s-sub">41% of US flight-delay minutes have one official reason: the plane arrived late.<sup><a href="#fn1" aria-label="footnote 1">1</a></sup> TailChain follows each plane back to the flight where its delay began, and reads that flight’s own record.</p>
       <p class="s-what">A Relate graph in this tab: <b>Relate 1.6.0</b>, Neo4j’s embedded graph database, running in your browser. Agents get the same walk as MCP tools.</p>
     </div>
     <div class="pair" id="pair" aria-label="The two flights of the story">
@@ -125,9 +125,9 @@
 
 <footer class="hfoot">
   <div class="fin">
-    <span id="data-badge" role="note" title="Leg dates are local departure dates: the 23rd holds one Guam leg, UA200 GUM-HNL, that leaves on the 22nd UTC">Real data: BTS On-Time, demo bundle 2026-09-19..23; full stores Jan-Sep 2026 via CLI; fetched 2026-12-09</span>
+    <span id="data-badge" role="note" title="Leg dates are local departure dates: the 23rd holds one Guam leg, UA200 GUM-HNL, that leaves on the 22nd UTC">Real data: BTS On-Time, demo bundle 2026-09-19..23; fetched 2026-12-09</span>
     <p>Relate 1.6.0 WASM (Apache-2.0). Runs the same Cypher files as the Python CLI. No server, no keys.</p>
-    <p class="fn" id="fn1">1 Official record: BTS On-Time Performance, every reported US flight, Jan-Sep 2026. 40.1% of delay minutes are coded “late-arriving aircraft”. A root is TailChain’s inference from BTS’s own minutes and the scheduled rotation; “BTS agrees” is a consistency check with the airlines’ codes, not a confirmation. FAA programs are associations by a published rule: in force while a plane waited, never named as the cause.</p>
+    <p class="fn" id="fn1">1 Official record: BTS On-Time Performance, every reported US flight, September 2026. 40.9% of the delay minutes BTS attributes to a cause (3.70 M of 9.05 M) are coded “late-arriving aircraft”. A root is TailChain’s inference from BTS’s own minutes and the scheduled rotation; “BTS agrees” is a consistency check with the airlines’ codes, not a confirmation. FAA programs are associations by a published rule: in force while a plane waited, never named as the cause.</p>
   </div>
 </footer>
 

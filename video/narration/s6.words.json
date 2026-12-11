@@ -1,0 +1,152 @@
+[
+  {
+    "text": "and",
+    "start": 0.04,
+    "end": 0.23,
+    "id": "w0"
+  },
+  {
+    "text": "the",
+    "start": 0.23,
+    "end": 0.45,
+    "id": "w1"
+  },
+  {
+    "text": "context",
+    "start": 0.47,
+    "end": 1.01,
+    "id": "w2"
+  },
+  {
+    "text": "is",
+    "start": 1.01,
+    "end": 1.16,
+    "id": "w3"
+  },
+  {
+    "text": "connected.",
+    "start": 1.16,
+    "end": 2.14,
+    "id": "w4"
+  },
+  {
+    "text": "An",
+    "start": 2.18,
+    "end": 2.31,
+    "id": "w5"
+  },
+  {
+    "text": "FAA",
+    "start": 2.36,
+    "end": 2.58,
+    "id": "w6"
+  },
+  {
+    "text": "ground",
+    "start": 2.61,
+    "end": 3.15,
+    "id": "w7"
+  },
+  {
+    "text": "stop",
+    "start": 3.15,
+    "end": 3.52,
+    "id": "w8"
+  },
+  {
+    "text": "at",
+    "start": 3.52,
+    "end": 3.67,
+    "id": "w9"
+  },
+  {
+    "text": "Washington",
+    "start": 4.29,
+    "end": 4.68,
+    "id": "w10"
+  },
+  {
+    "text": "was",
+    "start": 4.68,
+    "end": 4.86,
+    "id": "w11"
+  },
+  {
+    "text": "in",
+    "start": 4.86,
+    "end": 5,
+    "id": "w12"
+  },
+  {
+    "text": "force",
+    "start": 5.04,
+    "end": 5.43,
+    "id": "w13"
+  },
+  {
+    "text": "for",
+    "start": 5.48,
+    "end": 5.71,
+    "id": "w14"
+  },
+  {
+    "text": "87",
+    "start": 5.71,
+    "end": 6.25,
+    "id": "w15"
+  },
+  {
+    "text": "of",
+    "start": 6.28,
+    "end": 6.39,
+    "id": "w16"
+  },
+  {
+    "text": "the",
+    "start": 6.44,
+    "end": 6.67,
+    "id": "w17"
+  },
+  {
+    "text": "206",
+    "start": 6.79,
+    "end": 6.97,
+    "id": "w18"
+  },
+  {
+    "text": "minutes",
+    "start": 7.6,
+    "end": 8.2,
+    "id": "w19"
+  },
+  {
+    "text": "that",
+    "start": 8.2,
+    "end": 8.43,
+    "id": "w20"
+  },
+  {
+    "text": "plane",
+    "start": 8.43,
+    "end": 8.72,
+    "id": "w21"
+  },
+  {
+    "text": "waited",
+    "start": 8.72,
+    "end": 9.07,
+    "id": "w22"
+  },
+  {
+    "text": "in",
+    "start": 9.07,
+    "end": 9.18,
+    "id": "w23"
+  },
+  {
+    "text": "Raleigh.",
+    "start": 9.18,
+    "end": 9.79,
+    "id": "w24"
+  }
+]

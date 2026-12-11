@@ -110,7 +110,7 @@ Decided before why:2026-09-21:OH:5376:DCA (not_controllable): 126 rooted at RDU 
 | Effective use of connected context | `NEXT_ON_TAIL` walks (one Cypher query, `queries/why_late.cypher`); the same root as one Cypher 25 quantified path pattern (`queries/why_root_qpp.cypher`); FAA ground stops, weather hours and hub banks linked to every leg; `precedents` over 22,323 Decision nodes |
 | AI and agentic capabilities | `tailchain mcp` (6 tools, typed schemas, `isError` results an agent can correct from); `record_decision` into an agent's own Relate store; the real Claude runs in `demo/agent-runs/` |
 | Usefulness | same official reason, opposite answers; `blast` (what a closed airport's cancellations reach 1-4 flights later); `origins` (where an airport-day's late-aircraft minutes started) |
-| Completeness | real data end to end (BTS, FAA ATCSCC, IEM weather, OurAirports); CLI, MCP server, browser page, the generic engine on Finnish trains; 77 Python tests plus node tests; `judge.sh` |
+| Completeness | real data end to end (BTS, FAA ATCSCC, IEM weather, OurAirports); CLI, MCP server, browser page, the generic engine on Finnish trains; 80 Python tests and 36 node tests; `judge.sh` |
 | Clarity | every answer comes with a `verify` command that reproduces it; every number on the page is computed by a query you can read |
 | Creativity | the Relate graph runs in a browser tab; delay "blame" becomes a graph walk; the same rule runs unchanged on Finnish commuter trains (`generic/`, `web/rail/`) |
 
@@ -207,5 +207,12 @@ All real, all public. Licences and attributions: [`DATA_LICENSES.md`](DATA_LICEN
 ```bash
 PYTHONPATH=. .venv/bin/python -m unittest discover -s tests
 ```
+
+```bash
+node --test tests/web/*.test.mjs
+```
+
+The Python suite has 80 tests and the node suite 36 (the browser's decision logic is held to the Python
+answers field by field, plus the rail engine).
 
 TailChain's own code is MIT-licensed. Relate is Apache-2.0 (Neo4j).

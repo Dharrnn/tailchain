@@ -69,7 +69,7 @@ citing the same FAA ground stop.
   learned per carrier and airport from 19,903 real turns. The same root is also computed as a single Cypher 25
   quantified path pattern, and on 21 September it agrees with the walk on every own-delay root.
 - **Trust:** the Relate 1.6.0 release is signature-verified against Neo4j's release key before anything is
-  installed. `./judge.sh` runs the whole check in about 10 seconds on a fresh clone. 77 Python tests plus node
+  installed. `./judge.sh` runs the whole check in about 10 seconds on a fresh clone. 80 Python tests and 36 node
   tests hold the browser to the Python answers.
 - **Generality:** the same three Cypher statements, over a domain-free schema (`Job`, `Resource`,
   `Location`), run unchanged on a week of Finnish commuter trains from Fintraffic's open API.

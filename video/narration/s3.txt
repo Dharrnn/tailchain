@@ -1,0 +1,1 @@
+TailChain loads every flight into a Relate graph, linking each one to the same plane's next flight. Then it walks a late flight back to where the delay began.

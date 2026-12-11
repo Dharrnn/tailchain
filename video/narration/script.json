@@ -1,27 +1,57 @@
 {
-  "voice": "c30ecab014cb4a8d816d07f6b2b625c8",
-  "voice_name": "Brodie - Breezy & Genuine (HeyGen)",
-  "note": "spoken = what the TTS reads (codes and numbers spelled out); display = caption text. Numbers verified against the repo (README, tests/test_demo_bundle.py, data/raw/bts/2026-09.zip, demo/agent-runs/oh5376.md).",
-  "lines": [
-    {"id": "s1", "spoken": "In September, of all US flight-delay minutes given a cause, forty point nine percent were filed as late aircraft.",
-     "display": "In September, of all US flight-delay minutes given a cause, 40.9% were filed as “late aircraft”."},
-    {"id": "s2", "spoken": "But late aircraft is a symptom, not a cause. The cause sits on an earlier flight of the same plane. So whose delay was it?",
-     "display": "But “late aircraft” is a symptom, not a cause. The cause sits on an earlier flight of the same plane. So whose delay was it?"},
-    {"id": "s3", "spoken": "TailChain loads every flight into a Relate graph, linking each one to the same plane's next flight. Then it walks a late flight back to where the delay began.",
-     "display": "TailChain loads every flight into a Relate graph, linking each one to the same plane’s next flight. Then it walks a late flight back to where the delay began."},
-    {"id": "s4", "spoken": "Take O H fifty-three seventy-six, Washington to Grand Rapids, a hundred and forty minutes late. Officially: late aircraft. TailChain walks the plane back. It started three flights back, in Raleigh: an air-traffic delay of two hundred and two minutes. Not the airline.",
-     "display": "Take OH5376, Washington to Grand Rapids, 140 minutes late. Officially: “late aircraft”. TailChain walks the plane back. It started three flights back, in Raleigh: an air-traffic delay of 202 minutes. Not the airline."},
-    {"id": "s5", "spoken": "Same official reason: D L ten eighteen, Fort Lauderdale to Raleigh. Traced back two flights, to the airline's own delay in Tampa. The airline.",
-     "display": "Same official reason: DL1018, Fort Lauderdale to Raleigh. Traced back two flights, to the airline’s own delay in Tampa. The airline."},
-    {"id": "s6", "spoken": "And the context is connected. An FAA ground stop at Washington was in force for eighty-seven of the two hundred and six minutes that plane waited in Raleigh.",
-     "display": "And the context is connected. An FAA ground stop at Washington was in force for 87 of the 206 minutes that plane waited in Raleigh."},
-    {"id": "s7", "spoken": "Agents get the same walk as MCP tools. In a real Claude run, it calls why late, then precedents: TailChain had already decided a hundred and twenty-six cases rooted at Raleigh. Seventy-four were air traffic, none of them the airline's.",
-     "display": "Agents get the same walk as MCP tools. In a real Claude run, it calls why_late, then precedents: TailChain had already decided 126 cases rooted at Raleigh. 74 were air traffic, none of them the airline’s."},
-    {"id": "s8", "spoken": "And it all runs in your browser. Relate, compiled to WebAssembly, holds the whole graph in the tab, and shows the Cypher behind each answer, timed live. Same answer, word for word, as the command line.",
-     "display": "And it all runs in your browser. Relate, compiled to WebAssembly, holds the whole graph in the tab, and shows the Cypher behind each answer, timed live. Same answer, word for word, as the command line."},
-    {"id": "s9", "spoken": "The Relate release is signature-verified before install. One script checks it all.",
-     "display": "The Relate release is signature-verified before install. One script checks it all."},
-    {"id": "s10", "spoken": "TailChain. Blame follows the plane.",
-     "display": "TailChain. Blame follows the plane."}
-  ]
+ "voice": "af_heart",
+ "voice_name": "Kokoro-82M af_heart (local, npx hyperframes tts). HeyGen voice refused: hf_subscription_required on this sign-in.",
+ "note": "spoken = what the TTS reads (codes and numbers spelled out); display = caption text. Numbers verified against the repo (README, tests/test_demo_bundle.py, data/raw/bts/2026-09.zip, demo/agent-runs/oh5376.md).",
+ "lines": [
+  {
+   "id": "s1",
+   "spoken": "In September, of all US flight-delay minutes given a cause, forty point nine percent were filed as late aircraft.",
+   "display": "In September, of all US flight-delay minutes given a cause, 40.9% were filed as “late aircraft”."
+  },
+  {
+   "id": "s2",
+   "spoken": "But late aircraft is a symptom, not a cause. The cause sits on an earlier flight of the same plane. So whose delay was it?",
+   "display": "But “late aircraft” is a symptom, not a cause. The cause sits on an earlier flight of the same plane. So whose delay was it?"
+  },
+  {
+   "id": "s3",
+   "spoken": "TailChain loads every flight into a Relate graph, linking each one to the same plane's next flight. Then it walks a late flight back to where the delay began.",
+   "display": "TailChain loads every flight into a Relate graph, linking each one to the same plane’s next flight. Then it walks a late flight back to where the delay began."
+  },
+  {
+   "id": "s4",
+   "spoken": "Take flight O H fifty-three seventy-six, Washington to Grand Rapids, a hundred and forty minutes late. Officially: late aircraft. TailChain walks the plane back. It started three flights back, in Raleigh: an air-traffic delay of two hundred and two minutes. Not the airline.",
+   "display": "Take flight OH5376, Washington to Grand Rapids, 140 minutes late. Officially: “late aircraft”. TailChain walks the plane back. It started three flights back, in Raleigh: an air-traffic delay of 202 minutes. Not the airline."
+  },
+  {
+   "id": "s5",
+   "spoken": "Same official reason: D L ten eighteen, Fort Lauderdale to Raleigh. Traced back two flights, to the airline's own delay in Tampa. The airline.",
+   "display": "Same official reason: DL1018, Fort Lauderdale to Raleigh. Traced back two flights, to the airline’s own delay in Tampa. The airline."
+  },
+  {
+   "id": "s6",
+   "spoken": "And the context is connected. An FAA ground stop at Washington was in force for eighty-seven of the two hundred and six minutes that plane waited in Raleigh.",
+   "display": "And the context is connected. An FAA ground stop at Washington was in force for 87 of the 206 minutes that plane waited in Raleigh."
+  },
+  {
+   "id": "s7",
+   "spoken": "Agents get the same walk as MCP tools. In a real Claude run, it calls why late, then precedents: TailChain had already decided a hundred and twenty-six cases rooted at Raleigh. Seventy-four were air traffic, none of them the airline's.",
+   "display": "Agents get the same walk as MCP tools. In a real Claude run, it calls why_late, then precedents: TailChain had already decided 126 cases rooted at Raleigh. 74 were air traffic, none of them the airline’s."
+  },
+  {
+   "id": "s8",
+   "spoken": "And it all runs in your browser. Relate, compiled to WebAssembly, holds the whole graph in the tab, and shows the Cypher behind each answer, timed live. Same answer, word for word, as the command line.",
+   "display": "And it all runs in your browser. Relate, compiled to WebAssembly, holds the whole graph in the tab, and shows the Cypher behind each answer, timed live. Same answer, word for word, as the command line."
+  },
+  {
+   "id": "s9",
+   "spoken": "The Relate release is signature-verified before install. One script checks it all.",
+   "display": "The Relate release is signature-verified before install. One script checks it all."
+  },
+  {
+   "id": "s10",
+   "spoken": "TailChain. Blame follows the plane.",
+   "display": "TailChain. Blame follows the plane."
+  }
+ ]
 }
