@@ -283,7 +283,7 @@ PYTHONPATH=. .venv/bin/python -m unittest discover -s tests
 npm test
 ```
 
-The Python suite has 182 tests (about 3 minutes). The node suite has 93 (about 40 s; no `npm install` needed: it uses the vendored WASM); it holds
+The Python suite has 182 tests (about 3 minutes). The node suite has 93 (about 40 s; 92 run on a fresh clone, see below; no `npm install` needed: it uses the vendored WASM); it holds
 the browser's answers to the Python answers field by field. One rail test needs the raw Digitraffic week and skips
 without it.
 
