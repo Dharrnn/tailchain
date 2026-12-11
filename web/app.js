@@ -3,12 +3,13 @@
 // web/lib/decision.mjs applies the same rule as the Python CLI to the rows.
 import { why, decisionChain, minTurnParams, qppAgrees } from './lib/decision.mjs';
 import { makeWords, words, backNumber, turnLine, btsText, fl, signed, late, dur, toneOf, pickAdvisory, programWord,
-  countWord, CAUSE_WORDS, nameOf } from './lib/answer.mjs';
+  countWord, CAUSE_WORDS, nameOf, rootMinutesText } from './lib/answer.mjs';
 import { inlineParams, cellText } from './lib/cypher.mjs';
 import { drawGraph } from './graph.mjs';
 import { drawContext } from './ctxgraph.mjs';
 import { gather, gatherContext, gatherDecided, resolveFlight, keyOf } from './lib/gather.mjs';
 import { cardLegs, contextModel, layoutContext, precedentGroups, precedentLines, forYou } from './lib/context.mjs';
+import { runBuild } from './lib/opfs-store.mjs';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -29,6 +30,10 @@ function startWorker() {
     if (m.type === 'progress') onProgress(m);
     else if (m.type === 'ready') onReady(m);
     else if (m.type === 'kept') onKept(m);   // [opfs] whether the graph is kept in browser storage for the next visit
+    else if (m.type === 'buildreq') {   // [opfs] the build worker is started here, not inside the worker (runBuild says why)
+      runBuild(() => new Worker(new URL('./worker.js', import.meta.url), { type: 'module' }), m)
+        .then((result) => worker.postMessage({ type: 'buildres', result }));
+    }
     else if (m.type === 'dead' || m.type === 'loadfailed') onFailed(m.message);
   };
   worker.onerror = (e) => onFailed(`Worker failed to start: ${e.message || 'the module did not load'}`);
@@ -64,7 +69,9 @@ function pill(state, long, short) {
 function loadline(text, pct, done = false) {
   const l = $('#loadline');
   l.classList.toggle('done', done);
-  l.querySelector('.lt').innerHTML = text;
+  const lt = l.querySelector('.lt');
+  lt.innerHTML = text;
+  lt.title = lt.textContent;   // one line on a wide screen: the whole line on hover
   if (pct != null) l.querySelector('.bar i').style.width = `${Math.max(3, pct)}%`;
 }
 function onProgress(m) {
@@ -108,6 +115,7 @@ function onKept(m) {
   span.textContent = m.kept === null ? ' Keeping it in this browser for your next visit…'
     : m.kept ? (m.buildMs === 0 ? ' A copy was already kept in this browser for your next visit.' : ` Kept in this browser for your next visit (written in ${(m.ms / 1000).toFixed(1)} s).`) : ` ${m.message}`;
   t.append(span);
+  t.title = t.textContent;
   tc.kept = m.kept;
   if (m.kept !== null) $('#cy-mode').textContent = cyMode();
 }
@@ -413,7 +421,8 @@ function showBack(on, quiet = false) {
     const endOfTrace = !d.root && !asked;
     const cw = CAUSE_WORDS[d.root?.cause] ?? CAUSE_WORDS.unknown;
     let tx;
-    if (isRoot) tx = `<b>${esc(cw.label)}</b>: BTS codes ${esc(r.cancelled ? `the cancellation ${r.cancel_code ?? 'without a code'}` : btsText(r))}${r.bts === 'agrees' ? ', and BTS agrees this is where it started.' : '.'}`;
+    const own = isRoot ? rootMinutesText(r, d.root?.cause) : null;
+    if (isRoot) tx = `<b>${esc(cw.label)}</b>: ${own ? esc(own) : `BTS codes ${esc(r.cancelled ? `the cancellation ${r.cancel_code ?? 'without a code'}` : btsText(r))}`}${r.bts === 'agrees' ? ', and BTS agrees this is where it started.' : '.'}`;
     else if (endOfTrace) tx = `The plane came in on this flight, which ${esc(r.cancelled ? 'was cancelled' : late(r.arr_delay, 'arrived'))}: nothing upstream to follow.`;
     else tx = `BTS: ${esc(btsText(r))}.${(r.late_aircraft_min ?? 0) >= 15 ? ' Inherited: the plane arrived late.' : ''}`;
     const add = added.get(r.leg_id);
@@ -647,7 +656,9 @@ function boot() {
   firstLoaded.then(() => call('open', { dataUrl: 'data/demo.json', persist: true, version: FIRST?.demo_version ?? null }))
     .catch((err) => onFailed(err.message));
   mountHood();
-  import('./trips.mjs').then((t) => t.mountTrips({ q: liveQ, current: () => current }))   // [trips] the private store, in its own worker
+  // [trips] the private store, in its own worker; answerFor gathers a flight's answer without opening it (the empty list's button)
+  const answerFor = async (id) => { await Promise.all([minTurn, firstLoaded]); return gather(id, q, TABLE); };
+  import('./trips.mjs').then((t) => t.mountTrips({ q: liveQ, current: () => current, answerFor }))
     .catch((err) => { $('#tt').textContent = `Your trips did not load (${err.message}).`; });
   import('./forward.mjs').then((f) => f.mountNext({ q, words: () => W, table: () => TABLE, current: () => current }))   // [next] What happens next?
     .catch((err) => console.warn('What happens next? did not load', err));

@@ -23,11 +23,14 @@ const state = { db: null, plan: null, reach: null, done: [], full: false, failed
   mode: 'memory', readOnly: false, info: null, raw: null, kept: null };
 let waiters = [];
 
-// ---- query texts: web/queries/<name>.cypher first, then the shared queries/<name>.cypher ------------------------
+// ---- query texts: the page's own in web/queries/, the rest from the shared queries/ ------------------------------
+// Naming the page's own up front means no probe 404s (each shows as a console error); an unlisted name tries both.
+const WEB_QUERIES = new Set(['advisory', 'aircraft', 'airports', 'bank', 'context', 'events', 'forward', 'legs', 'replay', 'store_labels', 'store_schema', 'store_types', 'weather',
+  'x_aircraft', 'x_airports', 'x_artcc', 'x_banks', 'x_carriers', 'x_exposed', 'x_faa', 'x_leg', 'x_model', 'x_next', 'x_prev', 'x_scope', 'x_weather']);
 async function textOf(name) {
   if (!/^[a-z_0-9]+$/.test(name)) throw new Error(`not a query name: ${name}`);
   if (state.texts.has(name)) return state.texts.get(name);
-  for (const dir of ['./queries/', '../queries/']) {
+  for (const dir of WEB_QUERIES.has(name) ? ['./queries/'] : ['../queries/', './queries/']) {
     const r = await fetch(new URL(`${dir}${name}.cypher`, import.meta.url), { cache: 'no-cache' }).catch(() => null);
     if (r?.ok) {
       const t = await r.text();
@@ -232,7 +235,6 @@ async function persist() {
     post({ type: 'kept', kept, message: message ?? null, ms: Math.round(performance.now() - t0), ...extra });
   };
   if (!opfs.opfsAvailable()) return done(false, opfs.keptMessage('no-opfs'));
-  if (typeof Worker === 'undefined') return done(false, 'This browser cannot start a second worker to keep the graph, so it stays in memory in this tab and is not kept for the next visit.');
   const name = opfs.demoStoreName(key);
   // already kept under the downloaded demo's own key (a first.json of another version sent the wrong key): no rebuild
   if (await opfs.storeExists(name)) {
@@ -244,13 +246,11 @@ async function persist() {
     } catch { /* locked or damaged: build it */ }
   }
   post({ type: 'kept', kept: null, message: null });
-  const b = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+  // the page starts the build worker (opfs-store.mjs runBuild): a worker started from a worker does not start everywhere
   const r = await new Promise((resolve) => {
-    b.onmessage = (ev) => { if (ev.data?.type === 'built' || ev.data?.type === 'buildfailed') resolve(ev.data); };
-    b.onerror = (e) => resolve({ type: 'buildfailed', message: opfs.keptMessage(new Error(e.message || 'the build worker did not start')) });
-    b.postMessage({ type: 'build', blob: state.raw, key, name });
+    buildReply = resolve;
+    post({ type: 'buildreq', blob: state.raw, key, name });
   });
-  b.terminate();   // releases its handles even after a trap
   if (r.type === 'built') {
     state.raw = null;
     opfs.pruneDemoStores(name).catch(() => {});
@@ -260,7 +260,10 @@ async function persist() {
   return done(false, r.message);
 }
 
-// The build worker (this same file, started by persist): one-shot load into a writable OPFS store, marker last.
+let buildReply = null;   // persist()'s wait for the page's `buildres`
+
+// The build worker (this same file, started by the page when persist asks): one-shot load into a writable OPFS store,
+// marker last.
 async function build(m) {
   const t0 = performance.now();
   let db = null;
@@ -362,6 +365,7 @@ const handlers = {
 
 self.onmessage = async (ev) => {
   const m = ev.data;
+  if (m?.type === 'buildres') { buildReply?.(m.result); buildReply = null; return; }   // [opfs] the page's build worker is done
   lastMsg = performance.now();
   inflight++;
   try { await onMessage(m); } finally { inflight--; lastMsg = performance.now(); }

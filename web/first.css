@@ -63,32 +63,38 @@ header.bar {
 main { padding: 0 var(--pad); }
 .sec { max-width: 1320px; margin: 0 auto; padding: 40px 0 56px; }
 
-/* ---- intro ---- */
-.intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: end; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
-.intro h1 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; }
-.s-sub { font-size: 17px; color: var(--ink-2); margin-top: 14px; max-width: 60ch; }
+/* ---- intro: the headline across, then the words and the two flights side by side, kept short so the answer's
+   headline and the top of its graph card show on a 1512x860 first screen ---- */
+#why.sec { padding-top: 24px; }
+.intro { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 12px 40px; align-items: end; padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
+.intro h1 { grid-column: 1 / -1; font-size: clamp(30px, 3vw, 42px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; }
+.s-sub { font-size: 16.5px; color: var(--ink-2); max-width: 68ch; }
 .s-sub sup a { font-size: 11px; text-decoration: none; color: var(--ink-3); padding: 0 2px; }
-.s-what { margin-top: 10px; font-size: 15px; max-width: 60ch; }
+.s-what { margin-top: 8px; font-size: 14.5px; max-width: 68ch; }
+.s-proof { margin-top: 8px; font-size: 13.5px; max-width: 72ch; color: var(--ink-2); }
+.s-proof a { color: inherit; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
+.s-proof a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.s-proof b { color: var(--ink); font-weight: 600; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .pcard {
   text-align: left; font: inherit; color: inherit; cursor: pointer; background: var(--surface); border: 1px solid var(--rule);
-  border-radius: var(--radius-md); padding: 14px 16px 15px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+  border-radius: var(--radius-md); padding: 12px 14px 14px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
   transition: transform 120ms var(--ease-out), box-shadow 180ms var(--ease-out), border-color 180ms;
 }
 .pcard::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--c); }
 .pcard:hover { box-shadow: var(--shadow-md); border-color: var(--rule-strong); }
 .pcard[aria-pressed="true"] { border-color: var(--c); box-shadow: 0 0 0 3px var(--w), var(--shadow-sm); }
-.pcard .pf { font: 600 13px var(--mono); color: var(--ink-2); }
+.pcard .pf { font: 600 12px var(--mono); color: var(--ink-2); }
 .pcard .pr { font-size: 14px; color: var(--ink-2); margin-top: 2px; }
-.pcard .pofficial { font-size: 13.5px; color: var(--ink-3); margin-top: 10px; }
+.pcard .pofficial { font-size: 13px; color: var(--ink-3); margin-top: 6px; }
 .pcard .pofficial s { text-decoration-color: var(--ink-3); }
-.pcard .pv { font-size: 21px; font-weight: 700; color: var(--c); margin-top: 4px; letter-spacing: -0.01em; }
-.pcard .pw { font-size: 13.5px; color: var(--ink-2); margin-top: 2px; }
+.pcard .pv { font-size: 20px; font-weight: 700; color: var(--c); margin-top: 2px; letter-spacing: -0.01em; }
+.pcard .pw { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
 .pcard.outside { --c: var(--outside); --w: var(--outside-wash); }
 .pcard.airline { --c: var(--airline); --w: var(--airline-wash); }
 
 /* ---- lookup and chips ---- */
-.lookrow { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 26px; }
+.lookrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; }
 #lookup { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 #lookup label { font-size: 14px; color: var(--ink-2); font-weight: 500; margin-right: 2px; }
 #lookup input, #lookup select {
@@ -104,22 +110,26 @@ main { padding: 0 var(--pad); }
 .btn.quiet { background: var(--surface); color: var(--ink); border-color: var(--rule-strong); }
 .btn:disabled { opacity: 0.45; cursor: default; }
 .btn:active:not(:disabled), .chip:active, .pcard:active, .step:active { transform: scale(0.97); }
-.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .chips-l { font-size: 14px; color: var(--ink-3); margin-right: 2px; }
 .chip {
-  display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 12px; cursor: pointer;
-  border: 1px solid var(--rule); border-radius: var(--radius-md); background: var(--surface); font: 14px var(--sans); color: var(--ink-2);
+  display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 5px 10px; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: var(--radius-md); background: var(--surface); font: 13.5px var(--sans); color: var(--ink-2);
   transition: transform 120ms var(--ease-out), background 150ms, border-color 150ms;
 }
 .chip:hover { border-color: var(--rule-strong); color: var(--ink); }
-.chip b { font: 600 13px var(--mono); color: var(--ink); }
+.chip b { font: 600 12.5px var(--mono); color: var(--ink); }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .chip[aria-pressed="true"] b { color: #fff; }
 .sd { width: 7px; height: 7px; border-radius: 50%; background: var(--unknown); flex: none; }
 .sd.outside { background: var(--outside); } .sd.airline { background: var(--airline); } .sd.notlate, .sd.ok { background: var(--ok); }
 
 /* ---- load line ---- */
-.loadline { display: flex; align-items: center; gap: 12px; margin-top: 18px; font-size: 13.5px; color: var(--ink-2); min-height: 20px; }
+.loadline { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 13.5px; color: var(--ink-2); min-height: 20px; }
+.loadline .lt { min-width: 0; }
+@media (min-width: 701px) {   /* one line on a wide screen (the whole text is its title); a phone wraps it */
+  .loadline .lt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
 .loadline .bar { flex: none; width: 160px; height: 4px; border-radius: 2px; background: var(--wash); overflow: hidden; box-shadow: inset 0 0 0 1px var(--rule); }
 .loadline .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 300ms var(--ease-out); }
 .loadline.done .bar { display: none; }
@@ -127,8 +137,8 @@ main { padding: 0 var(--pad); }
 
 /* ---- the answer card ---- */
 .answer {
-  margin-top: 18px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm); padding: 28px 32px 26px; outline: none;
+  margin-top: 14px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm); padding: 22px 32px 26px; outline: none;
 }
 .answer:focus-visible { box-shadow: 0 0 0 2px var(--focus); }
 .answer .q { font-size: 14px; color: var(--ink-3); font-weight: 500; }
@@ -139,7 +149,7 @@ main { padding: 0 var(--pad); }
 .cbadge.unknown { background: var(--wash); border-color: var(--rule-strong); color: var(--ink-2); }
 .cbadge .sd { width: 8px; height: 8px; }
 .cbadge.outside .sd { background: var(--outside); } .cbadge.airline .sd { background: var(--airline); } .cbadge.ok .sd { background: var(--ok); }
-h2.a { font-size: clamp(30px, 3.6vw, 50px); line-height: 1.06; letter-spacing: -0.028em; font-weight: 700; margin-top: 14px; max-width: 24ch; }
+h2.a { font-size: clamp(30px, 3.2vw, 46px); line-height: 1.06; letter-spacing: -0.028em; font-weight: 700; margin-top: 12px; max-width: 26ch; }
 .answer .sub { font-size: 18px; color: var(--ink-2); margin-top: 12px; max-width: 70ch; }
 .answer .adv { font-size: 17px; margin-top: 12px; max-width: 72ch; }
 .answer .adv::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--outside); margin-right: 9px; vertical-align: 1px; }
@@ -293,7 +303,7 @@ footer .fin { max-width: 1320px; margin: 0 auto; display: grid; gap: 8px; font-s
 .fn { font-size: 12.5px; color: var(--ink-3); }
 
 /* ---- narrower ---- */
-@media (max-width: 1100px) { .intro { grid-template-columns: 1fr; gap: 22px; align-items: start; } }
+@media (max-width: 1100px) { .intro { grid-template-columns: 1fr; gap: 16px; align-items: start; } }
 @media (max-width: 1320px) { header.bar { gap: 20px; } }
 @media (max-width: 700px) {
   header.bar { flex-wrap: wrap; gap: 10px; padding-top: 10px; padding-bottom: 10px; }
@@ -328,7 +338,7 @@ footer .fin { max-width: 1320px; margin: 0 auto; display: grid; gap: 8px; font-s
 /* ---- the graph card under the headline, "Decided before", the ticket-number note, what it means for you ---- */
 .answer .sold { font-size: 14.5px; color: var(--ink-2); margin: -4px 0 14px; padding: 8px 12px; background: var(--wash); border-radius: var(--radius-sm); width: fit-content; }
 .answer .sold-k { font: 600 11px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin-right: 6px; }
-.cx { margin: 20px 0 4px; padding: 14px 18px 10px; border: 1px solid var(--rule); border-radius: var(--radius-md); background: #fcfcfb; }
+.cx { margin: 14px 0 4px; padding: 14px 18px 10px; border: 1px solid var(--rule); border-radius: var(--radius-md); background: #fcfcfb; }
 .cx-cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 12.5px; color: var(--ink-3); }
 .cx-h { font: 600 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
 .cx-dash { border-bottom: 1.5px dashed var(--ink-3); }

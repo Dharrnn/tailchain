@@ -52,6 +52,7 @@ ORDER BY created_at, id`;
 export const COMMITS = "OPTIONAL MATCH (m:Meta {key: 'commits'}) RETURN coalesce(m.n, 0) AS n";
 const ORPHANS = 'MATCH (n) WHERE (n:LegRef OR n:AdvisoryRef OR n:Query OR n:Commitment) AND NOT (n)--() DELETE n';
 const UNDO = 'MATCH (d:Decision {id: $id}) DETACH DELETE d RETURN count(*) AS deleted';
+const BUMP = "MATCH (m:Meta {key: 'commits'}) SET m.n = m.n + 1 RETURN m.n AS n";
 const UNDO_INCLUDES = 'MATCH (:Trip {id: $trip})-[i:INCLUDES]->(:LegRef {leg_id: $leg}) DELETE i';
 const UNDO_TRIP = 'MATCH (t:Trip {id: $trip}) WHERE NOT (t)-[:INCLUDES]->() AND NOT (t)-[:HAS_DECISION]->() DETACH DELETE t';
 const BEFORE = `OPTIONAL MATCH (t:Trip {id: $trip})
@@ -103,6 +104,8 @@ export function addFlight(db, texts, { trip, name, leg, params }) {
 
 // Undo the last write: the Decision (detached), the INCLUDES and the Trip when that write created them, then every
 // LegRef, AdvisoryRef, Query or Commitment left unlinked, in one transaction. Only the latest commit can be undone.
+// The undo is a commit of its own, so it bumps the counter too: the count is every commit the store has taken, and a
+// seq number is never reused.
 export function undoLast(db, last) {
   if (!last) throw new Error('Nothing to undo.');
   const now = run(db, COMMITS)[0]?.n ?? 0;
@@ -113,9 +116,10 @@ export function undoLast(db, last) {
     if (last.includeNew) run(db, UNDO_INCLUDES, { trip: last.trip, leg: last.leg_id });
     if (last.tripNew) run(db, UNDO_TRIP, { trip: last.trip });
     run(db, ORPHANS);
-    return deleted;
+    const seq = run(db, BUMP)[0]?.n ?? null;
+    return { deleted, seq };
   });
-  return { deleted: out, ms };
+  return { deleted: out.deleted, seq: out.seq, ms };
 }
 
 // The claim for one flight of a trip: add the statements' Query nodes and the US DOT Commitment to the trip

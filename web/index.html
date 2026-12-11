@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TailChain: blame follows the plane</title>
-<meta name="description" content="41% of US flight-delay minutes have one official reason: the plane arrived late. TailChain follows the plane back through a Relate graph, running in your browser, to the flight where the delay started, and says whether it was the airline.">
+<meta name="description" content="40.9% of US flight-delay minutes have one official reason: the plane arrived late. TailChain follows the plane back through a Relate graph, running in your browser, to the flight where the delay started, and says whether it was the airline.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111113'/%3E%3Ccircle cx='9' cy='20' r='3.2' fill='%23b45309'/%3E%3Ccircle cx='23' cy='12' r='3.2' fill='%23fff'/%3E%3Cpath d='M11.5 18.3 20.5 13.7' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="first.css?v=7">
-<link rel="stylesheet" href="trips.css?v=1"><!-- [trips] Your trips and the claim file -->
+<link rel="stylesheet" href="first.css?v=8">
+<link rel="stylesheet" href="trips.css?v=2"><!-- [trips] Your trips and the claim file -->
 <link rel="stylesheet" href="next.css?v=5"><!-- [next] What happens next? and the map tools -->
 </head>
 <body data-sec="why">
@@ -30,10 +30,11 @@
 <main>
 <section id="why" class="sec" aria-labelledby="why-h">
   <div class="intro">
-    <div>
-      <h1 id="why-h">Same official reason. Opposite answers.</h1>
-      <p class="s-sub">41% of US flight-delay minutes have one official reason: the plane arrived late.<sup><a href="#fn1" aria-label="footnote 1">1</a></sup> TailChain follows each plane back to the flight where its delay began, and reads that flight’s own record.</p>
+    <h1 id="why-h">Same official reason. Opposite answers.</h1>
+    <div class="intro-text">
+      <p class="s-sub">40.9% of US flight-delay minutes have one official reason: the plane arrived late.<sup><a href="#fn1" aria-label="footnote 1">1</a></sup> TailChain follows each plane back to the flight where its delay began, and reads that flight’s own record.</p>
       <p class="s-what">A Relate graph in this tab: <b>Relate 1.6.0</b>, Neo4j’s embedded graph database, running in your browser. Agents get the same walk as MCP tools.</p>
+      <p class="s-proof"><a href="https://github.com/Dharrnn/tailchain/blob/main/docs/agent-eval.md" target="_blank" rel="noopener"><b>Agents, measured:</b> 13/24 from the flight's record alone → 18/24 with the raw Relate graph → 24/24 with TailChain's stored verdicts (n=24, Claude Sonnet)</a></p>
     </div>
     <div class="pair" id="pair" aria-label="The two flights of the story">
       <button type="button" class="pcard outside" data-f="OH5376" data-d="2026-09-21" aria-pressed="false">

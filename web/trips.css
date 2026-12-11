@@ -8,6 +8,8 @@
 .tt-meta { font-size: 14px; color: var(--ink-2); margin-top: 6px; }
 .tt-note { font-size: 14px; color: var(--ink-2); max-width: 80ch; margin-top: 6px; }
 .tt-empty { color: var(--ink-2); margin-top: 12px; max-width: 70ch; }
+.tt-start { margin-top: 14px; }
+.tt-hint { font-size: 14.5px; color: var(--ink-2); margin-top: 10px; }
 .tt-ok { margin-top: 14px; padding: 10px 14px; background: var(--ok-wash); border: 1px solid var(--ok-border); border-radius: var(--radius-sm); font-size: 14.5px; }
 .tt-trip { margin-top: 20px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 16px 18px; }
 .tt-trip h2 { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }

@@ -4,7 +4,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cardLegs, contextModel, layoutContext, spread, precedentGroups, precedentLines, marketedNote, forYou, DOT_DASHBOARD }
   from '../../web/lib/context.mjs';
-import { tailBreak } from '../../web/lib/decision.mjs';
+import { tailBreak, tailBreakKind, tailBreakPhrase } from '../../web/lib/decision.mjs';
+import { words, makeWords, rootMinutesText } from '../../web/lib/answer.mjs';
 
 const leg = (hops, id, origin, dest, extra = {}) => ({ hops, leg_id: id, carrier: id.split(':')[1], flight: id.split(':')[2],
   origin, dest, tail: 'N613NN', arr_delay: 100, cancelled: false, ...extra });
@@ -148,10 +149,13 @@ test('precedentLines: TailChain decided (derived), the largest verdict first, ne
 });
 
 test('marketedNote: the CLI\'s codeshare sentence (tailchain/graph.py marketed_note)', () => {
-  const n = marketedNote('aa', '5376', { leg_id: '2026-09-21:OH:5376:DCA', operating: 'OH5376', marketing_name: 'American Airlines Inc.' });
-  assert.equal(n.text, 'AA5376 is sold by American Airlines (AA) and operated by OH as OH5376');
+  const n = marketedNote('aa', '5376', { leg_id: '2026-09-21:OH:5376:DCA', operating: 'OH5376', marketing_name: 'American Airlines Inc.',
+    operating_name: 'PSA Airlines Inc.' });
+  assert.equal(n.text, 'AA5376 is sold by American Airlines (AA) and operated by PSA Airlines (OH) as OH5376');
   assert.equal(n.flight, 'AA5376');
-  assert.equal(marketedNote('AA', 5376, { leg_id: 'x', operating: 'OH5376', marketing_name: null }).text,
+  assert.equal(marketedNote('UA', 3459, { leg_id: 'x', operating: 'YX3459', marketing_name: 'United Air Lines Inc.', operating_name: 'Republic Airline' }).text,
+    'UA3459 is sold by United Air Lines (UA) and operated by Republic Airline (YX) as YX3459');
+  assert.equal(marketedNote('AA', 5376, { leg_id: 'x', operating: 'OH5376', marketing_name: null, operating_name: null }).text,
     'AA5376 is sold by AA and operated by OH as OH5376');
 });
 
@@ -179,4 +183,34 @@ test('tailBreak: a no_link trace names the tail\'s previous, unlinked leg, exact
   assert.equal(d.end, 'no_link');                         // the inputs are not changed
   assert.equal(tailBreak(d, res, null).d, d);               // no previous leg: still no_link
   assert.equal(tailBreak({ ...d, end: 'inbound_uncoded' }, res, prev).d.end, 'inbound_uncoded');
+});
+
+test('tailBreak: a previous leg that lands at this airport after this flight leaves is an overlapping schedule (tailchain/cli.py)', () => {
+  const anchor = { leg_id: '2026-09-21:OH:5470:CLT', carrier: 'OH', flight: 5470, origin: 'CLT', dest: 'ATW', tail: 'N1', sched_dep_utc: '2026-09-21T19:30:00' };
+  const res = { leg_id: anchor.leg_id, reason: 'no upstream cause: no earlier leg on this aircraft', path: [anchor] };
+  const d = { end: 'no_link', summary: 'OH5470 CLT→ATW arrived +85 min late; BTS codes 78 min of it late aircraft, but no earlier leg on this aircraft is in the data, so the trace ends there.' };
+  const prev = { leg_id: '2026-09-21:OH:5144:RIC', carrier: 'OH', flight: 5144, origin: 'RIC', dest: 'CLT', sched_arr_utc: '2026-09-21T20:29:00', sched_dep_utc: '2026-09-21T19:15:00' };
+  const out = tailBreak(d, res, prev);
+  assert.equal(out.d.end, 'tail_break');
+  assert.equal(out.d.summary, "OH5470 CLT→ATW arrived +85 min late; BTS codes 78 min of it late aircraft, but this aircraft's previous leg in the data, OH5144 RIC→CLT (2026-09-21:OH:5144:RIC), is scheduled to land at CLT at 20:29Z, after this flight's 19:30Z departure (an aircraft swap or overlapping schedule records), so the trace ends there.");
+  assert.equal(tailBreakKind(prev, anchor), 'overlap');
+  // more than 24 h before: outside the linking window; another airport: the old sentence
+  const stale = { ...prev, sched_arr_utc: '2026-09-19T18:00:00' };
+  assert.equal(tailBreakKind(stale, anchor), 'stale');
+  assert.match(tailBreakPhrase(stale, anchor), /is scheduled to land at CLT at 18:00Z on 2026-09-19, more than 24 h before this flight's 19:30Z departure \(outside the 24 h window in which legs are linked\)$/);
+  assert.equal(tailBreakKind({ ...prev, dest: 'DCA' }, anchor), 'elsewhere');
+  assert.match(tailBreakPhrase({ ...prev, dest: 'DCA' }, anchor), /does not connect to CLT \(an aircraft swap or a conflicting tail record\)$/);
+  // the page's sub-line says the same, in cities
+  const x = words({ decision: 'untraceable', end: 'tail_break', root: null, chain: [] }, res, makeWords({}), { tailPrev: prev });
+  assert.equal(x.sub, "This plane's previous flight in the data, OH5144 Richmond to Charlotte, is scheduled to land at Charlotte at 20:29Z, after this flight's 19:30Z departure (an aircraft swap or overlapping schedule records), so the trace ends there.");
+});
+
+test('rootMinutesText: a root card says how many of its late minutes are its own cause\'s (DL1279, OH5626)', () => {
+  const dl1279 = { leg_id: '2026-09-20:DL:1279:TPA', arr_delay: 409, carrier_min: 392, nas_min: 17, weather_min: 0, late_aircraft_min: 0, security_min: 0, cancelled: false };
+  assert.equal(rootMinutesText(dl1279, 'carrier'), '392 of its 409 late minutes are carrier-coded (the rest: air traffic 17 min)');
+  const oh5626 = { leg_id: '2026-09-21:OH:5626:RDU', arr_delay: 202, carrier_min: 0, nas_min: 202, weather_min: 0, late_aircraft_min: 0, security_min: 0, cancelled: false };
+  assert.equal(rootMinutesText(oh5626, 'NAS'), 'all 202 of its late minutes are NAS-coded');
+  assert.equal(rootMinutesText({ ...dl1279, cancelled: true, arr_delay: null }, 'carrier'), null);   // a cancelled root keeps its own line
+  assert.equal(rootMinutesText(dl1279, 'unknown'), null);
+  assert.equal(rootMinutesText({ ...dl1279, carrier_min: 0 }, 'carrier'), null);
 });

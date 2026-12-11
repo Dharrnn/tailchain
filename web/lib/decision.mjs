@@ -334,8 +334,22 @@ export { decisionChain as decision_chain, btsRuleRoot as bts_rule_root, traceEnd
 
 // tailchain/cli.py _tail_break: a no_link trace whose aircraft has an earlier leg in the data that is not linked to it
 // (queries/tail_previous.cypher's row `prev`) names that leg, and the end becomes tail_break. Returns new {d, res}.
-export const tailBreakPhrase = (prev, anchor) => `this aircraft's previous leg in the data, ${prev.carrier}${prev.flight} `
-  + `${prev.origin}→${prev.dest} (${prev.leg_id}), does not connect to ${anchor.origin} (an aircraft swap or a conflicting tail record)`;
+// When that leg does land at this flight's airport, the link failed on time instead (tailchain/build.py GAP_MIN,
+// GAP_MAX): it is due to land after this flight leaves (overlapping schedule records), or more than 24 h before it.
+export const GAP_MIN = -30, GAP_MAX = 1440;
+export function tailBreakKind(prev, anchor) {
+  if (prev.dest !== anchor.origin || !prev.sched_arr_utc || !anchor.sched_dep_utc) return 'elsewhere';
+  const gap = mins(anchor.sched_dep_utc) - mins(prev.sched_arr_utc);
+  return gap < GAP_MIN ? 'overlap' : gap > GAP_MAX ? 'stale' : 'elsewhere';
+}
+export function tailBreakPhrase(prev, anchor) {
+  const head = `this aircraft's previous leg in the data, ${prev.carrier}${prev.flight} ${prev.origin}→${prev.dest} (${prev.leg_id})`;
+  const land = String(prev.sched_arr_utc).slice(11, 16), dep = String(anchor.sched_dep_utc).slice(11, 16);
+  const kind = tailBreakKind(prev, anchor);
+  if (kind === 'overlap') return `${head}, is scheduled to land at ${anchor.origin} at ${land}Z, after this flight's ${dep}Z departure (an aircraft swap or overlapping schedule records)`;
+  if (kind === 'stale') return `${head}, is scheduled to land at ${anchor.origin} at ${land}Z on ${String(prev.sched_arr_utc).slice(0, 10)}, more than 24 h before this flight's ${dep}Z departure (outside the 24 h window in which legs are linked)`;
+  return `${head}, does not connect to ${anchor.origin} (an aircraft swap or a conflicting tail record)`;
+}
 export function tailBreak(d, res, prev) {
   if (d.end !== 'no_link' || !prev || !res.path?.[0]) return { d, res };
   const broke = tailBreakPhrase(prev, res.path[0]);

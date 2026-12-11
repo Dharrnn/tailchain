@@ -1,6 +1,6 @@
 // Keeping a Relate store in the browser's Origin Private File System (spec 08 §5, pitfalls 14 §8 and §15): the
 // store's name, the completion marker, read-only sharing between tabs, the write() guard, and what to say when the
-// browser refuses. Used by the public worker (worker.js), its build worker and the trips worker (trips-worker.js).
+// browser refuses. Used by the public worker (worker.js), its build worker (started by the page) and the trips worker.
 // The OPFS calls run only in a dedicated worker; the naming, marker and message helpers are pure and tested in Node.
 
 // Relate's OPFS glue keeps each store in `relate/<name>/`; a name is 1-64 characters of [A-Za-z0-9_-].
@@ -130,6 +130,21 @@ export async function pruneDemoStores(keep) {
 
 // What the page says when the graph is not kept (spec 08 §5, "Persistence outcomes").
 export const QUOTA_RE = /QuotaExceeded|quota|storage refused a write|no space|disk full|out of memory/i;
+// The build worker runs beside the public worker, started by the page: the public worker asks with a `buildreq`
+// message (the downloaded bytes, the key, the store name) and gets `runBuild`'s result back. A worker started from
+// inside a worker does not start everywhere: the Chromium of the Claude desktop pane never fetches one on
+// http://127.0.0.1 (an ErrorEvent with no message), and Safari before 15.5 has no nested workers at all.
+export function runBuild(makeWorker, { blob, key, name }) {
+  return new Promise((resolve) => {
+    let b = null;
+    const end = (r) => { try { b?.terminate(); } catch { /* gone */ } resolve(r); };   // releases its handles even after a trap
+    try { b = makeWorker(); } catch (err) { end({ type: 'buildfailed', message: keptMessage(err) }); return; }
+    b.onmessage = (ev) => { if (ev.data?.type === 'built' || ev.data?.type === 'buildfailed') end(ev.data); };
+    b.onerror = (e) => end({ type: 'buildfailed', message: keptMessage(new Error(e?.message || 'the build worker did not start')) });
+    b.postMessage({ type: 'build', blob, key, name });
+  });
+}
+
 export function keptMessage(err) {
   if (isLocked(err)) return 'Another TailChain tab is writing the graph into this browser\'s storage, so this tab keeps its own copy in memory; it is not kept for the next visit.';
   if (QUOTA_RE.test(String(err?.name ?? '')) || QUOTA_RE.test(String(err?.message ?? err))) {

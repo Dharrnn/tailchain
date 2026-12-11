@@ -338,6 +338,30 @@
     "agree": true,
     "hard_root": null
    }
+  },
+  "2026-09-21:OH:5470:CLT": {
+   "decision": "untraceable",
+   "summary": "OH5470 CLT→ATW arrived +85 min late; BTS codes 78 min of it late aircraft, but this aircraft's previous leg in the data, OH5144 RIC→CLT (2026-09-21:OH:5144:RIC), is scheduled to land at CLT at 20:29Z, after this flight's 19:30Z departure (an aircraft swap or overlapping schedule records), so the trace ends there and this data cannot say whether the airline caused it (BTS also codes 7 min carrier delay on this flight itself).",
+   "root": null,
+   "chain": [
+    {
+     "leg_id": "2026-09-21:OH:5470:CLT",
+     "role": "asked",
+     "arr_delay": 85,
+     "bts": "disagrees",
+     "passed_min": null,
+     "added": null
+    }
+   ],
+   "confidence": "low",
+   "needs_judgment": true,
+   "end": "tail_break",
+   "rules": {
+    "hard": "bts-codes-v1",
+    "soft": "slack-aware",
+    "agree": true,
+    "hard_root": null
+   }
   }
  }
 }

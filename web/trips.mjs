@@ -35,7 +35,8 @@ const op = (name, payload = {}) => new Promise((resolve, reject) => {
 });
 
 // ---- state ---------------------------------------------------------------------------------------------------------------
-const S = { q: null, trips: [], commits: 0, storage: 'none yet', note: null, last: null, answer: null, busy: false };
+const S = { q: null, answerFor: null, trips: [], commits: 0, storage: 'none yet', note: null, last: null, answer: null, busy: false };
+export const HERO_LEG = '2026-09-21:OH:5376:DCA';   // the story's flight: the empty list's one-click start
 const decided = () => new Set(S.trips.flatMap((t) => t.decisions.map((d) => d.decision_id)));
 
 const DAY = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -86,9 +87,26 @@ function say(text, el) {
 }
 
 async function addCurrent() {
-  const c = S.answer;
+  await addFlight(S.answer, $('#answer .addtrip-st'));
+}
+// The empty list's button: OH5376's answer, gathered without opening it, then the same write as under an answer.
+async function addHero() {
+  if (S.busy || !S.answerFor) return;
+  const st = $('#trips .tt-status');
+  const b = $('[data-trip-act=add-hero]');
+  if (b) b.disabled = true;
+  try {
+    say('Reading OH5376’s answer from the public graph…', st);
+    const c = await S.answerFor(HERO_LEG);
+    await addFlight(c, st);
+    if (S.last) say('', st);
+  } catch (err) {
+    say(`That did not work: ${esc(err.message)}`, st);
+    if (b) b.disabled = false;
+  }
+}
+async function addFlight(c, st) {
   if (!c?.found || S.busy) return;
-  const st = $('#answer .addtrip-st');
   S.busy = true;
   paintAdd();
   try {
@@ -97,7 +115,7 @@ async function addCurrent() {
     const tripId = S.trips.find((t) => t.name === DEFAULT_TRIP)?.id ?? `trip:${globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36)}`;
     const params = recordParams({ res: c.res, d: c.d }, waits, { trip: tripId });
     say('Writing to your graph (one transaction)…', st);
-    say('', $('#trips .tt-status'));
+    if (st !== $('#trips .tt-status')) say('', $('#trips .tt-status'));
     const r = await op('add', { trip: tripId, name: DEFAULT_TRIP, leg: legRef(c.res), params });
     if (r.already) say('Your graph already holds this flight’s verdict.', st);
     else S.last = { decision_id: r.undo.decision_id, seq: r.seq, ms: r.ms, name: legName(c.id, legRef(c.res).flight) };
@@ -118,7 +136,7 @@ async function undo(fromEl) {
     const r = await op('undo');
     S.last = null;
     await refresh();
-    const msg = `Undone: Decision <code>${esc(last.decision_id)}</code> and what that write added are gone from your graph (${esc(r.ms)} ms, its own transaction).`;
+    const msg = `Undone: Decision <code>${esc(last.decision_id)}</code> and what that write added are gone from your graph (${esc(r.ms)} ms, its own transaction: commit ${esc(r.seq)}).`;
     say(msg, $('#answer .addtrip-st'));
     say(msg, $('#trips .tt-status'));
   } catch (err) {
@@ -142,8 +160,10 @@ function paintTrips() {
   if (!host) return;
   const focused = document.activeElement?.closest?.('#tt [data-trip-act]');
   const keepFocus = focused && `[data-trip-act="${focused.dataset.tripAct}"][data-id="${focused.dataset.id ?? ''}"]`;
-  const meta = `<p class="tt-meta">Your graph: ${esc(storageWords())}${S.storage !== 'none yet' ? ` · ${S.commits} commit${S.commits === 1 ? '' : 's'} to your graph` : ''}.</p>${S.note ? `<p class="tt-note">${esc(S.note)}</p>` : ''}`;
-  const empty = S.storage === 'none yet' ? 'No trips yet: your graph is created when you add a flight. Open any answer under “Why was it late?” and choose “Add to my trips”.' : 'No trips yet.';
+  const meta = `<p class="tt-meta">Your graph: ${esc(storageWords())}${S.storage !== 'none yet' ? ` · ${S.commits} commit${S.commits === 1 ? '' : 's'} to your graph (each add and each undo is one)` : ''}.</p>${S.note ? `<p class="tt-note">${esc(S.note)}</p>` : ''}`;
+  const empty = `<div class="tt-empty"><p>${S.storage === 'none yet' ? 'No trips yet: your graph is created when you add a flight.' : 'No trips in your graph.'}</p>
+    <p class="tt-start"><button type="button" class="btn" data-trip-act="add-hero"${S.busy ? ' disabled' : ''}>Add OH5376 (the story's flight)</button></p>
+    <p class="tt-hint">Or add any flight you have looked up: open its answer under <a href="#why">Why was it late?</a> and choose “Add to my trips”.</p></div>`;
   const lastOk = S.last ? `<p class="tt-ok">${writtenNote()}</p>` : '';
   const trips = S.trips.map((t) => {
     const byLeg = new Map(t.decisions.map((d) => [d.leg_id, d]));
@@ -162,7 +182,7 @@ function paintTrips() {
       }).join('')}</ol>
     </article>`;
   }).join('');
-  $('.tt-body', host).innerHTML = `${meta}${lastOk}${trips || `<p class="tt-empty">${esc(empty)}</p>`}`;
+  $('.tt-body', host).innerHTML = `${meta}${lastOk}${trips || empty}`;
   const clear = $('[data-trip-act=clear]', host);
   if (clear) clear.hidden = S.storage === 'none yet';
   if (keepFocus) $(keepFocus, host)?.focus();
@@ -227,8 +247,9 @@ function resetClear(focus = false) {
 }
 
 // ---- mount -------------------------------------------------------------------------------------------------------------------
-export async function mountTrips({ q, current }) {
+export async function mountTrips({ q, current, answerFor }) {
   S.q = q;
+  S.answerFor = answerFor ?? null;
   S.answer = current?.() ?? null;   // an answer painted before this module loaded
   const host = $('#tt');
   host.innerHTML = `<p class="tt-status" role="status" aria-live="polite"></p><div class="tt-body"></div>
@@ -239,6 +260,7 @@ export async function mountTrips({ q, current }) {
     if (!b) return;
     const act = b.dataset.tripAct;
     if (act === 'add') addCurrent();
+    else if (act === 'add-hero') addHero();
     else if (act === 'undo') undo(b);
     else if (act === 'claim' || act === 'print') claim(b, act === 'print');
     else if (act === 'clear') clearAll(false);

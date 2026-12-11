@@ -121,8 +121,12 @@ test('undo takes the last write back whole; a second flight keeps its own claim'
   assert.equal(u.deleted, 1);
   assert.deepEqual(labelCounts(db), one);
   assert.deepEqual(Object.keys(empty), []);
-  // the counter stays at 2 (commits are numbered, never reused), so the first write is not the last one any more
+  // the undo is a commit of its own: the counter reads 3 (commits are numbered, never reused), so the first write is
+  // not the last one any more
+  assert.equal(u.seq, 3);
+  assert.equal(listTrips(db).commits, 3);
   assert.throws(() => undoLast(db, a.undo), /Only the last write/);
+  assert.equal(add(db, '2026-09-20:DL:1018:FLL').seq, 4);
 });
 
 test('undo of the only flight leaves no trip, Decision or reference behind', { skip: !have && 'no demo' }, async () => {
@@ -132,7 +136,7 @@ test('undo of the only flight leaves no trip, Decision or reference behind', { s
   undoLast(db, a.undo);
   const left = labelCounts(db);
   assert.deepEqual(Object.keys(left), ['Meta']);   // only the commit counter: commits are numbered, never reused
-  assert.equal(listTrips(db).trips.length, 0);
+  assert.deepEqual(listTrips(db), { trips: [], commits: 2 });   // the add and its undo: two commits, nothing left
 });
 
 test('the summary says whose delay it was, cites the DOT source, and never says anything is owed', { skip: !have && 'no demo' }, async () => {

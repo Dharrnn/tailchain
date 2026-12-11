@@ -241,13 +241,16 @@ export function precedentLines(groups, city = (c) => c, advisoryWord = () => 'FA
 }
 
 // ---- codeshare: tailchain/graph.py marketed_note, ported -----------------------------------------------------------
+const shortName = (name) => String(name ?? '').replace(/\s+(Inc\.?|Co\.?|Corp\.?)$/, '');
 export function marketedNote(carrier, flight, row) {
-  const name = String(row.marketing_name ?? '').replace(/\s+(Inc\.?|Co\.?|Corp\.?)$/, '');
   const c = String(carrier).toUpperCase();
+  const name = shortName(row.marketing_name);
   const sold = name ? `${name} (${c})` : c;
   const op = row.operating;
+  const opName = shortName(row.operating_name);
+  const by = opName ? `${opName} (${op.slice(0, 2)})` : op.slice(0, 2);
   return { flight: `${c}${+flight}`, operated_as: op, leg_id: row.leg_id,
-    text: `${c}${+flight} is sold by ${sold} and operated by ${op.slice(0, 2)} as ${op}` };
+    text: `${c}${+flight} is sold by ${sold} and operated by ${by} as ${op}` };
 }
 
 // ---- "What this means for you" (never says anything is owed) -------------------------------------------------------

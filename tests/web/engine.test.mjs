@@ -87,7 +87,7 @@ test('the graph card, "Decided before" and the ticket number, live on Relate WAS
   const r = await resolveFlight('AA5376', '2026-09-21', q, Object.keys(table.carrier));
   assert.equal(r.kind, 'one');
   assert.equal(r.leg_id, '2026-09-21:OH:5376:DCA');
-  assert.equal(r.marketed.text, 'AA5376 is sold by American Airlines (AA) and operated by OH as OH5376');
+  assert.equal(r.marketed.text, 'AA5376 is sold by American Airlines (AA) and operated by PSA Airlines (OH) as OH5376');
   const c = await gather(r.leg_id, q, table);
   const ctx = await gatherContext(c, q);
   assert.deepEqual([...new Set(ctx.rows.map((x) => x.rel))].sort(), ['ARRIVES_IN', 'DEPARTS_IN', 'FLOWN_BY', 'FROM', 'TO', 'WAITED_DURING']);

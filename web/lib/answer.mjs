@@ -1,6 +1,6 @@
 // The page's words for an answer (spec 09 §3.3-§3.9): headline, cause badge, the advisory clause, the BTS line,
 // the subject and meta lines, the plane's-day strip and the Back panel's columns. Pure: no DOM, testable in Node.
-import { mins } from './decision.mjs';
+import { mins, tailBreakKind } from './decision.mjs';
 
 const CITY_LIST = 'ORD Chicago;MDW Chicago;DEN Denver;DFW Dallas-Fort Worth;DAL Dallas;ATL Atlanta;LAX Los Angeles;SEA Seattle;CLT Charlotte;PHX Phoenix;LAS Las Vegas;SFO San Francisco;BOS Boston;MCO Orlando;DCA Washington;IAD Washington Dulles;BWI Baltimore;LGA New York LaGuardia;JFK New York JFK;EWR Newark;MSP Minneapolis;DTW Detroit;SLC Salt Lake City;IAH Houston;HOU Houston Hobby;PHL Philadelphia;BNA Nashville;SAN San Diego;MIA Miami;AUS Austin;PDX Portland;FLL Fort Lauderdale;TPA Tampa;STL St. Louis;SMF Sacramento;RDU Raleigh;MCI Kansas City;HNL Honolulu;CMH Columbus;IND Indianapolis;SNA Santa Ana;SJC San Jose;PIT Pittsburgh;CLE Cleveland;MSY New Orleans;SAT San Antonio;CVG Cincinnati;OAK Oakland;MKE Milwaukee;BUR Burbank;JAX Jacksonville;OMA Omaha;BOI Boise;ABQ Albuquerque;MEM Memphis;SJU San Juan;CHS Charleston;SDF Louisville;OKC Oklahoma City;RNO Reno;PBI West Palm Beach;BUF Buffalo;RSW Fort Myers;BDL Hartford;ANC Anchorage;ORF Norfolk;RIC Richmond;GRR Grand Rapids;SAV Savannah;TUS Tucson;TUL Tulsa;ELP El Paso;TYS Knoxville;PVD Providence;DSM Des Moines;PWM Portland, Maine;MSN Madison;LIT Little Rock;ALB Albany;SYR Syracuse;ROC Rochester;GSO Greensboro;GSP Greenville;CAE Columbia;MYR Myrtle Beach;HPN White Plains;LEX Lexington;ICT Wichita;DAY Dayton;CAK Akron;LGB Long Beach;GUM Guam;DLH Duluth;BHM Birmingham';
 export const CITY = Object.fromEntries(CITY_LIST.split(';').map((e) => [e.slice(0, 3), e.slice(4)]));
@@ -49,6 +49,19 @@ export function btsText(leg) {
   const xs = BTS_LABELS.map(([k, lab], i) => [leg[k] ?? 0, lab, i]).filter(([v]) => v > 0)
     .sort((a, b) => b[0] - a[0] || a[2] - b[2]);
   return xs.length ? xs.map(([v, lab]) => `${lab} ${v} min`).join(', ') : 'no cause minutes';
+}
+
+// A root's own minutes against its late minutes, in BTS's cause names: "392 of its 409 late minutes are carrier-coded
+// (the rest: air traffic 17 min)". Null when the root is cancelled, diverted or has none of that cause's minutes.
+const CAUSE_FIELD = { carrier: ['carrier_min', 'carrier'], NAS: ['nas_min', 'NAS'], weather: ['weather_min', 'weather'],
+  security: ['security_min', 'security'] };
+export function rootMinutesText(leg, cause) {
+  const f = CAUSE_FIELD[cause];
+  const n = leg?.arr_delay, own = f ? leg[f[0]] : null;
+  if (!f || leg.cancelled || n == null || own == null || own <= 0 || own > n) return null;
+  const rest = btsText({ ...leg, [f[0]]: 0 });
+  return `${own === n ? `all ${n} of its late minutes are` : `${own} of its ${n} late minutes are`} ${f[1]}-coded`
+    + (rest === 'no cause minutes' ? '' : ` (the rest: ${rest})`);
 }
 
 // The root's cause in words.
@@ -105,7 +118,13 @@ export function words(d, res, W, ctx = {}) {
       out.sub = `The inbound ${fl(inb)}'s delay was absorbed on the ground before this flight, so it did not carry this one.`;
     } else if (d.end === 'tail_break' && ctx.tailPrev) {
       const p = ctx.tailPrev;
-      out.sub = `This plane's previous flight in the data, ${fl(p)} ${W.city(p.origin)} to ${W.city(p.dest)}, does not connect to ${W.city(anchor.origin)} (an aircraft swap or a conflicting tail record), so the trace ends there.`;
+      const kind = tailBreakKind(p, anchor);
+      const prevName = `This plane's previous flight in the data, ${fl(p)} ${W.city(p.origin)} to ${W.city(p.dest)}`;
+      out.sub = kind === 'overlap'
+        ? `${prevName}, is scheduled to land at ${W.city(anchor.origin)} at ${W.zulu(p.sched_arr_utc)}, after this flight's ${W.zulu(anchor.sched_dep_utc)} departure (an aircraft swap or overlapping schedule records), so the trace ends there.`
+        : kind === 'stale'
+          ? `${prevName}, is scheduled to land at ${W.city(anchor.origin)} more than 24 h before this flight leaves (outside the 24 h window in which legs are linked), so the trace ends there.`
+          : `${prevName}, does not connect to ${W.city(anchor.origin)} (an aircraft swap or a conflicting tail record), so the trace ends there.`;
     } else {
       out.sub = 'No earlier flight of this aircraft is in the data.';
     }
