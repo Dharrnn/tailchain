@@ -21,7 +21,7 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000/web/`. Deep links: `?flight=DL1018&date=2026-09-20`,
 `?flight=AA5376&date=2026-09-21` (a codeshare ticket number, resolved by `MARKETED_BY`),
-`?leg=2026-09-21:OH:5376:DCA`, `&graph=1` (opens the graph), `#hood` (Under the hood). No build step, no
+`?leg=2026-09-21:OH:5376:DCA`, `&graph=1` (opens the graph), `#trips` (Your trips), `#hood` (Under the hood). No build step, no
 npm at run time, no COOP/COEP headers needed.
 
 ## Files
@@ -41,7 +41,48 @@ npm at run time, no COOP/COEP headers needed.
 | `queries/context.cypher` | the graph card's relationships, one row per relationship of each shown leg |
 | `lib/cypher.mjs` | the read-only box's guard and the PROFILE helpers (`08` §7) |
 | `export/precompute_first.mjs` | writes `data/first.json`, the first paint's rows |
+| `lib/opfs-store.mjs` | keeping a store in browser storage (OPFS): the store's name, the completion marker, read-only sharing, the `write()` guard, what the page says when the graph is not kept |
+| `trips.mjs`, `trips.css` | Your trips: "Add to my trips" under an answer, the list with each flight's verdict, Undo, the claim file, "Clear all my data" |
+| `trips-worker.js` | the private store `opfs://tailchain-trips` (in memory without OPFS), one message at a time |
+| `lib/tripstore.mjs` | the private store's operations, each write one transaction: add, undo, list, export (`03` §6) |
+| `lib/claim.mjs` | one flight's subgraph as the claim JSON (with its Cypher), and the printable summary built from it |
+| `forward.mjs`, `next.css` | "What happens next?" under an answer: the plane's next flights, the connections it made impossible at the hub, links to the map tools (`09` §3.5-§3.6) |
+| `lib/next.mjs` | the carry rule forward from the root, the bank sums and the cards' words |
+| `map.mjs` | Under the hood's blast radius and event replay, drawn as SVG (`09` §6.6) |
+| `lib/model.mjs` | the replay's point-in-time rule and knock-on, the Albers projection, the blast tallies in the CLI's order, the greedy labels |
+| `lib/usmap.mjs` | a coarse hand-traced outline of the contiguous US and the Great Lakes, drawn faint behind the maps; no external data |
 | `vendor/relate-wasm/` | `@relate/relate-wasm` 1.6.0, vendored |
+
+## Where the graph lives
+
+The first visit downloads `data/demo.json.gz` and loads it in memory in phases. Once the whole graph is in,
+a build worker (`worker.js` again) writes it to `opfs://tailchain-demo-<loader>-<12 hex of the demo version>`
+from the same downloaded bytes, in one transaction, then writes `(:Meta {key: 'demo', complete: true})` in its own.
+A return visit, or a second tab, opens that store read-only and downloads nothing. A store with no marker, or
+another version, is rebuilt, and older versions are deleted. If the browser refuses the store (full, a private
+window, no OPFS), the tab keeps the graph in memory and the load line says so.
+
+Measured with Playwright 1.65 and headless Chromium 1255 on 127.0.0.1, with a fresh profile, on 2026-12-11:
+
+| Visit | The story's day live | Whole graph live | Download |
+|---|---|---|---|
+| First | 2.7-3.1 s | 19.7-21.4 s, then kept about 17.5 s later | 5.4 MB |
+| Return, or a second tab | 3.8-4.7 s | 3.8-4.7 s | none |
+
+## Your trips and the claim file
+
+"Add to my trips" writes, in one transaction, the flight's `LegRef` into a `Trip` and its
+`Decision {id: 'why:<leg>@me'}`. The Decision is `ABOUT`, `ROOTED_AT` and `CHAIN {hops}` to every leg the walk
+read, with BTS's minutes, and `CITES` the FAA programs at the root. Every write bumps the
+`Meta {key: 'commits'}` counter. The store `opfs://tailchain-trips` is created by the first flight you add.
+Undo takes back the last write whole, and "Clear all my data" deletes the store's folder.
+
+"Download the claim" saves `claim-<flight>-<date>.json`: that flight's subgraph (14 nodes and 15 relationships
+for OH5376 on 21 Sep), its counts, and a `cypher` field that rebuilds it with
+`relate query --database claim.rl < claim-<flight>-<date>.cypher`. "Printable summary" saves the same graph as
+an HTML page: the verdict, the chain with BTS minutes, the FAA program, the SHA-256 of each query, and the
+US DOT commitment. The page says whose delay it was, never that anything is owed. No request carries a trip:
+the trips worker fetches only the static query files and the WASM.
 
 ## What an answer reads
 
@@ -51,6 +92,21 @@ answer's legs are loaded. The Decision node and the "Decided before" line run `d
 `precedents.cypher`; Decisions load last, so on a first visit they show precomputed rows or wait for the
 whole graph. A typed number that no airline operates that day is looked up as a ticket number
 (`flight_lookup_marketed.cypher`).
+
+## What happens next, and the maps
+
+"What happens next?" starts from the answer's root (the asked flight when there is none). `forward.cypher`
+walks `NEXT_ON_TAIL` forward up to 6 flights; each later flight gets the delay minus the slack in its turn
+(`carry` of `tailchain/counterfactual.py`), from the moment the root left, and the walk stops at the first
+turn that brings it under 15 min. `bank.cypher` counts, for the root and each later flight, the bank departures
+due out before it landed plus 30 min. For OH5376 the card reads "35 departures it could not connect to at
+Washington and Philadelphia": 12 and 21 at Washington, 2 of 3 at Philadelphia (a fourth bank, 0 of 24, is left
+out). The third bank's flight landed 6 min early; the rule counts it anyway, as `bank_exposure.cypher` does.
+
+The blast radius runs `queries/blast_radius.cypher`, the CLI's statement, once the whole graph is loaded. For
+PHL, 21 Sep 14:00-18:00Z and 300 km it prints the CLI's line: 20 airports, 85 departures cancelled, and 72 legs
+reached 1 to 4 hops later. The event replay runs `replay.cypher` for one day and recomputes the knock-on in the
+page at each slider time. The maps use no tiles and no CDN.
 
 ## Rebuild the first paint after the data changes
 
@@ -69,5 +125,11 @@ node --test tests/web/*.test.mjs
 `decision.test.mjs` pins the exact sentences of `05` §8 and the `13` §2 fixture cases.
 `context.test.mjs` pins the graph card's model and layout, "Decided before", the codeshare sentence,
 "What this means for you" and `tail_break`.
+`trips.test.mjs` writes OH5376 into a private in-memory store with `fetch` disabled. It requires the claim's
+14 nodes and 15 relationships, rebuilds the store from the claim's Cypher, and checks Undo and the summary's
+wording. `opfs-store.test.mjs` pins the store name, the completion marker, the `write()` guard and the messages.
+`next.test.mjs` and `model.test.mjs` pin the carry rule, the bank card, the replay rule, the projection, the
+blast tallies and the labels on recorded rows (`tests/web/fixtures/next_rows.json`). `connected.test.mjs` loads
+`demo.json.gz` into Relate WASM and requires the hero's 35 and the CLI's blast line.
 `engine.test.mjs` loads `demo.json.gz` into Relate WASM in Node and requires the CLI's recorded
 `--json` answers (`tests/web/fixtures/cli_why.json`) field for field.

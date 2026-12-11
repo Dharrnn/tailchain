@@ -283,7 +283,7 @@ export function reacher(demo, rows) {
     day: group(rows.map((r) => [r[1], r[0]])), tail: group(rows.map((r) => [r[4], r[0]])), tailOf: new Map(rows.map((r) => [r[0], r[4]])),
     flight: group(rows.map((r) => [r[0].slice(0, r[0].lastIndexOf(':')), r[0]])),
     marketed: group(arr(demo.marketed).map(([leg, c, f]) => [`${leg.slice(0, 10)}:${c}:${f}`, leg])),
-    lands: new Map(arr(demo.arrives_in).map(([leg, bank]) => [leg, bank])), deps: group(arr(demo.departs_in).map(([bank, leg]) => [bank, leg])),
+    lands: new Map(arr(demo.arrives_in).map(([leg, bank]) => [leg, bank])), deps: group(arr(demo.departs_in).map(([leg, bank]) => [bank, leg])),   // departs_in rows are [leg, bank]
   });
   const ONE = (p) => [p.id];
   const NONE = () => [];

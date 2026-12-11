@@ -1,0 +1,168 @@
+/* "What happens next?" (web/forward.mjs) and the two map tools in Under the hood (web/map.mjs). V1 tokens from first.css. */
+
+/* ---- What happens next? ---- */
+.next { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.nx-head h2 { font-size: 26px; font-weight: 650; letter-spacing: -0.02em; text-wrap: balance; }
+.nx-head p { color: var(--ink-2); margin-top: 6px; max-width: 72ch; text-wrap: pretty; }
+.nx-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.ncard {
+  font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-height: 92px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm); padding: 14px 16px;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 120ms var(--ease-out);
+}
+.ncard:hover { border-color: var(--rule-strong); }
+.ncard:active { transform: scale(0.97); }
+.ncard .nt { font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+.ncard .nn { font-size: 18px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.25; text-wrap: balance; }
+.ncard .nn.wait { color: var(--ink-3); font-weight: 500; font-size: 15px; }
+.ncard[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.ncard[aria-pressed="true"] .nt { color: #d4d4d8; }
+.nx-panel { margin-top: 14px; }
+.nx-panel .nx-wait, .nx-none { color: var(--ink-2); margin-top: 10px; }
+.nx-cols { grid-auto-columns: minmax(212px, 1fr); }
+.nx-cols .col .fig { font-variant-numeric: tabular-nums; }
+.nx-cols .col.nx-carried { border-color: var(--rb, var(--rule-strong)); }
+.nx-cols .col.nx-carried .fig { color: var(--rc, var(--ink)); }
+.nx-cols .col.nx-stop { background: var(--wash); box-shadow: none; }
+.nx-cols .col.nx-unreached { background: var(--wash); box-shadow: none; color: var(--ink-2); }
+.nx-cols .col .fig.nx-zero { color: var(--ink-3); }
+.nx-cols .col .nx-what { font-size: 13.5px; }
+.nx-cols .col .nx-bank { margin-top: auto; }
+.nx-cols .col .nx-what + .nx-bank, .nx-cols .col .tx + .nx-bank { margin-top: auto; }
+.nx-src { color: var(--ink-3); font: 12px var(--mono); display: block; margin-top: 6px; }
+.nx-total { margin-top: 14px; font-size: 18px; }
+.nx-deps { list-style: none; margin: 4px 0 0; padding: 8px 0 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; }
+.nx-deps li { font: 12px var(--mono); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-deps li.more { grid-column: 1 / -1; color: var(--ink-3); font-family: var(--sans); }
+.nx-links .col { gap: 10px; }
+.nx-links .col .tx { flex: 1; }
+.nx-links .btn { display: inline-flex; align-items: center; text-decoration: none; height: 38px; padding: 0 14px; font-size: 14px; }
+
+/* the forward day chart */
+.nxchart { margin: 16px 0 0; }
+.nxchart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.nxchart figcaption { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+.nxchart .lane { font: 11px var(--mono); fill: var(--ink-3); }
+.nxchart .tick { stroke: var(--rule); stroke-width: 1; }
+.nxchart .tl { font: 11px var(--mono); fill: var(--ink-3); }
+.nxchart .sch { fill: none; stroke: var(--rule-strong); stroke-width: 1.2; }
+.nxchart .flw { fill: var(--wash); stroke: var(--rule-strong); stroke-width: 1; }
+.nxchart .slip { stroke: var(--rule-strong); stroke-dasharray: 2 3; }
+.nxchart .nm { font: 10.5px var(--mono); fill: var(--ink-2); }
+.nxchart .seed .flw { fill: var(--rc, var(--ink-2)); stroke: none; }
+.nxchart .carried .flw { fill: var(--rw, var(--wash)); stroke: var(--rc, var(--ink-2)); stroke-width: 1.4; }
+.nxchart .yours .sch { stroke: var(--ink); stroke-width: 1.8; }
+.nxchart .you { font: 600 11px var(--sans); fill: var(--ink); }
+.nxchart .now { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; }
+.nxchart .nowt { font: 11px var(--mono); fill: var(--ink-2); }
+.nxchart.outside { --rc: var(--outside); --rw: var(--outside-wash); }
+.nxchart.airline { --rc: var(--airline); --rw: var(--airline-wash); }
+.nxchart.unknown { --rc: var(--ink-2); --rw: var(--wash); }
+
+/* ---- the map tools (Under the hood) ---- */
+.mp-ctl { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin-top: 18px; }
+.mp-f { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ink-2); }
+.mp-f select, .mp-f input[type="time"] {
+  height: 38px; border: 1px solid var(--rule-strong); border-radius: var(--radius-sm); background: var(--surface);
+  color: var(--ink); font: 14px var(--sans); padding: 0 10px;
+}
+.mp-f select:hover, .mp-f input[type="time"]:hover { border-color: #a1a1aa; }
+.mp-f.mp-wide select { width: min(340px, 82vw); }
+.mp-f output { font: 600 12.5px var(--mono); color: var(--ink); margin-left: 4px; }
+.mp-range input, .mp-time input { width: 220px; height: 38px; accent-color: var(--accent); }
+.mp-time input { width: min(420px, 82vw); }
+.mp-chk { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); height: 38px; }
+.mp-ctl .btn { height: 38px; min-width: 84px; }
+.mp-status { font: 12.5px var(--mono); color: var(--ink-3); margin-top: 12px; min-height: 1.4em; }
+.mp-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 18px; margin-top: 12px; align-items: start; }
+.mp-map { position: relative; margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+.mp-map svg, .mp-inset svg { display: block; width: 100%; height: auto; }
+.mp-map.busy svg { opacity: 0.55; transition: opacity 160ms var(--ease-out); }
+.mp-clock { position: absolute; top: 12px; left: 16px; margin: 0; font: 13px var(--mono); color: var(--ink-2); background: rgba(255,255,255,0.85); padding: 4px 8px; border-radius: var(--radius-sm); border: 1px solid var(--rule); }
+.mp-clock b { font-size: 17px; color: var(--ink); font-weight: 600; }
+.mp-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.mp-inset { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); }
+.mp-inset figcaption { font-size: 12.5px; color: var(--ink-2); padding: 8px 12px 10px; border-top: 1px solid var(--rule); }
+.mp-stats { display: flex; flex-direction: column; gap: 10px; }
+.mp-big { display: flex; align-items: baseline; gap: 10px; }
+.mp-big b { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.mp-big span { font-size: 14px; color: var(--ink-2); line-height: 1.3; }
+.mp-hops { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.mp-hops caption { text-align: left; font-size: 12.5px; color: var(--ink-3); padding-bottom: 4px; }
+.mp-hops th { text-align: left; font-weight: 500; color: var(--ink-2); padding: 3px 0; width: 64px; }
+.mp-hops td { padding: 3px 8px 3px 0; font-family: var(--mono); font-size: 12.5px; }
+.mp-hops td:nth-child(2) { width: 36px; text-align: right; }
+.mp-bar { display: block; height: 8px; border-radius: 4px; background: var(--ink-2); opacity: 0.5; }
+.mp-cli { font: 12px var(--mono); color: var(--ink-2); background: var(--bg); border: 1px solid var(--rule); border-radius: var(--radius-sm); padding: 8px 10px; overflow-wrap: anywhere; }
+.mp-cli span { font-family: var(--sans); color: var(--ink-3); display: block; font-size: 12px; margin-bottom: 2px; }
+.mp-cmd code { font: 11.5px var(--mono); color: var(--ink-3); overflow-wrap: anywhere; }
+.mp-det summary { font-size: 13.5px; color: var(--ink-2); cursor: pointer; }
+.mp-det ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); max-height: 260px; overflow: auto; }
+.mp-det .mono { font-family: var(--mono); font-size: 12px; }
+.mp-det .tablewrap { max-height: 320px; overflow: auto; margin-top: 8px; }
+.mp-more, .mp-quiet, .mp-hint { font-size: 13px; color: var(--ink-3); }
+.mp-sum { font-size: 14px; color: var(--ink-2); }
+.mp-h3 { font-size: 14px; font-weight: 600; margin-top: 4px; }
+.mp-chains { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.mp-chain { text-align: left; font: 12.5px var(--mono); justify-content: flex-start; white-space: normal; line-height: 1.35; }
+.mp-cap { font-size: 13.5px; color: var(--ink-2); margin-top: 10px; max-width: 110ch; }
+.mp-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13px; color: var(--ink-2); }
+.mp-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.mp-legend .mk { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #fff; box-shadow: 0 0 0 1px var(--rule-strong); }
+.mp-legend .mk.outside { background: var(--outside); } .mp-legend .mk.airline { background: var(--airline); }
+.mp-legend .ln { width: 22px; height: 0; border-top: 2px solid var(--ink-2); opacity: 0.6; }
+.mp-legend .ln.cx { border-top: 2px dashed var(--airline); opacity: 1; }
+.mp-legend .ln.late { border-top-color: var(--outside); opacity: 1; }
+.mp-legend .ln.src { border-top: 1px solid var(--ink-3); }
+.mp-legend .rg { width: 14px; height: 14px; border-radius: 50%; border: 1.5px dashed var(--ink-2); }
+
+/* SVG marks */
+.mp-sea { fill: #f6f7f9; }
+.mp-land { fill: #efefec; stroke: #c9c9cf; stroke-width: 0.8; stroke-linejoin: round; }
+.mp-lake { fill: #f6f7f9; stroke: #d4d4d8; stroke-width: 0.5; }
+.mp-map .mp-land { fill: #f1f1ee; }
+.mp-grat { fill: none; stroke: #e4e4e7; stroke-width: 0.6; stroke-dasharray: 2 4; }
+.mp-ap { fill: #a1a1aa; }
+.mp-ap.in { fill: var(--ink-2); }
+.mp-ring { fill: rgba(17,17,19,0.035); stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.mp-arc { fill: none; stroke: var(--ink); stroke-width: 1.15; stroke-linecap: round; }
+.mp-dest { fill: var(--surface); stroke: var(--ink); stroke-width: 1.2; }
+.mp-cx { stroke: #fff; stroke-width: 1.2; fill-opacity: 0.88; }
+.mp-cx.outside { fill: var(--outside); } .mp-cx.airline { fill: var(--airline); } .mp-cx.unknown { fill: var(--unknown); }
+.mp-centre { fill: var(--ink); stroke: #fff; stroke-width: 1.5; }
+.mp-lbl { font: 600 11px var(--mono); fill: var(--ink); paint-order: stroke; stroke: rgba(255,255,255,0.92); stroke-width: 3px; stroke-linejoin: round; }
+.mp-lbl.quiet { font-weight: 500; fill: var(--ink-2); }
+.mp-leader { stroke: var(--ink-3); stroke-width: 0.8; }
+.mp-scale path { fill: none; stroke: var(--ink-2); stroke-width: 1; }
+.mp-scale text { font: 10.5px var(--mono); fill: var(--ink-2); }
+.mp-faint { fill: none; stroke: #a1a1aa; stroke-width: 0.35; opacity: 0.35; }
+.mp-src { fill: none; stroke: var(--ink-3); stroke-width: 0.7; opacity: 0.55; }
+.mp-knock { fill: none; stroke-width: 1.1; stroke-opacity: 0.62; stroke-linecap: round; }
+.mp-knock.cx { stroke: var(--airline); stroke-dasharray: 4 3; }
+.mp-knock.late { stroke: var(--outside); }
+.mp-ripple { fill: rgba(185,28,28,0.08); stroke: var(--airline); stroke-width: 0.8; stroke-opacity: 0.6; }
+.mp-kap { fill: var(--ink); stroke: #fff; stroke-width: 1; }
+
+@media (max-width: 1100px) { .mp-grid { grid-template-columns: 1fr; } .mp-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+@media (max-width: 900px) { .nx-cards { grid-template-columns: 1fr; } .ncard { min-height: 0; } }
+@media (max-width: 700px) {
+  .next { margin-top: 28px; padding-top: 20px; }
+  .nx-head h2 { font-size: 22px; }
+  .nx-panel { padding: 18px 16px; }
+  .nxchart { overflow-x: auto; }
+  .nxchart svg { min-width: 640px; }
+  .mp-side { display: flex; align-items: stretch; }
+  .mp-map { border-radius: var(--radius-md); }
+  .mp-clock { top: 8px; left: 8px; font-size: 11.5px; }
+  .mp-clock b { font-size: 14px; }
+}
+@media (max-width: 520px) { .mp-ctl { flex-direction: column; align-items: stretch; } .mp-range input, .mp-time input, .mp-f.mp-wide select { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .ncard:active { transform: none; } }
+.nxchart .fold path { stroke: var(--rule-strong); stroke-width: 1.2; fill: none; }
+.nxchart .fold text { font: 10.5px var(--mono); fill: var(--ink-3); }
+/* the forward columns: the seed and the flights it reached wide, the ones it never reached narrow */
+@media (min-width: 701px) {
+  .nx-cols[style*="--tpl"] { grid-auto-flow: row; grid-template-columns: var(--tpl); }
+}
+.nx-cols .col .fig small { display: block; margin: 2px 0 0; }

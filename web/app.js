@@ -28,6 +28,7 @@ function startWorker() {
     }
     if (m.type === 'progress') onProgress(m);
     else if (m.type === 'ready') onReady(m);
+    else if (m.type === 'kept') onKept(m);   // [opfs] whether the graph is kept in browser storage for the next visit
     else if (m.type === 'dead' || m.type === 'loadfailed') onFailed(m.message);
   };
   worker.onerror = (e) => onFailed(`Worker failed to start: ${e.message || 'the module did not load'}`);
@@ -51,7 +52,7 @@ const q = (name, params) => {
 };
 
 // ---- status: the Relate pill and the load line -----------------------------------------------------------------------
-const store = { core: false, full: false, failed: null, legs: 0, meta: null };
+const store = { core: false, full: false, failed: null, legs: 0, meta: null, mode: 'memory' };
 function pill(state, long, short) {
   const b = $('#livebadge');
   b.classList.toggle('live', state === 'live');
@@ -80,10 +81,14 @@ function onReady(m) {
   tc.marks = m.marks;
   if (FIRST && m.meta && FIRST.demo_version !== m.meta.version) FIRST = null;
   const secs = (m.ms / 1000).toFixed(1);
+  store.mode = m.store;   // [opfs]
   if (m.full) {
     tc.fullMs = Math.round(performance.now() - tc.t0);
+    tc.storeReused = Boolean(m.reused);   // [opfs]
     pill('live', 'Live: Relate 1.6.0 in this tab', 'Live: Relate 1.6.0');
-    loadline(`<span class="lmono">Live in ${secs} s: ${m.legs.toLocaleString('en-US')} legs and everything linked to them, loaded into Relate 1.6.0 WASM in this tab (in memory).</span>`, 100, true);
+    loadline(`<span class="lmono">${m.reused   // [opfs] a return visit opened the stored graph read-only
+      ? `Live in ${secs} s: ${m.legs.toLocaleString('en-US')} legs and everything linked to them, opened read-only from this browser’s storage (kept from your first visit; nothing downloaded).`
+      : `Live in ${secs} s: ${m.legs.toLocaleString('en-US')} legs and everything linked to them, loaded into Relate 1.6.0 WASM in this tab (in memory).`}</span>`, 100, true);
     onFullGraph();
   } else {
     pill('live', 'Relate 1.6.0 live in this tab: the story’s day now, the other days next', 'Relate 1.6.0 live');
@@ -93,6 +98,22 @@ function onReady(m) {
   if (m.phase === 'hero') onCore();
   document.dispatchEvent(new CustomEvent('tc-ready', { detail: m }));
 }
+// [opfs] the build worker's outcome: kept for the next visit, or why not (08 §5 "Persistence outcomes")
+function onKept(m) {
+  if (store.failed || !store.full) return;
+  const t = $('#loadline .lt');
+  t.querySelector('.kept')?.remove();
+  const span = document.createElement('span');
+  span.className = 'kept';
+  span.textContent = m.kept === null ? ' Keeping it in this browser for your next visit…'
+    : m.kept ? (m.buildMs === 0 ? ' A copy was already kept in this browser for your next visit.' : ` Kept in this browser for your next visit (written in ${(m.ms / 1000).toFixed(1)} s).`) : ` ${m.message}`;
+  t.append(span);
+  tc.kept = m.kept;
+  if (m.kept !== null) $('#cy-mode').textContent = cyMode();
+}
+const cyMode = () => (store.mode === 'opfs'
+  ? 'Stored graph, opened read-only from this browser’s storage: the page refuses write clauses before they reach the engine, and Relate runs it with readOnly.'
+  : `In-memory store (first visit${tc.kept ? '; a copy is kept for your next visit' : ''}): the page refuses write clauses before they reach the engine, and Relate runs it with readOnly.`);
 function onFailed(message) {
   store.failed = message;
   pill('failed', 'The graph did not open here', 'Not live');
@@ -120,7 +141,7 @@ async function onCore() {
     sel.value = dates.includes(cur) ? cur : dates[0];
   }
   $('#cy-run').disabled = false;
-  $('#cy-mode').textContent = 'In-memory store (first visit; not kept): the page refuses write clauses before they reach the engine, and Relate runs it with readOnly.';
+  $('#cy-mode').textContent = cyMode();   // [opfs]
   const queued = queuedLookup;
   queuedLookup = null;
   if (queued) await queued();
@@ -218,6 +239,7 @@ async function openLeg(id, opts = {}) {
   else tc.firstLiveMs ??= Math.round(performance.now() - tc.t0);
   const anchor = c.res.path[0];
   renderAnswer(current, opts);
+  document.dispatchEvent(new CustomEvent('tc-answer', { detail: c }));   // [trips] "Add to my trips" under the answer
   loadContext(c, prev);
   const asked = c.marketed?.flight ?? fl(anchor);   // a ticket number stays the ticket number
   setPressed(asked, id.slice(0, 10));
@@ -609,10 +631,11 @@ async function onFullGraph() {
 
 // ---- routing ---------------------------------------------------------------------------------------------------------
 function route() {
-  const sec = location.hash.startsWith('#hood') ? 'hood' : 'why';
+  const sec = location.hash.startsWith('#hood') ? 'hood' : location.hash.startsWith('#trips') ? 'trips' : 'why';   // [trips]
   document.body.dataset.sec = sec;
   $('#why').hidden = sec !== 'why';
   $('#hood').hidden = sec !== 'hood';
+  $('#trips').hidden = sec !== 'trips';   // [trips]
   document.querySelectorAll('.secnav a').forEach((a) => (a.dataset.sec === sec ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   if (location.hash.length > 5 && sec === 'hood') document.getElementById(location.hash.slice(1))?.scrollIntoView();
   else window.scrollTo(0, 0);
@@ -620,8 +643,16 @@ function route() {
 
 function boot() {
   startWorker();
-  call('open', { dataUrl: 'data/demo.json' }).catch((err) => onFailed(err.message));
+  // [opfs] send the demo version (first.json's) so a return visit can open the stored graph before any download
+  firstLoaded.then(() => call('open', { dataUrl: 'data/demo.json', persist: true, version: FIRST?.demo_version ?? null }))
+    .catch((err) => onFailed(err.message));
   mountHood();
+  import('./trips.mjs').then((t) => t.mountTrips({ q: liveQ, current: () => current }))   // [trips] the private store, in its own worker
+    .catch((err) => { $('#tt').textContent = `Your trips did not load (${err.message}).`; });
+  import('./forward.mjs').then((f) => f.mountNext({ q, words: () => W, table: () => TABLE, current: () => current }))   // [next] What happens next?
+    .catch((err) => console.warn('What happens next? did not load', err));
+  import('./map.mjs').then((m) => m.mountMaps({ q, store: () => store, openLeg: (id) => { location.hash = '#why'; openLeg(id, { focus: true }); } }))   // [maps]
+    .catch((err) => { $('#hood-blast').textContent = `The map tools did not load (${err.message}).`; });
   route();
   window.addEventListener('hashchange', route);
   $('#lookup').addEventListener('submit', (e) => { e.preventDefault(); lookup($('#flight').value, $('#date').value, { focus: true }); });

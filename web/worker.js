@@ -5,15 +5,22 @@
 import init, { RelateDb } from './vendor/relate-wasm/relate.js';
 import { isWasmTrap } from './vendor/relate-wasm/trap.js';
 
-const LIBS = ['./lib/engine.mjs', './lib/cypher.mjs'];
-let engine, cypher;
+const LIBS = ['./lib/engine.mjs', './lib/cypher.mjs', './lib/opfs-store.mjs'];
+let engine, cypher, opfs;
 const libs = Promise.all(LIBS.map((u) => fetch(new URL(u, import.meta.url), { cache: 'no-cache' }).catch(() => {})))
-  .then(() => Promise.all([import('./lib/engine.mjs'), import('./lib/cypher.mjs')]))
-  .then(([e, c]) => { engine = e; cypher = c; });
+  .then(() => Promise.all([import('./lib/engine.mjs'), import('./lib/cypher.mjs'), import('./lib/opfs-store.mjs')]))
+  .then(([e, c, o]) => {
+    engine = e; cypher = c; opfs = o;
+    // [opfs] before any store opens: the write() guard (14 §8) and read-only handles for sharing (08 §5)
+    opfs.guardSyncWrites(self.FileSystemSyncAccessHandle?.prototype);
+    opfs.patchReadOnlyHandles(self.FileSystemFileHandle?.prototype);
+  });
 
 const post = (m) => self.postMessage(m);
 const state = { db: null, plan: null, reach: null, done: [], full: false, failed: null, dead: null, opened: null,
-  texts: new Map(), loaded: 0, total: 0, t0: 0 };
+  texts: new Map(), loaded: 0, total: 0, t0: 0,
+  // [opfs] where the graph lives: 'memory' (first visit) or 'opfs' (opened read-only from browser storage)
+  mode: 'memory', readOnly: false, info: null, raw: null, kept: null };
 let waiters = [];
 
 // ---- query texts: web/queries/<name>.cypher first, then the shared queries/<name>.cypher ------------------------
@@ -72,10 +79,14 @@ async function fetchDemo(dataUrl) {
       progress(`Downloading the demo graph (75k legs)… ${total ? Math.round((100 * got) / total) + '%' : `${(got / 1e6).toFixed(1)} MB`}`, 'download', 0);
     }
   }
-  let bytes = new Blob(parts);
+  state.raw = new Blob(parts);   // [opfs] kept for the build worker: no second download
+  progress('Reading the demo graph…', 'download', 0);
+  return decodeDemo(state.raw);
+}
+async function decodeDemo(blob) {
+  let bytes = blob;
   const head = new Uint8Array(await bytes.slice(0, 2).arrayBuffer());
   if (head[0] === 0x1f && head[1] === 0x8b) bytes = await new Response(bytes.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
-  progress('Reading the demo graph…', 'download', 0);
   return JSON.parse(await bytes.text());
 }
 
@@ -91,7 +102,7 @@ const pctOf = () => (state.total ? Math.round((100 * state.loaded) / state.total
 function readyMsg(phase) {
   const phases = state.plan.phases.map((p, i) => ({ name: p.name, label: p.label, legs: p.legs.length, done: Boolean(state.done[i]) }));
   post({ type: 'ready', phase, core: Boolean(state.done[0]), full: state.full, phases, loaded: state.loaded,
-    total: state.total, store: 'memory', kept: false, readOnly: false, legs: state.plan.rows.length,
+    total: state.total, store: state.mode, kept: state.kept?.kept ?? false, readOnly: state.readOnly, legs: state.plan.rows.length,
     dates: state.demo?.meta?.dates ?? [], meta: state.demo?.meta ?? null, ms: Math.round(performance.now() - state.t0), marks: state.marks });
 }
 
@@ -171,6 +182,106 @@ async function load(dataUrl) {
   }
 }
 
+// ---- [opfs] the graph kept in browser storage (08 §3, §5) -------------------------------------------------------------
+// One store per loader and demo version, `opfs://tailchain-demo-<STORE_VERSION>-<12 hex>`. A first visit loads in memory
+// (phased, above) and, once the whole graph is in, a build worker writes the store from the same downloaded bytes and
+// writes the completion marker last; a return visit (or another tab) opens it read-only and is live at once.
+const LOAD_WAIT_MS = 90000;   // a tab that finds the store locked by another tab's build waits, then shares it
+async function openFromStorage(version) {
+  const t0 = performance.now();
+  state.t0 = t0;
+  if (!opfs.opfsAvailable()) return false;
+  const key = engine.storeKey({ version });
+  const name = opfs.demoStoreName(key);
+  if (!(await opfs.storeExists(name))) return false;
+  progress('Opening the graph kept in this browser from your last visit (no download)…', 'stored', 0, true);
+  let db;
+  try {
+    db = await opfs.openOpfs(RelateDb, name, true, 1000);
+  } catch (err) {
+    if (!opfs.isLocked(err)) { await opfs.removeStore(name); return false; }   // damaged: delete it, build it again once
+    progress('Another TailChain tab is writing the graph into this browser\'s storage; this tab waits and then shares it…', 'stored', 0, true);
+    try { db = await opfs.openOpfs(RelateDb, name, true, LOAD_WAIT_MS); } catch { return false; }
+  }
+  let marker = null;
+  try { marker = opfs.hasDemo(db, key) ? opfs.readMarker(db) : null; } catch { /* an empty or damaged store */ }
+  if (!marker) { try { db.free(); } catch { /* gone */ } return false; }   // half-built or another version: rebuild
+  const dates = [...(marker.dates ?? [])].sort();
+  state.db = db;
+  state.mode = 'opfs';
+  state.readOnly = true;
+  state.full = true;
+  state.done = [true];
+  state.kept = { kept: true, reused: true };
+  state.info = { legs: marker.legs, dates, meta: { version: opfs.demoVersionOf(marker.version), dates }, store: name };
+  const ms = Math.round(performance.now() - t0);
+  state.marks = { opened: ms };
+  post({ type: 'ready', phase: 'hero', core: true, full: true, reused: true, store: 'opfs', kept: true, readOnly: true,
+    phases: [{ name: 'stored', label: 'every day', legs: marker.legs, done: true }], loaded: marker.legs, total: marker.legs,
+    legs: marker.legs, dates, meta: state.info.meta, ms, marks: state.marks });
+  wake();
+  return true;
+}
+
+// After the whole graph is live in memory: write it to OPFS in a build worker (this tab keeps answering meanwhile).
+async function persist() {
+  const key = engine.storeKey(state.demo.meta ?? {});
+  const t0 = performance.now();
+  const done = (kept, message, extra = {}) => {
+    state.kept = { kept, message: message ?? null };
+    post({ type: 'kept', kept, message: message ?? null, ms: Math.round(performance.now() - t0), ...extra });
+  };
+  if (!opfs.opfsAvailable()) return done(false, opfs.keptMessage('no-opfs'));
+  if (typeof Worker === 'undefined') return done(false, 'This browser cannot start a second worker to keep the graph, so it stays in memory in this tab and is not kept for the next visit.');
+  const name = opfs.demoStoreName(key);
+  // already kept under the downloaded demo's own key (a first.json of another version sent the wrong key): no rebuild
+  if (await opfs.storeExists(name)) {
+    try {
+      const db = await opfs.openOpfs(RelateDb, name, true, 0);
+      const ok = opfs.hasDemo(db, key);
+      db.free();
+      if (ok) return done(true, null, { store: name, buildMs: 0 });
+    } catch { /* locked or damaged: build it */ }
+  }
+  post({ type: 'kept', kept: null, message: null });
+  const b = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+  const r = await new Promise((resolve) => {
+    b.onmessage = (ev) => { if (ev.data?.type === 'built' || ev.data?.type === 'buildfailed') resolve(ev.data); };
+    b.onerror = (e) => resolve({ type: 'buildfailed', message: opfs.keptMessage(new Error(e.message || 'the build worker did not start')) });
+    b.postMessage({ type: 'build', blob: state.raw, key, name });
+  });
+  b.terminate();   // releases its handles even after a trap
+  if (r.type === 'built') {
+    state.raw = null;
+    opfs.pruneDemoStores(name).catch(() => {});
+    return done(true, null, { store: name, buildMs: r.ms });
+  }
+  if (!r.locked) await opfs.removeStore(name);   // a half-written store is never left behind
+  return done(false, r.message);
+}
+
+// The build worker (this same file, started by persist): one-shot load into a writable OPFS store, marker last.
+async function build(m) {
+  const t0 = performance.now();
+  let db = null;
+  try {
+    await libs;
+    await init({ module_or_path: new URL('./vendor/relate-wasm/relate_bg.wasm', import.meta.url) });
+    db = await opfs.openOpfs(RelateDb, m.name, false, 3000);
+    db.reset();                                    // drop a half-built or older copy
+    const demo = await decodeDemo(m.blob);
+    if (engine.storeKey(demo.meta ?? {}) !== m.key) throw new Error('the downloaded graph changed version while it was being kept');
+    engine.loadDemo(db, demo);                     // one transaction, then the marker in its own transaction
+    if (!opfs.hasDemo(db, m.key)) throw new Error('the completion marker did not read back');
+    db.free();
+    db = null;
+    post({ type: 'built', ms: Math.round(performance.now() - t0) });
+  } catch (err) {
+    try { db?.free(); } catch { /* trapped */ }
+    post({ type: 'buildfailed', locked: opfs?.isLocked(err) ?? false, message: opfs ? opfs.keptMessage(err) : String(err?.message ?? err) });
+  }
+}
+
 // ---- messages ------------------------------------------------------------------------------------------------------
 function fail(err) {
   if (isWasmTrap(err) || /recursive use of an object/.test(err?.message ?? '')) {
@@ -190,7 +301,11 @@ const handlers = {
     if (!state.opened) {
       state.opened = (async () => {
         await init({ module_or_path: new URL('./vendor/relate-wasm/relate_bg.wasm', import.meta.url) });
-        load(m.dataUrl ?? 'data/demo.json').catch((err) => {
+        // [opfs] a return visit (or a second tab) opens the stored graph read-only: no download
+        if (m.persist && m.version && (await openFromStorage(m.version))) return;
+        load(m.dataUrl ?? 'data/demo.json').then(() => {
+          if (m.persist) persist().catch((err) => post({ type: 'kept', kept: false, message: opfs.keptMessage(err) }));
+        }).catch((err) => {
           const message = fail(err);
           state.failed ??= message;
           for (const w of waiters) w.reject(new Error(state.failed));
@@ -204,6 +319,7 @@ const handlers = {
       const tick = () => (state.done[0] ? resolve() : state.failed ? reject(new Error(state.failed)) : setTimeout(tick, 30));
       tick();
     });
+    if (state.info) return { mode: state.mode, readOnly: state.readOnly, reused: true, ...state.info, ready: true };
     return { mode: 'memory', readOnly: false, legs: state.plan.rows.length, dates: state.demo.meta?.dates ?? [], meta: state.demo.meta, ready: true };
   },
   async query(m) {
@@ -252,6 +368,7 @@ self.onmessage = async (ev) => {
 };
 
 async function onMessage(m) {
+  if (m.type === 'build') return build(m);   // [opfs] this worker is a build worker
   try {
     await libs;
   } catch (err) {

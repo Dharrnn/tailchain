@@ -7,6 +7,8 @@
 <meta name="description" content="41% of US flight-delay minutes have one official reason: the plane arrived late. TailChain follows the plane back through a Relate graph, running in your browser, to the flight where the delay started, and says whether it was the airline.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111113'/%3E%3Ccircle cx='9' cy='20' r='3.2' fill='%23b45309'/%3E%3Ccircle cx='23' cy='12' r='3.2' fill='%23fff'/%3E%3Cpath d='M11.5 18.3 20.5 13.7' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="first.css?v=7">
+<link rel="stylesheet" href="trips.css?v=1"><!-- [trips] Your trips and the claim file -->
+<link rel="stylesheet" href="next.css?v=5"><!-- [next] What happens next? and the map tools -->
 </head>
 <body data-sec="why">
 <a class="skip" href="#why">Skip to the content</a>
@@ -17,6 +19,7 @@
   </a>
   <nav class="secnav" aria-label="Sections">
     <a href="#why" data-sec="why" aria-current="page">Why was it late?</a>
+    <a href="#trips" data-sec="trips">Your trips</a><!-- [trips] -->
     <a href="#hood" data-sec="hood">Under the hood</a>
   </nav>
   <div id="livebadge" class="livebadge" role="status" aria-live="polite" title="Precomputed answers while Relate 1.6.0 loads the graph into this tab">
@@ -97,6 +100,16 @@
   </section>
 
   <section class="dir" id="dir" hidden aria-labelledby="dir-h"></section>
+
+  <!-- [next] What happens next? (forward.mjs): the plane's later flights and the hub connections they made impossible -->
+  <section class="next" id="next" hidden aria-labelledby="next-h"></section>
+</section>
+
+<!-- [trips] Your trips (11 §3): a private Relate store in this tab, filled by trips.mjs -->
+<section id="trips" class="sec trips" aria-labelledby="trips-h" hidden>
+  <h1 id="trips-h">Your trips</h1>
+  <p class="seclede">Your own graph: a second Relate store in this tab’s browser storage, created when you add a flight. Nothing you add leaves this tab. The public graph holds US flights of 19-23 Sept 2026; Relate cannot query across two stores, so this page joins yours to it by leg id.</p>
+  <div class="tt" id="tt"><p class="tt-empty">No trips yet: your graph is created when you add a flight.</p></div>
 </section>
 
 <section id="hood" class="sec hood" aria-labelledby="hood-h" hidden>
@@ -121,12 +134,15 @@
     <details class="plan" id="cy-plan-wrap" hidden><summary>The PROFILE plan</summary><pre class="code" id="cy-plan"></pre></details>
     <div id="cy-result"></div>
   </div>
+  <!-- [maps] Blast radius and event replay (map.mjs) -->
+  <div class="hblock mp" id="hood-blast"></div>
+  <div class="hblock mp" id="hood-replay"></div>
 </section>
 </main>
 
 <footer class="hfoot">
   <div class="fin">
-    <span id="data-badge" role="note" title="Leg dates are local departure dates: the 23rd holds one Guam leg, UA200 GUM-HNL, that leaves on the 22nd UTC">Real data: BTS On-Time, demo bundle 2026-09-19..23; fetched 2026-12-09</span>
+    <span id="data-badge" role="note" title="Leg dates are local departure dates: the 23rd holds one Guam leg, UA200 GUM-HNL, that leaves on the 22nd UTC">Real data: BTS On-Time, demo bundle 2026-09-19..23; fetched 2026-12-11</span>
     <p>Relate 1.6.0 WASM (Apache-2.0). Runs the same Cypher files as the Python CLI. No server, no keys.</p>
     <p class="fn" id="fn1">1 Official record: BTS On-Time Performance, every reported US flight, September 2026. 40.9% of the delay minutes BTS attributes to a cause (3.70 M of 9.05 M) are coded “late-arriving aircraft”. A root is TailChain’s inference from BTS’s own minutes and the scheduled rotation; “BTS agrees” is a consistency check with the airlines’ codes, not a confirmation. FAA programs are associations by a published rule: in force while a plane waited, never named as the cause.</p>
   </div>
@@ -144,7 +160,9 @@
 
 <script type="module">
 // A static server sends no Cache-Control, so a browser may reuse older modules: revalidate them, then import.
-const files = ['worker.js', 'lib/engine.mjs', 'app.js', 'graph.mjs', 'ctxgraph.mjs', 'lib/decision.mjs', 'lib/answer.mjs', 'lib/cypher.mjs', 'lib/gather.mjs', 'lib/context.mjs'];
+const files = ['worker.js', 'lib/engine.mjs', 'app.js', 'graph.mjs', 'ctxgraph.mjs', 'lib/decision.mjs', 'lib/answer.mjs', 'lib/cypher.mjs', 'lib/gather.mjs', 'lib/context.mjs',
+  'lib/opfs-store.mjs', 'trips.mjs', 'trips-worker.js', 'lib/tripstore.mjs', 'lib/claim.mjs',   // [opfs] [trips]
+  'forward.mjs', 'map.mjs', 'lib/next.mjs', 'lib/model.mjs', 'lib/usmap.mjs'];   // [next] [maps]
 await Promise.all(files.map((f) => fetch(f, { cache: 'no-cache' }).catch(() => {})));
 await import('./app.js');
 </script>

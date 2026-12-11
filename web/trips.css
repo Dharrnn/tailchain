@@ -1,0 +1,43 @@
+/* Your trips (11 §3) and "Add to my trips" under an answer, on the V1 tokens of first.css. */
+.trips h1 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.025em; }
+.trips .seclede { color: var(--ink-2); font-size: 17px; margin-top: 10px; max-width: 70ch; }
+.tt { max-width: 64rem; margin-top: 24px; }
+.tt code { font-size: 12.5px; overflow-wrap: anywhere; }
+.tt-status { font-size: 15px; color: var(--ink-2); }
+.tt-status:empty, .tt-claim:empty { display: none; }
+.tt-meta { font-size: 14px; color: var(--ink-2); margin-top: 6px; }
+.tt-note { font-size: 14px; color: var(--ink-2); max-width: 80ch; margin-top: 6px; }
+.tt-empty { color: var(--ink-2); margin-top: 12px; max-width: 70ch; }
+.tt-ok { margin-top: 14px; padding: 10px 14px; background: var(--ok-wash); border: 1px solid var(--ok-border); border-radius: var(--radius-sm); font-size: 14.5px; }
+.tt-trip { margin-top: 20px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 16px 18px; }
+.tt-trip h2 { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+.tt-legs { list-style: none; margin: 8px 0 0; padding: 0; }
+.tt-legs > li { padding: 14px 0; border-top: 1px solid var(--rule); }
+.tt-legs > li:first-child { border-top: 0; }
+.tt-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.tt-head b { font-size: 16px; font-weight: 600; }
+.tt-v { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--rule); background: var(--wash); }
+.tt-v .sd { width: 8px; height: 8px; border-radius: 50%; background: var(--unknown); }
+.tt-v.outside { color: var(--outside); background: var(--outside-wash); border-color: var(--outside-border); }
+.tt-v.outside .sd { background: var(--outside); }
+.tt-v.airline { color: var(--airline); background: var(--airline-wash); border-color: var(--airline-border); }
+.tt-v.airline .sd { background: var(--airline); }
+.tt-v.ok { color: var(--ok); background: var(--ok-wash); border-color: var(--ok-border); }
+.tt-v.ok .sd { background: var(--ok); }
+.tt-why { font-size: 14.5px; color: var(--ink-2); margin-top: 6px; max-width: 80ch; }
+.tt-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; font-size: 14.5px; }
+.tt-claim { font-size: 13.5px; color: var(--ink-2); margin-top: 10px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--rule); border-radius: var(--radius-sm); max-width: 80ch; }
+.tt-hash { font-size: 11.5px; }
+.tt-clear { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 14.5px; }
+
+/* under the answer */
+.answer .addtrip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; }
+.answer .addtrip-st { font-size: 14px; color: var(--ink-2); flex: 1 1 18rem; min-width: 0; }
+.answer .addtrip-st code { font-size: 12.5px; overflow-wrap: anywhere; }
+.answer .addtrip-st .linkish, .tt-ok .linkish { font: inherit; min-height: 24px; padding: 0 2px; color: var(--ink); }
+
+@media (max-width: 700px) {
+  .tt-trip { padding: 14px 14px; }
+  .tt-acts .btn { flex: 1 1 auto; }
+  .answer .addtrip .btn { width: 100%; }
+}
