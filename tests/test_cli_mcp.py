@@ -86,7 +86,7 @@ class McpTests(unittest.TestCase):
         self.assertEqual(out[0]["result"]["protocolVersion"], "2025-03-26")
         self.assertEqual(out[0]["result"]["serverInfo"], {"name": "tailchain", "version": "0.1.0"})
         tools = out[1]["result"]["tools"]
-        self.assertEqual([t["name"] for t in tools], ["why_late", "blast_radius", "flight_lookup", "at_risk",
+        self.assertEqual([t["name"] for t in tools], ["why_late", "blast_radius", "flight_lookup",
                                                       "origins_at", "worst_root", "precedents"])
         self.assertTrue(all(t["annotations"] == {"readOnlyHint": True} for t in tools))
         self.assertTrue(all("outputSchema" not in t for t in tools))  # below 2025-06-18
@@ -142,11 +142,12 @@ class McpTests(unittest.TestCase):
         self.assertEqual(out[1]["error"]["message"], "unknown tool record_decision: it writes, so it is listed only "
                                                      "when the server runs with --memory DIR")
 
-    def test_at_risk_unavailable(self):
-        out, _ = mcp_session([init(), call(2, "at_risk", {"at": "2026-09-21T12:00:00Z"})])
-        r = out[1]["result"]
-        self.assertTrue(r["isError"])
-        self.assertIn("not included in this rebuild", r["content"][0]["text"])
+    def test_at_risk_not_offered(self):
+        # no trained model in this rebuild, so the tool is not listed and calling it is a protocol error
+        out, _ = mcp_session([init(), {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+                              call(3, "at_risk", {"at": "2026-09-21T12:00:00Z"})])
+        self.assertNotIn("at_risk", [t["name"] for t in out[1]["result"]["tools"]])
+        self.assertIn("error", out[2])
 
     def test_origins_blast_flight_lookup(self):
         out, _ = mcp_session([
@@ -179,7 +180,7 @@ class McpTests(unittest.TestCase):
                                   call(4, "record_decision", {"leg_id": "2026-09-21:OH:5376:DCA"}),
                                   call(5, "precedents", {"leg_id": "2026-09-21:OH:5376:DCA"})], "--memory", mem)
             self.assertEqual(out[1]["result"]["tools"][-1]["name"], "record_decision")
-            self.assertEqual(len(out[1]["result"]["tools"]), 8)
+            self.assertEqual(len(out[1]["result"]["tools"]), 7)
             a, b = (json.loads(out[i]["result"]["content"][0]["text"]) for i in (2, 3))
             self.assertEqual((a["seq"], b["seq"]), (1, 2))
             self.assertEqual(a["decision_id"], "why:2026-09-21:OH:5376:DCA@agent")

@@ -34,7 +34,7 @@ def _batched(cur, query, rows, **params):
 
 
 def write_store(path: Path, *, legs, airports, links, carriers, marketed, banks=(), departs_in=None,
-                arrives_in=None, faa=None, log=print):
+                arrives_in=None, faa=None, weather=None, log=print):
     """Create a fresh store at `path` (a .rl file) from the parts. Returns label/relationship counts."""
     path = Path(path)
     if path.exists():
@@ -84,6 +84,8 @@ def write_store(path: Path, *, legs, airports, links, carriers, marketed, banks=
                               CREATE (l)-[:{rel}]->(b)""", [[k, v] for k, v in sorted(m.items())])
     if faa:
         write_faa(cur, faa)
+    if weather:
+        write_weather(cur, weather)
     conn.commit()
     counts = store_counts(cur)
     conn.close()
@@ -115,6 +117,19 @@ def write_faa(cur, faa):
                           "CREATE (l)-[:WAITED_DURING {overlap_min: r[2]}]->(x)"),
     ):
         _batched(cur, "UNWIND $rows AS r " + q, faa.get(key) or [])
+
+
+def write_weather(cur, w):
+    """WeatherHour nodes and their links from data/derived/weather_demo.json (02 §5)."""
+    _batched(cur, """UNWIND $rows AS r CREATE (:WeatherHour {id: r.id, airport: r.airport,
+        hour_utc: localdatetime(r.hour_utc), obs: r.obs, vis_sm: r.vis_sm, ceiling_ft: r.ceiling_ft,
+        wind_kt: r.wind_kt, gust_kt: r.gust_kt, wx: r.wx, flight_cat: r.flight_cat})""", w["weather"])
+    for key, q in (
+        ("has_weather", "MATCH (a:Airport {iata: r[0]}) MATCH (h:WeatherHour {id: r[1]}) CREATE (a)-[:HAS_WEATHER]->(h)"),
+        ("dep_weather", "MATCH (l:Leg {id: r[0]}) MATCH (h:WeatherHour {id: r[1]}) CREATE (l)-[:DEP_WEATHER]->(h)"),
+        ("arr_weather", "MATCH (l:Leg {id: r[0]}) MATCH (h:WeatherHour {id: r[1]}) CREATE (l)-[:ARR_WEATHER]->(h)"),
+    ):
+        _batched(cur, "UNWIND $rows AS r " + q, w.get(key) or [])
 
 
 def store_counts(cur):

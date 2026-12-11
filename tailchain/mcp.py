@@ -257,6 +257,9 @@ TOOLS[0]["outputSchema"] = {"type": "object", "required": [
         "leg_id": {"type": "string"}, "found": {"type": "boolean"}, "status": _NULLABLE("string"),
         "reason": _NULLABLE("string"), "path": {"type": "array", "items": {"type": "object"}},
         "evidence": {"type": "object"}, "store": _NULLABLE("string")}}
+# This rebuild has no trained at-risk model (the original's gbm5_g2ap, 12-evaluation.md), so the tool is not listed:
+# an agent must never be offered a tool whose description promises a model that is not here.
+TOOLS = [t for t in TOOLS if t["name"] != "at_risk"]
 STRUCTURED = "2025-06-18"  # first revision with structuredContent and outputSchema
 INSTRUCTIONS = ("TailChain answers why a past US flight (BTS On-Time data) was late, and whether it was the airline's own "
                 "delay, by walking the aircraft's earlier legs (NEXT_ON_TAIL). Start with why_late (leg_id, or flight + "
@@ -567,7 +570,7 @@ def _record(db, args):
                       _why, args)
 
 
-HANDLERS = {"why_late": _why, "blast_radius": _blast, "flight_lookup": _lookup, "at_risk": _at_risk,
+HANDLERS = {"why_late": _why, "blast_radius": _blast, "flight_lookup": _lookup,
             "origins_at": _origins, "worst_root": _worst, "precedents": _precedents, "record_decision": _record}
 
 

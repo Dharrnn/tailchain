@@ -72,12 +72,17 @@ def main(out="bundles/demo.rl", computed_at="2026-12-10"):
     parts = month_parts()
     faa_path = Path("data/derived/faa_demo.json")
     faa = json.loads(faa_path.read_text()) if faa_path.exists() else None
+    wx_path = Path("data/derived/weather_demo.json")
     sub = subset(parts, faa=faa)
-    counts = store.write_store(Path(out), carriers=carriers, **sub)
+    sub["weather"] = json.loads(wx_path.read_text()) if wx_path.exists() else None
+    final, out = Path(out), Path(out).with_suffix(".building.rl")   # build aside, then swap in (readers stay unblocked)
+    counts = store.write_store(out, carriers=carriers, **sub)
     print(json.dumps(counts, indent=1))
     from tailchain import decisions
     print(decisions.run(out, computed_at))
     compact(Path(out))
+    import os
+    os.replace(out, final)
     print(f"built {out}")
 
 
