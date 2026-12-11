@@ -85,6 +85,12 @@ fi
 .venv/bin/python -c 'import relate, sys; sys.exit(0 if relate.__version__ == "1.6.0" else 1)' \
   || fail "relate 1.6.0 could not be imported from .venv"
 echo "relate binding imported"
+# The Relate CLI (signed release, hash-checked against vendor/SHA256SUMS) gives Relate's own MCP server and Bolt on the
+# same file (demo/mcp.json) and `relate clone`. Optional for the three checks below; a failed download is only a note.
+if [ ! -x tools/relate ]; then
+  scripts/get-relate-cli.sh >/dev/null 2>&1 || echo "note: Relate CLI not installed (run scripts/get-relate-cli.sh); the checks below do not need it"
+fi
+[ -x tools/relate ] && echo "relate CLI: $(RELATE_TELEMETRY=off tools/relate --version 2>/dev/null | head -1) (tools/relate)"
 
 echo "== 3/3 the judge's three checks (committed demo bundle, no month stores)"
 RC=0

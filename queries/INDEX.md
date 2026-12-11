@@ -37,6 +37,7 @@
 | `queries/features_path.cypher` | `$id`, `$max_hops` | Upstream path of one anchor leg, with the fields needed to decide what was known at t (features.known_at): same walk as why_late.cypher (reverse from the anchor, up to $max_hops). |
 | `queries/feeder_contagion.cypher` | `$carrier`, `$date`, `$hub` | Regional-feeder contagion into a marketing carrier's banks: at hub $hub on $date, each $carrier bank that a feeder operated by another carrier (a regional sold as $carrier, via MARKETED_BY) reached >=… |
 | `queries/flight_lookup.cypher` | `$carrier`, `$date`, `$flight` | Carrier + flight number + date to Leg ids (one flight number can have several origins). |
+| `queries/flight_lookup_marketed.cypher` | `$carrier`, `$date`, `$flight` | Marketing (codeshare) carrier + flight number + date to Leg ids: the number on the ticket for a leg another carrier operates (via MARKETED_BY {flight}). |
 | `queries/live_baseline.cypher` | `$day`, `$late` | Exploratory, not pre-registered: the trivial baseline for the live alerts (tailchain.live.baseline). |
 | `queries/live_changed.cypher` | `$c`, `$late`, `$s` | Knock-on triage seeds of a live replay: legs updated in commits ($c, $s] (l.seq is stamped by tailchain replay) that are now cancelled, or late by $late minutes or more on their latest known time (arr… |
 | `queries/live_status.cypher` | none | Live replay heartbeat: the one (:Replay) node the writer (tailchain replay) updates in every commit. |
@@ -53,6 +54,7 @@
 | `queries/slice_airports.cypher` | none | Every airport with its coordinates, for building a day store (graph.build_day_store). |
 | `queries/slice_legs.cypher` | `$hi`, `$lo` | Legs dated in [$lo, $hi] (YYYY-MM-DD), every property, for building a day store (graph.build_day_store). |
 | `queries/slice_links.cypher` | `$hi`, `$lo` | NEXT_ON_TAIL links whose both legs fall in [$lo, $hi], for building a day store (graph.build_day_store). |
+| `queries/tail_previous.cypher` | `$id` | The latest leg on the anchor's tail scheduled before it, linked or not (used to say why a trace ended with no_link). |
 | `queries/store_dates.cypher` | none | First and last leg date in the store, for the coverage guard (graph.require_date): a date outside this range answers "store X covers A..B; no data for D" instead of an empty result. |
 | `queries/swap_candidates.cypher` | `$leg_id` | Same-model tail-swap candidates for a late leg: aircraft of the same FAA make and model (Aircraft-OF_MODEL-> AircraftModel) flown by the same operating carrier that were on the ground at the leg's ori… |
 | `queries/weather_coded_vfr.cypher` | `$date` | Weather-coded legs that flew in VFR at both ends: legs dated $date with BTS weather delay >= 15 min whose scheduled departure hour at the origin and arrival hour at the destination were both VFR (IEM … |

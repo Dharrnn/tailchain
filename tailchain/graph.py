@@ -355,8 +355,24 @@ def lookup(db, carrier, flight, date):
     return run(db, "flight_lookup", {"carrier": carrier.upper(), "flight": str(int(flight)), "date": date})
 
 
-def resolve_leg(db, arg, date=None, verb="why"):
-    """A leg id, a flight + date, or a bare number + date -> one leg id (raises SystemExit / Ambiguous)."""
+def lookup_marketed(db, carrier, flight, date):
+    """Legs sold as carrier+flight (codeshare: the number on the ticket) rather than operated under it."""
+    return run(db, "flight_lookup_marketed", {"carrier": carrier.upper(), "flight": int(flight), "date": date})
+
+
+def marketed_note(carrier, flight, row):
+    """What to tell the traveller when a marketed number resolved to another carrier's leg."""
+    name = re.sub(r"\s+(Inc\.?|Co\.?|Corp\.?)$", "", row.get("marketing_name") or "")
+    sold = f"{name} ({carrier.upper()})" if name else carrier.upper()
+    op = row["operating"]
+    return {"flight": f"{carrier.upper()}{int(flight)}", "operated_as": op, "leg_id": row["leg_id"],
+            "text": f"{carrier.upper()}{int(flight)} is sold by {sold} and operated by {op[:2]} as {op}; "
+                    f"answering for {row['leg_id']}"}
+
+
+def resolve_leg(db, arg, date=None, verb="why", marketed=None):
+    """A leg id, a flight + date, or a bare number + date -> one leg id (raises SystemExit / Ambiguous).
+    If marketed is a dict and the flight resolved as a codeshare number, it is filled with marketed_note()."""
     arg = arg.strip()
     if LEG_RE.match(arg):
         return arg
@@ -366,6 +382,10 @@ def resolve_leg(db, arg, date=None, verb="why"):
             raise SystemExit(f"{verb}: {arg} is a flight number; add --date YYYY-MM-DD (its scheduled local departure "
                              f"date), e.g. {verb} {arg} --date 2026-09-20, or pass a leg id")
         rows = lookup(db, m.group(1), m.group(2), date)
+        if not rows:
+            rows = lookup_marketed(db, m.group(1), m.group(2), date)
+            if len(rows) == 1 and marketed is not None:
+                marketed.update(marketed_note(m.group(1), m.group(2), rows[0]))
         if not rows:
             require_date(db, date)
             raise SystemExit(f"{verb}: no leg {m.group(1).upper()}{int(m.group(2))} on {date} in this store")

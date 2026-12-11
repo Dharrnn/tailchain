@@ -1,0 +1,78 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #fafaf9; font-family: "Inter", sans-serif; color: #111113; overflow: hidden; }
+    #root .mono { font-family: "JetBrains Mono", monospace; }
+    #w-world { position: absolute; left: 0; top: 0; width: 2420px; height: 1080px; transform-origin: 0 0; }
+    .card { position: absolute; top: 330px; width: 440px; height: 400px; background: #fff; border: 2px solid #e4e4e7; border-radius: 14px; padding: 26px 32px; box-shadow: 0 16px 40px rgba(17,17,19,.08); }
+    .card .f { font-size: 24px; color: #71717a; }
+    .card .r { font-size: 48px; font-weight: 700; letter-spacing: -0.02em; margin-top: 6px; }
+    .card .c { font-size: 26px; color: #52525b; margin-top: 2px; }
+    .card .d { font-size: 104px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; margin-top: 8px; display: inline-block; transform-origin: 0 60%; }
+    .card .d small { font-size: 30px; color: #52525b; font-weight: 500; letter-spacing: 0; }
+    .card .b { font-size: 26px; color: #52525b; margin-top: 4px; }
+    .card .b em { font-style: normal; padding: 0 6px; border-radius: 4px; }
+    .card .a { font-size: 24px; color: #047857; font-weight: 700; margin-top: 6px; letter-spacing: 0.02em; }
+    #w-c0 { left: 0; } #w-c1 { left: 660px; } #w-c2 { left: 1320px; } #w-c3 { left: 1980px; border: 4px solid #111113; }
+    .tag { position: absolute; top: 272px; font-size: 30px; font-weight: 700; }
+    #w-t3 { left: 1980px; } #w-t0 { left: 0; color: #b45309; }
+    .conn { position: absolute; top: 452px; width: 220px; text-align: center; }
+    .conn .turn { font-size: 25px; color: #52525b; }
+    .conn svg { display: block; margin: 8px auto 8px; overflow: visible; }
+    .conn .abs { font-size: 25px; color: #71717a; }
+    .conn .on { font-size: 40px; font-weight: 700; color: #b45309; letter-spacing: -0.02em; line-height: 1.1; margin-top: 4px; }
+    .conn .on small { display: block; font-size: 23px; font-weight: 600; letter-spacing: 0; }
+    #w-k0 { left: 440px; } #w-k1 { left: 1100px; } #w-k2 { left: 1760px; }
+    #w-verdict { position: absolute; left: 192px; top: 112px; font-size: 128px; font-weight: 700; color: #b45309; letter-spacing: -0.04em; white-space: nowrap; }
+    #w-verdict span { display: inline-block; margin-right: 0.22em; }
+    #w-note { position: absolute; left: 192px; top: 770px; font-size: 28px; color: #71717a; }
+  </style>
+  <div id="root" data-composition-id="walk" data-width="1920" data-height="1080">
+    <div id="w-stage" class="clip" data-start="0" data-duration="19.2">
+      <div id="w-world">
+        <div id="w-t0" class="tag">it started here</div>
+        <div id="w-t3" class="tag">your flight</div>
+        <div id="w-c0" class="card"><div class="f mono">OH5626 · 21 Sep · 2:02 pm</div><div class="r">RDU → DCA</div><div class="c">Raleigh to Washington</div><div class="d">+202 <small>min</small></div><div class="b">BTS: <em>air traffic (NAS) 202</em></div><div class="a">BTS AGREES</div></div>
+        <div id="w-c1" class="card"><div class="f mono">OH5501 · 21 Sep · 4:24 pm</div><div class="r">DCA → ALB</div><div class="c">Washington to Albany</div><div class="d">+193 <small>min</small></div><div class="b">BTS: late aircraft 183, NAS 10</div><div class="a">BTS AGREES</div></div>
+        <div id="w-c2" class="card"><div class="f mono">OH5501 · 21 Sep · 6:26 pm</div><div class="r">ALB → DCA</div><div class="c">Albany to Washington</div><div class="d">+168 <small>min</small></div><div class="b">BTS: late aircraft 168</div><div class="a">BTS AGREES</div></div>
+        <div id="w-c3" class="card"><div class="f mono">OH5376 · 21 Sep · 8:58 pm</div><div class="r">DCA → GRR</div><div class="c">Washington to Grand Rapids</div><div class="d">+140 <small>min</small></div><div class="b">BTS: <em>late aircraft 140</em></div><div class="a">BTS AGREES</div></div>
+        <div id="w-k0" class="conn"><div class="turn">56 min turn</div><svg width="180" height="20" viewBox="0 0 180 20"><path d="M4 10H164" stroke="#b45309" stroke-width="6"/><path d="M160 1L178 10L160 19z" fill="#b45309"/></svg><div class="abs">16 absorbed</div><div class="on">+186<small>passed on</small></div></div>
+        <div id="w-k1" class="conn"><div class="turn">31 min turn</div><svg width="180" height="20" viewBox="0 0 180 20"><path d="M4 10H164" stroke="#b45309" stroke-width="6"/><path d="M160 1L178 10L160 19z" fill="#b45309"/></svg><div class="abs">none absorbed</div><div class="on">+193<small>passed on</small></div></div>
+        <div id="w-k2" class="conn"><div class="turn">52 min turn</div><svg width="180" height="20" viewBox="0 0 180 20"><path d="M4 10H164" stroke="#b45309" stroke-width="6"/><path d="M160 1L178 10L160 19z" fill="#b45309"/></svg><div class="abs">12 absorbed</div><div class="on">+156<small>passed on</small></div></div>
+      </div>
+      <div id="w-verdict"><span>Not</span><span>the</span><span>airline.</span></div>
+      <div id="w-note">“BTS agrees” is a consistency check with the airlines’ own codes, not proof.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const E = "expo.out", M = "power2.inOut";
+    // camera: screen = world * s + (x, y); centre a world point (cx, cy) at (960, 530)
+    const cam = (cx, s, cy = 530, sy = 530) => ({ x: 960 - cx * s, y: sy - cy * s, scale: s });
+    gsap.set("#w-world", cam(2200, 1.15));
+    gsap.set(["#w-c0", "#w-c1", "#w-c2", "#w-k0", "#w-k1", "#w-k2", "#w-t0"], { opacity: 0 });
+    tl.fromTo("#w-c3", { opacity: 1, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: E }, 0);
+    // "140 minutes late"
+    tl.fromTo("#w-c3 .d", { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: 0.45, ease: E }, 5.15);
+    // "officially, late aircraft"
+    tl.fromTo("#w-c3 .b em", { backgroundColor: "rgba(212,212,216,0)" }, { backgroundColor: "rgba(212,212,216,1)", duration: 0.3 }, 6.95);
+    tl.fromTo("#w-t3", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 7.1);
+    // "TailChain walks the plane back": three hops, one turn each
+    tl.fromTo(["#w-k2", "#w-c2"], { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.12, ease: E }, 9.05);
+    tl.to("#w-world", { ...cam(1640, 1.0), duration: 0.7, ease: M }, 9.0);
+    tl.fromTo(["#w-k1", "#w-c1"], { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.12, ease: E }, 10.05);
+    tl.to("#w-world", { ...cam(980, 1.0), duration: 0.7, ease: M }, 10.0);
+    tl.fromTo(["#w-k0", "#w-c0"], { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.12, ease: E }, 11.15);
+    tl.to("#w-world", { ...cam(330, 1.0), duration: 0.75, ease: M }, 11.1);
+    // "in Raleigh": where it started
+    tl.to("#w-c0", { backgroundColor: "#fffbeb", borderColor: "#b45309", borderWidth: 4, duration: 0.35 }, 13.35);
+    tl.fromTo("#w-t0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 13.4);
+    // "an air-traffic delay of 202 minutes"
+    tl.fromTo("#w-c0 .b em", { backgroundColor: "rgba(253,230,138,0)", color: "#52525b" }, { backgroundColor: "rgba(253,230,138,1)", color: "#92400e", duration: 0.3 }, 14.3);
+    tl.fromTo("#w-c0 .d", { scale: 1.18, color: "#111113" }, { scale: 1, color: "#b45309", duration: 0.45, ease: E }, 15.25);
+    // pull back to the whole plane's day, then the answer
+    tl.to("#w-world", { ...cam(1210, 0.7, 530, 560), duration: 0.9, ease: M }, 15.85);
+    tl.fromTo("#w-verdict span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.08, ease: "power2.out" }, 16.72);
+    tl.fromTo("#w-note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 16.1);
+    window.__timelines["walk"] = tl;
+  </script>
+</template>

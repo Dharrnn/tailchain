@@ -7,5 +7,8 @@
     "check": "npx --yes hyperframes@0.10.34 check",
     "render": "npx --yes hyperframes@0.10.34 render",
     "share": "npx --yes hyperframes@0.10.34 share"
+  },
+  "devDependencies": {
+    "playwright-core": "1.57"
   }
 }

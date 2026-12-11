@@ -1,17 +1,9 @@
 {
   "name": "tailchain",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "TailChain web tests (node --test); the page itself has no build step",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test tests/web/decision.test.mjs tests/web/engine.test.mjs tests/web/rail.test.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "@relate/relate": "^1.6.0",
-    "@relate/relate-wasm": "^1.6.0"
-  }
+  "private": true
 }

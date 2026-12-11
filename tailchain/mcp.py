@@ -168,12 +168,13 @@ TOOLS = [
                     "or cancel code A; not_controllable = NAS, weather or security; untraceable = this data cannot "
                     "tell; not_late = arrived under 15 min late; not_yet_known = as_of is before the leg landed), a one-line "
                     "summary, the root {leg_id, cause, minutes, hops_back} (none when nothing upstream explains it: then end "
-                    "names where the trace stops: no_link, inbound_cancelled, inbound_diverted, inbound_uncoded or "
+                    "names where the trace stops: no_link, tail_break (the tail's previous leg does not connect), inbound_cancelled, inbound_diverted, inbound_uncoded or "
                     "absorbed_by_turn; a leg BTS codes late aircraft >= 15 min is never its own root), the chain from the "
                     "root to the asked leg with "
                     "BTS checks, both root rules (hard bts-codes-v1, soft slack-aware) and whether they agree, "
                     "confidence, needs_judgment, a verify CLI command and an open deep link. Then the full path back "
-                    "along the aircraft's tail with delays, cancel codes and BTS delay-cause minutes.",
+                    "along the aircraft's tail with delays, cancel codes and BTS delay-cause minutes. BTS cancel codes A-D apply only "
+                    "to cancellations; a delay's cause is root.cause_label.",
      "inputSchema": {"type": "object", "properties": {"leg_id": _ID, **_FLIGHT, **_ASOF}, "anyOf": [
          {"required": ["leg_id"]}, {"required": ["flight", "date"]}]}},
     {"name": "blast_radius",
@@ -390,14 +391,20 @@ def _bare_number(db, number, date):
                               f"{number} on {date}: {listed}"})
 
 
-def _leg_of(db, args):
-    """The one leg id a why_late/precedents/record_decision call asks about."""
+def _leg_of(db, args, marketed=None):
+    """The one leg id a why_late/precedents/record_decision call asks about. A codeshare number (AA5376 for the
+    leg OH5376) resolves too; a dict passed as `marketed` is then filled with graph.marketed_note()."""
     if args.get("leg_id"):
         return str(args["leg_id"])
     carrier, number = _split_flight(args)
+    graph.require_date(db, args["date"])
     if carrier is None:
         _bare_number(db, number, args["date"])
     rows = graph.lookup(db, carrier, number, args["date"])
+    if not rows:
+        rows = graph.lookup_marketed(db, carrier, number, args["date"])
+        if len(rows) == 1 and marketed is not None:
+            marketed.update(graph.marketed_note(carrier, number, rows[0]))
     if len(rows) != 1:
         name = f"{carrier}{int(number)}"
         raise ToolError({"found": False, "candidates": [r["leg_id"] for r in rows], "candidates_total": len(rows),
@@ -408,19 +415,42 @@ def _leg_of(db, args):
 
 # ---------------------------------------------------------------- handlers
 
+CAUSE_LABELS = {"carrier": "carrier: the airline's own delay", "NAS": "air traffic (NAS): not the airline's",
+                "weather": "weather: not the airline's", "security": "security: not the airline's",
+                "unknown": "unknown: the data cannot tell"}
+CANCEL_CODE_MEANING = {"A": "A carrier", "B": "B weather", "C": "C NAS", "D": "D security"}
+
+
+def _labelled_root(root):
+    """root plus cause_label (and cancel_code_meaning for a cancellation); existing keys keep their order."""
+    out = dict(root)
+    out["cause_label"] = CAUSE_LABELS.get(root.get("cause"), CAUSE_LABELS["unknown"])
+    if root.get("cancel_code") or root.get("cancelled"):
+        meaning = CANCEL_CODE_MEANING.get(root.get("cancel_code"))
+        if meaning:
+            out["cancel_code_meaning"] = meaning
+    return out
+
+
 def _why(db, args):
     from tailchain import cli
-    leg_id, as_of = _leg_of(db, args), _as_of(args)
+    marketed = {}
+    leg_id, as_of = _leg_of(db, args, marketed), _as_of(args)
+    graph.require_date(db, leg_id[:10])
     ans = cli.why_answer(db, leg_id, as_of=as_of)
     path = ans["path"]
     out = {k: ans[k] for k in ("decision", "summary", "root", "confidence", "verify", "needs_judgment", "end",
                                "chain", "rules", "open", "leg_id", "found", "status", "reason")}
     if ans.get("as_of"):
         out["as_of"] = ans["as_of"]
+    if out["root"]:
+        out["root"] = _labelled_root(out["root"])
     out["path"] = path[:MAX_ROWS]
     out["evidence"] = {"cypher": "queries/why_late.cypher", "pattern": "(l)<-[:NEXT_ON_TAIL*1..6]-(u)",
                        "anchor": leg_id, "path_leg_ids": [h["leg_id"] for h in path],
                        "rows_truncated": len(path) > MAX_ROWS}
+    if marketed:
+        out["marketed_as"] = {k: marketed[k] for k in ("flight", "operated_as", "leg_id")}
     return out
 
 
@@ -441,11 +471,19 @@ def _blast(db, args):
 
 def _lookup(db, args):
     carrier, number = _split_flight(args)
+    graph.require_date(db, args["date"])
     if carrier is None:
         rows = [r for _, _, r in _under_every_carrier(db, number, args["date"])]
     else:
         rows = graph.lookup(db, carrier, number, args["date"])
-    return {"legs": rows[:MAX_ROWS], "legs_total": len(rows), "evidence": {"cypher": "queries/flight_lookup.cypher"}}
+    out = {"legs": rows[:MAX_ROWS], "legs_total": len(rows), "evidence": {"cypher": "queries/flight_lookup.cypher"}}
+    if carrier and not rows:
+        rows = graph.lookup_marketed(db, carrier, number, args["date"])
+        out = {"legs": rows[:MAX_ROWS], "legs_total": len(rows),
+               "evidence": {"cypher": "queries/flight_lookup_marketed.cypher"}}
+        if rows:
+            out["marketed_as"] = {"flight": f"{carrier}{int(number)}", "operated_as": sorted({r["operating"] for r in rows})}
+    return out
 
 
 def _at_risk(db, args):
@@ -621,8 +659,12 @@ def handle(msg, db=None):
                 payload, is_error = fn(target, args), False
             except ToolError as e:
                 payload, is_error = e.payload, True
+            except graph.NoCoverage as e:  # a date outside the store: the CLI's coverage error, in-band
+                payload, is_error = {"error": str(e)}, True
             if isinstance(payload, dict):
                 payload["store"] = getattr(target, "tailchain_store", None) or getattr(target, "path", None)
+                if "marketed_as" in payload:  # appended after store, so the existing keys keep their order
+                    payload["marketed_as"] = payload.pop("marketed_as")
         except Exception as e:  # tool-level failure (timeout, bad input): report in-band, keep serving
             payload, is_error = {"error": f"{type(e).__name__}: {e}"}, True
         text = json.dumps(payload, default=str)

@@ -1,0 +1,13 @@
+# HyperFrames working state, caches and catalog downloads (re-made by the CLI)
+.hyperframes/
+.media/
+node_modules/
+# render outputs and snapshots; only the final film is kept
+renders/
+snapshots/
+*.mp4
+!tailchain-demo.mp4
+# captured page footage: re-made by `node capture/capture.mjs` (see REVIEW.md)
+assets/capture/
+# raw TTS takes before loudness normalisation
+assets/voice/raw/

@@ -1,0 +1,8 @@
+decision: not_controllable (confidence high)
+summary: OH5376 DCA→GRR arrived +140 min late; it started 3 flights back (8 h 51 min earlier, scheduled) on OH5626 RDU→DCA: an air-traffic (NAS) delay of 202 min, so it was not the airline's own delay (BTS: NAS).
+root: 2026-09-21:OH:5626:RDU (NAS 202 min, 3 hops back)
+  OH5376 DCA→GRR 2026-09-21 +140 min (BTS agrees)
+  ← N613NN OH5501 ALB→DCA 2026-09-21 +168 late, 12 absorbed by turn, +156 passed on (BTS agrees)
+  ← N613NN OH5501 DCA→ALB 2026-09-21 +193 late, +193 passed on (BTS agrees)
+  ← N613NN OH5626 RDU→DCA 2026-09-21 +202 late, 16 absorbed by turn, +186 passed on (BTS agrees) [root: NAS delay at RDU]
+verify: .venv/bin/python -m tailchain.cli why 2026-09-21:OH:5376:DCA --json

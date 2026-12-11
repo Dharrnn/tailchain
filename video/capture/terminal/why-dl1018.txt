@@ -1,0 +1,7 @@
+decision: controllable (confidence high)
+summary: DL1018 FLL→RDU arrived +377 min late; it started 2 flights back (7 h 53 min earlier, scheduled) on DL1279 TPA→RDU: a carrier (airline) delay of 392 min, so it was the airline's own delay.
+root: 2026-09-20:DL:1279:TPA (carrier 392 min, 2 hops back)
+  DL1018 FLL→RDU 2026-09-20 +377 min (BTS agrees)
+  ← N314NB DL1038 RDU→FLL 2026-09-20 +400 late, +400 passed on (BTS agrees)
+  ← N314NB DL1279 TPA→RDU 2026-09-20 +409 late, +409 passed on (BTS agrees) [root: carrier delay at TPA]
+verify: .venv/bin/python -m tailchain.cli why 2026-09-20:DL:1018:FLL --json

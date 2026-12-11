@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #fafaf9; font-family: "Inter", sans-serif; color: #111113; overflow: hidden; }
+    #a-term { position: absolute; left: 152px; top: 70px; width: 1616px; height: 826px; background: #111113; border-radius: 16px; box-shadow: 0 24px 60px rgba(17,17,19,.22); overflow: hidden; font-family: "JetBrains Mono", monospace; color: #e4e4e7; }
+    #a-bar { height: 62px; border-bottom: 1px solid #2a2a2e; display: flex; align-items: center; padding: 0 24px; gap: 10px; font-size: 24px; color: #a1a1aa; }
+    #a-bar i { width: 14px; height: 14px; border-radius: 50%; background: #3f3f46; display: block; }
+    #a-bar .t { margin-left: 16px; }
+    #a-bar .real { margin-left: auto; color: #a1a1aa; }
+    #a-body { padding: 26px 48px 0; font-size: 26px; line-height: 1.5; }
+    #a-body p { margin: 0; white-space: pre-wrap; }
+    .q { color: #a1a1aa; }
+    .tool { color: #ffffff; font-weight: 700; margin-top: 18px !important; }
+    .tool span { color: #a1a1aa; font-weight: 400; }
+    .res { color: #a1a1aa; padding-left: 34px; }
+    .ans { color: #ffffff; font-weight: 700; margin-top: 22px !important; }
+    .ln { color: #e4e4e7; margin-top: 6px !important; }
+    .nc { color: #f59e0b; }
+    mark { background: transparent; color: inherit; padding: 0 4px; border-radius: 4px; }
+    #a-foot { position: absolute; left: 48px; right: 48px; bottom: 22px; font-size: 22px; color: #a1a1aa; }
+  </style>
+  <div id="root" data-composition-id="agent" data-width="1920" data-height="1080">
+    <div id="a-stage" class="clip" data-start="0" data-duration="16.2">
+      <div id="a-term">
+        <div id="a-bar"><i></i><i></i><i></i><span class="t">claude -p · MCP: tailchain mcp --store bundles/demo.rl</span><span id="a-real" class="real">real Claude run, unedited</span></div>
+        <div id="a-body">
+          <p id="a-l1" class="q">&gt; Was that the airline's own delay? And has TailChain decided similar cases before at the airport where it started?</p>
+          <p id="a-l2" class="tool">● why_late <span>{"flight": "OH5376", "date": "2026-09-21"}</span></p>
+          <p id="a-l3" class="res">⎿ "decision": "not_controllable", "root": {"leg_id": "2026-09-21:OH:5626:RDU", "cause": "NAS", "minutes": 202, "hops_back": 3}</p>
+          <p id="a-l4" class="tool">● precedents <span>{"leg_id": "2026-09-21:OH:5376:DCA"}</span></p>
+          <p id="a-l5" class="res">⎿ "by": "root_airport", "key": "RDU", "total": 126, "verdicts": {"controllable": 43, "not_controllable": 83}</p>
+          <p id="a-l6" class="ans">No. TailChain finds that the delay was not the airline's own, and it rates its confidence as high.</p>
+          <p id="a-l7" class="ln">TailChain has already decided <mark id="a-m126">126</mark> other legs rooted at RDU:</p>
+          <p id="a-l8" class="ln">- Same cause: <mark id="a-m74">74</mark> were "NAS at RDU", and all 74 were <span class="nc">not_controllable</span>.</p>
+          <p id="a-l9" class="ln">- Same FAA program: Your decision cites FAA advisory 20260921-136, which overlaps your chain by 87 minutes. TailChain has <mark id="a-m17">17</mark> decisions citing it, all <span class="nc">not_controllable</span>.</p>
+        </div>
+        <div id="a-foot">demo/agent-runs/oh5376.md · Real run of Claude Code (claude -p, model Sonnet) against tailchain mcp --store bundles/demo.rl, unedited: 4 turns</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const E = "expo.out";
+    const show = (sel, t) => tl.fromTo(sel, { opacity: 0, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, t);
+    tl.fromTo("#a-term", { y: 40, opacity: 1 }, { y: 0, opacity: 1, duration: 0.45, ease: E }, 0);
+    show("#a-l1", 0.35);
+    tl.fromTo("#a-real", { color: "#a1a1aa" }, { color: "#ffffff", duration: 0.3 }, 3.85);
+    show("#a-l2", 5.45); show("#a-l3", 5.8);
+    show("#a-l4", 6.4); show("#a-l5", 6.75);
+    show("#a-l6", 7.8);
+    show("#a-l7", 9.2);
+    tl.fromTo("#a-m126", { backgroundColor: "rgba(255,255,255,0)", color: "#e4e4e7" }, { backgroundColor: "rgba(255,255,255,1)", color: "#111113", duration: 0.2 }, 9.4);
+    show("#a-l8", 12.5);
+    tl.fromTo("#a-m74", { backgroundColor: "rgba(253,230,138,0)", color: "#e4e4e7" }, { backgroundColor: "rgba(253,230,138,1)", color: "#111113", duration: 0.2 }, 12.75);
+    show("#a-l9", 13.7);
+    tl.fromTo("#a-m17", { backgroundColor: "rgba(253,230,138,0)", color: "#e4e4e7" }, { backgroundColor: "rgba(253,230,138,1)", color: "#111113", duration: 0.2 }, 14.3);
+    show("#a-foot", 1.0);
+    window.__timelines["agent"] = tl;
+  </script>
+</template>

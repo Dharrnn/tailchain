@@ -1,0 +1,861 @@
+{
+ "summary": {
+  "n": 24,
+  "model": "sonnet",
+  "gold_rule": "bts-codes-v1",
+  "total_cost_usd": 0.92,
+  "A": {
+   "name": "flight record only",
+   "correct": 13,
+   "accuracy": 0.542,
+   "cannot_tell": 14,
+   "no_valid_answer": 0,
+   "cost_usd": 0.32,
+   "confusion": {
+    "CONTROLLABLE": {
+     "CONTROLLABLE": 4,
+     "NOT_CONTROLLABLE": 1,
+     "CANNOT_TELL": 1,
+     "null": 0
+    },
+    "NOT_CONTROLLABLE": {
+     "CONTROLLABLE": 0,
+     "NOT_CONTROLLABLE": 4,
+     "CANNOT_TELL": 8,
+     "null": 0
+    },
+    "CANNOT_TELL": {
+     "CONTROLLABLE": 1,
+     "NOT_CONTROLLABLE": 0,
+     "CANNOT_TELL": 5,
+     "null": 0
+    }
+   },
+   "guessed_wrong": 2
+  },
+  "B": {
+   "name": "TailChain graph",
+   "correct": 24,
+   "accuracy": 1.0,
+   "cannot_tell": 6,
+   "no_valid_answer": 0,
+   "cost_usd": 0.59,
+   "confusion": {
+    "CONTROLLABLE": {
+     "CONTROLLABLE": 6,
+     "NOT_CONTROLLABLE": 0,
+     "CANNOT_TELL": 0,
+     "null": 0
+    },
+    "NOT_CONTROLLABLE": {
+     "CONTROLLABLE": 0,
+     "NOT_CONTROLLABLE": 12,
+     "CANNOT_TELL": 0,
+     "null": 0
+    },
+    "CANNOT_TELL": {
+     "CONTROLLABLE": 0,
+     "NOT_CONTROLLABLE": 0,
+     "CANNOT_TELL": 6,
+     "null": 0
+    }
+   },
+   "guessed_wrong": 0
+  },
+  "gold_counts": {
+   "CONTROLLABLE": 6,
+   "NOT_CONTROLLABLE": 12,
+   "CANNOT_TELL": 6
+  },
+  "flips": {
+   "both_right": 13,
+   "only_B_right": 11,
+   "only_A_right": 0,
+   "both_wrong": 0
+  },
+  "tailchain_verdict_matches_gold": 24
+ },
+ "legs": [
+  {
+   "id": "2026-09-21:YX:5717:LGA",
+   "date": "2026-09-21",
+   "carrier": "YX",
+   "flight": "5717",
+   "origin": "LGA",
+   "dest": "DCA",
+   "arr_delay": 105,
+   "gold": "NOT_CONTROLLABLE",
+   "gold_root": "2026-09-21:YX:5669:CMH",
+   "tailchain_verdict": "NOT_CONTROLLABLE",
+   "arms": {
+    "A": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0188,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.028,
+     "turns": 2,
+     "tool_calls": [
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-20:OO:5938:OTH",
+   "date": "2026-09-20",
+   "carrier": "OO",
+   "flight": "5938",
+   "origin": "OTH",
+   "dest": "SFO",
+   "arr_delay": 86,
+   "gold": "CANNOT_TELL",
+   "gold_root": null,
+   "tailchain_verdict": "CANNOT_TELL",
+   "arms": {
+    "A": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.018,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.0222,
+     "turns": 2,
+     "tool_calls": [
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-20:OO:5920:SFO",
+   "date": "2026-09-20",
+   "carrier": "OO",
+   "flight": "5920",
+   "origin": "SFO",
+   "dest": "MRY",
+   "arr_delay": 88,
+   "gold": "CANNOT_TELL",
+   "gold_root": "2026-09-20:OO:4642:BFL",
+   "tailchain_verdict": "CANNOT_TELL",
+   "arms": {
+    "A": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.0106,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.0299,
+     "turns": 2,
+     "tool_calls": [
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-22:WN:1148:DAL",
+   "date": "2026-09-22",
+   "carrier": "WN",
+   "flight": "1148",
+   "origin": "DAL",
+   "dest": "DEN",
+   "arr_delay": 78,
+   "gold": "CONTROLLABLE",
+   "gold_root": "2026-09-22:WN:1148:MDW",
+   "tailchain_verdict": "CONTROLLABLE",
+   "arms": {
+    "A": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0278,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0479,
+     "turns": 3,
+     "tool_calls": [
+      "why_late",
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-21:WN:745:BNA",
+   "date": "2026-09-21",
+   "carrier": "WN",
+   "flight": "745",
+   "origin": "BNA",
+   "dest": "MCI",
+   "arr_delay": 63,
+   "gold": "CONTROLLABLE",
+   "gold_root": "2026-09-21:WN:183:DEN",
+   "tailchain_verdict": "CONTROLLABLE",
+   "arms": {
+    "A": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0118,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0236,
+     "turns": 2,
+     "tool_calls": [
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-19:UA:2665:PHL",
+   "date": "2026-09-19",
+   "carrier": "UA",
+   "flight": "2665",
+   "origin": "PHL",
+   "dest": "ORD",
+   "arr_delay": 205,
+   "gold": "NOT_CONTROLLABLE",
+   "gold_root": "2026-09-19:UA:587:SNA",
+   "tailchain_verdict": "NOT_CONTROLLABLE",
+   "arms": {
+    "A": {
+     "answer": "CANNOT_TELL",
+     "correct": false,
+     "cost_usd": 0.0118,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0202,
+     "turns": 3,
+     "tool_calls": [
+      "why_late",
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-20:UA:2299:ORD",
+   "date": "2026-09-20",
+   "carrier": "UA",
+   "flight": "2299",
+   "origin": "ORD",
+   "dest": "ONT",
+   "arr_delay": 65,
+   "gold": "NOT_CONTROLLABLE",
+   "gold_root": "2026-09-20:UA:1793:DCA",
+   "tailchain_verdict": "NOT_CONTROLLABLE",
+   "arms": {
+    "A": {
+     "answer": "CANNOT_TELL",
+     "correct": false,
+     "cost_usd": 0.0125,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0262,
+     "turns": 3,
+     "tool_calls": [
+      "why_late",
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-20:WN:3895:STL",
+   "date": "2026-09-20",
+   "carrier": "WN",
+   "flight": "3895",
+   "origin": "STL",
+   "dest": "TPA",
+   "arr_delay": 93,
+   "gold": "NOT_CONTROLLABLE",
+   "gold_root": "2026-09-20:WN:864:MDW",
+   "tailchain_verdict": "NOT_CONTROLLABLE",
+   "arms": {
+    "A": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0114,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0234,
+     "turns": 2,
+     "tool_calls": [
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-21:AA:1336:DFW",
+   "date": "2026-09-21",
+   "carrier": "AA",
+   "flight": "1336",
+   "origin": "DFW",
+   "dest": "MCO",
+   "arr_delay": 168,
+   "gold": "CANNOT_TELL",
+   "gold_root": "2026-09-21:AA:1244:CLT",
+   "tailchain_verdict": "CANNOT_TELL",
+   "arms": {
+    "A": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.0109,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.0242,
+     "turns": 2,
+     "tool_calls": [
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-21:DL:2284:PHX",
+   "date": "2026-09-21",
+   "carrier": "DL",
+   "flight": "2284",
+   "origin": "PHX",
+   "dest": "MSP",
+   "arr_delay": 113,
+   "gold": "CONTROLLABLE",
+   "gold_root": "2026-09-21:DL:2284:MSP",
+   "tailchain_verdict": "CONTROLLABLE",
+   "arms": {
+    "A": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0136,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0244,
+     "turns": 3,
+     "tool_calls": [
+      "why_late",
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-22:UA:1483:DEN",
+   "date": "2026-09-22",
+   "carrier": "UA",
+   "flight": "1483",
+   "origin": "DEN",
+   "dest": "MTJ",
+   "arr_delay": 112,
+   "gold": "CANNOT_TELL",
+   "gold_root": null,
+   "tailchain_verdict": "CANNOT_TELL",
+   "arms": {
+    "A": {
+     "answer": "CONTROLLABLE",
+     "correct": false,
+     "cost_usd": 0.0109,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.0181,
+     "turns": 2,
+     "tool_calls": [
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-20:DL:2677:BOS",
+   "date": "2026-09-20",
+   "carrier": "DL",
+   "flight": "2677",
+   "origin": "BOS",
+   "dest": "BNA",
+   "arr_delay": 132,
+   "gold": "NOT_CONTROLLABLE",
+   "gold_root": "2026-09-20:DL:2141:BNA",
+   "tailchain_verdict": "NOT_CONTROLLABLE",
+   "arms": {
+    "A": {
+     "answer": "CANNOT_TELL",
+     "correct": false,
+     "cost_usd": 0.0145,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0219,
+     "turns": 3,
+     "tool_calls": [
+      "why_late",
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-21:DL:362:MSO",
+   "date": "2026-09-21",
+   "carrier": "DL",
+   "flight": "362",
+   "origin": "MSO",
+   "dest": "MSP",
+   "arr_delay": 85,
+   "gold": "CONTROLLABLE",
+   "gold_root": "2026-09-21:DL:362:MSP",
+   "tailchain_verdict": "CONTROLLABLE",
+   "arms": {
+    "A": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0132,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0232,
+     "turns": 3,
+     "tool_calls": [
+      "why_late",
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-21:YX:4379:CLE",
+   "date": "2026-09-21",
+   "carrier": "YX",
+   "flight": "4379",
+   "origin": "CLE",
+   "dest": "JFK",
+   "arr_delay": 169,
+   "gold": "NOT_CONTROLLABLE",
+   "gold_root": "2026-09-21:YX:4765:RDU",
+   "tailchain_verdict": "NOT_CONTROLLABLE",
+   "arms": {
+    "A": {
+     "answer": "CANNOT_TELL",
+     "correct": false,
+     "cost_usd": 0.012,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0248,
+     "turns": 3,
+     "tool_calls": [
+      "why_late",
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-21:OH:5037:CLT",
+   "date": "2026-09-21",
+   "carrier": "OH",
+   "flight": "5037",
+   "origin": "CLT",
+   "dest": "DAB",
+   "arr_delay": 458,
+   "gold": "CANNOT_TELL",
+   "gold_root": null,
+   "tailchain_verdict": "CANNOT_TELL",
+   "arms": {
+    "A": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.0113,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.015,
+     "turns": 2,
+     "tool_calls": [
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-21:WN:2094:DAL",
+   "date": "2026-09-21",
+   "carrier": "WN",
+   "flight": "2094",
+   "origin": "DAL",
+   "dest": "SLC",
+   "arr_delay": 82,
+   "gold": "NOT_CONTROLLABLE",
+   "gold_root": "2026-09-21:WN:8:DAL",
+   "tailchain_verdict": "NOT_CONTROLLABLE",
+   "arms": {
+    "A": {
+     "answer": "CANNOT_TELL",
+     "correct": false,
+     "cost_usd": 0.0137,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0264,
+     "turns": 3,
+     "tool_calls": [
+      "why_late",
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-20:WN:1305:DAL",
+   "date": "2026-09-20",
+   "carrier": "WN",
+   "flight": "1305",
+   "origin": "DAL",
+   "dest": "LGA",
+   "arr_delay": 74,
+   "gold": "CONTROLLABLE",
+   "gold_root": "2026-09-20:WN:1305:DEN",
+   "tailchain_verdict": "CONTROLLABLE",
+   "arms": {
+    "A": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": false,
+     "cost_usd": 0.0146,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0242,
+     "turns": 3,
+     "tool_calls": [
+      "why_late",
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-19:YX:3547:ORD",
+   "date": "2026-09-19",
+   "carrier": "YX",
+   "flight": "3547",
+   "origin": "ORD",
+   "dest": "DLH",
+   "arr_delay": 203,
+   "gold": "NOT_CONTROLLABLE",
+   "gold_root": "2026-09-19:YX:3438:LEX",
+   "tailchain_verdict": "NOT_CONTROLLABLE",
+   "arms": {
+    "A": {
+     "answer": "CANNOT_TELL",
+     "correct": false,
+     "cost_usd": 0.0107,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0186,
+     "turns": 2,
+     "tool_calls": [
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-20:UA:2279:RNO",
+   "date": "2026-09-20",
+   "carrier": "UA",
+   "flight": "2279",
+   "origin": "RNO",
+   "dest": "SFO",
+   "arr_delay": 75,
+   "gold": "NOT_CONTROLLABLE",
+   "gold_root": "2026-09-20:UA:1791:SAN",
+   "tailchain_verdict": "NOT_CONTROLLABLE",
+   "arms": {
+    "A": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0126,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0462,
+     "turns": 3,
+     "tool_calls": [
+      "why_late",
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-20:WN:2135:FLL",
+   "date": "2026-09-20",
+   "carrier": "WN",
+   "flight": "2135",
+   "origin": "FLL",
+   "dest": "DEN",
+   "arr_delay": 82,
+   "gold": "NOT_CONTROLLABLE",
+   "gold_root": "2026-09-20:WN:1385:STL",
+   "tailchain_verdict": "NOT_CONTROLLABLE",
+   "arms": {
+    "A": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0116,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0224,
+     "turns": 2,
+     "tool_calls": [
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-19:WN:1799:DTW",
+   "date": "2026-09-19",
+   "carrier": "WN",
+   "flight": "1799",
+   "origin": "DTW",
+   "dest": "BNA",
+   "arr_delay": 177,
+   "gold": "NOT_CONTROLLABLE",
+   "gold_root": "2026-09-19:WN:3834:IND",
+   "tailchain_verdict": "NOT_CONTROLLABLE",
+   "arms": {
+    "A": {
+     "answer": "CANNOT_TELL",
+     "correct": false,
+     "cost_usd": 0.0123,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0198,
+     "turns": 3,
+     "tool_calls": [
+      "why_late",
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-21:G4:489:GRR",
+   "date": "2026-09-21",
+   "carrier": "G4",
+   "flight": "489",
+   "origin": "GRR",
+   "dest": "FLL",
+   "arr_delay": 64,
+   "gold": "NOT_CONTROLLABLE",
+   "gold_root": "2026-09-21:G4:2130:FLL",
+   "tailchain_verdict": "NOT_CONTROLLABLE",
+   "arms": {
+    "A": {
+     "answer": "CANNOT_TELL",
+     "correct": false,
+     "cost_usd": 0.0161,
+     "turns": 3,
+     "tool_calls": [
+      "flight_record",
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0187,
+     "turns": 2,
+     "tool_calls": [
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-22:AA:1450:DFW",
+   "date": "2026-09-22",
+   "carrier": "AA",
+   "flight": "1450",
+   "origin": "DFW",
+   "dest": "IND",
+   "arr_delay": 64,
+   "gold": "CANNOT_TELL",
+   "gold_root": null,
+   "tailchain_verdict": "CANNOT_TELL",
+   "arms": {
+    "A": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.0105,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.0197,
+     "turns": 2,
+     "tool_calls": [
+      "why_late"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-09-21:AA:1878:SLC",
+   "date": "2026-09-21",
+   "carrier": "AA",
+   "flight": "1878",
+   "origin": "SLC",
+   "dest": "DFW",
+   "arr_delay": 89,
+   "gold": "CONTROLLABLE",
+   "gold_root": "2026-09-21:AA:1878:DFW",
+   "tailchain_verdict": "CONTROLLABLE",
+   "arms": {
+    "A": {
+     "answer": "CANNOT_TELL",
+     "correct": false,
+     "cost_usd": 0.0124,
+     "turns": 2,
+     "tool_calls": [
+      "flight_record"
+     ]
+    },
+    "B": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.024,
+     "turns": 3,
+     "tool_calls": [
+      "why_late",
+      "why_late"
+     ]
+    }
+   }
+  }
+ ]
+}

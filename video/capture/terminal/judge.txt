@@ -1,0 +1,36 @@
+== 1/3 verify the Relate 1.6.0 pin (signature, then hashes)
+signature ok: vendor/SHA256SUMS (relate-release, ed25519)
+hashes ok: vendor/assets.json matches vendor/SHA256SUMS
+pins ok: requirements-judge.txt lists the 5 relate-db 1.6.0 wheels of vendor/assets.json
+== 2/3 install relate-db==1.6.0 into .venv
+installed from PyPI (hash-pinned)
+relate binding imported
+== 3/3 the judge's three checks (committed demo bundle, no month stores)
+-- (a) why: the hero flight traced back to its root
+$ tailchain why OH5376 --date 2026-09-21
+  | decision: not_controllable (confidence high)
+  | summary: OH5376 DCA→GRR arrived +140 min late; it started 3 flights back (8 h 51 min earlier, scheduled) on OH5626 RDU→DCA: an air-traffic (NAS) delay of 202 min, so it was not the airline's own delay (BTS: NAS).
+  | root: 2026-09-21:OH:5626:RDU (NAS 202 min, 3 hops back)
+  |   OH5376 DCA→GRR 2026-09-21 +140 min (BTS agrees)
+  | ... (8 lines in total)
+  expected: the output contains '[root: NAS delay at RDU]'
+  PASS
+-- (b) blast: PHL departures cancelled 14:00-18:00 UTC on 2026-09-21
+$ tailchain blast --airport PHL --from 2026-09-21T14:00:00 --to 2026-09-21T18:00:00
+  | PHL within 300 km: 20 airports; 85 departures cancelled 2026-09-21T14:00:00→2026-09-21T18:00:00
+  |   2026-09-21:YX:3606:EWR EWR 2026-09-21T14:00:00 cancelled (NAS); 4 downstream legs in 1-4 hops
+  |     +1 2026-09-21:YX:3502:EYW EYW→EWR 2026-09-21T18:20:00
+  |     +2 2026-09-22:YX:3432:EWR EWR→CLT 2026-09-22T11:00:00
+  | ... (158 lines in total)
+  expected: the output contains 'PHL within 300 km: 20 airports; 85 departures cancelled'
+  PASS
+-- (c) why: same official reason (late aircraft), the opposite answer
+$ tailchain why DL1018 --date 2026-09-20
+  | decision: controllable (confidence high)
+  | summary: DL1018 FLL→RDU arrived +377 min late; it started 2 flights back (7 h 53 min earlier, scheduled) on DL1279 TPA→RDU: a carrier (airline) delay of 392 min, so it was the airline's own delay.
+  | root: 2026-09-20:DL:1279:TPA (carrier 392 min, 2 hops back)
+  |   DL1018 FLL→RDU 2026-09-20 +377 min (BTS agrees)
+  | ... (7 lines in total)
+  expected: the output contains '[root: carrier delay at TPA]'
+  PASS
+judge.sh: all checks PASS in 4s

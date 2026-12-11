@@ -1,1 +1,14 @@
-{"mcpServers": {"tailchain": {"command": ".venv/bin/python", "args": ["-m", "tailchain.cli", "mcp", "--store", "bundles/demo.rl"], "env": {"PYTHONPATH": "."}}}}
+{
+  "mcpServers": {
+    "tailchain": {
+      "command": ".venv/bin/python",
+      "args": ["-m", "tailchain.cli", "mcp", "--store", "bundles/demo.rl"],
+      "env": {"PYTHONPATH": "."}
+    },
+    "relate": {
+      "command": "tools/relate",
+      "args": ["serve", "--database", "bundles/demo.rl", "--mcp", "stdio", "--read-only"],
+      "env": {"RELATE_TELEMETRY": "off"}
+    }
+  }
+}

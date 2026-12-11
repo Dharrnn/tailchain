@@ -37,10 +37,29 @@ def _rel(p):
 
 # ---------------------------------------------------------------- why
 
+def _tail_break(db, out, res):
+    """no_link means no linked earlier leg; if the tail has an earlier unlinked one, say so (end tail_break)."""
+    anchor = res["path"][0]
+    prev = graph.run(db, "tail_previous", {"id": res["leg_id"]}) if anchor.get("tail") else []
+    if not prev:
+        return
+    p = prev[0]
+    broke = (f"this aircraft's previous leg in the data, {p['carrier']}{p['flight']} {p['origin']}→{p['dest']} "
+             f"({p['leg_id']}), does not connect to {anchor['origin']} (an aircraft swap or a conflicting tail record)")
+    old = mcp.END_PHRASE["no_link"]
+    assert old in out["summary"]
+    out["summary"] = out["summary"].replace(old, broke)
+    out["end"] = "tail_break"
+    if res.get("reason"):
+        res["reason"] = res["reason"].replace("no earlier leg on this aircraft", broke)
+
+
 def why_answer(db, leg_id, as_of=None):
     """mcp._why's core: the walk, then the decision chain, with the path for display."""
     res = graph.why(db, leg_id, as_of=as_of)
     out = mcp.decision_chain(res, as_of=as_of)
+    if out.get("end") == "no_link":
+        _tail_break(db, out, res)
     out.update(leg_id=leg_id, found=res["found"], status=res.get("status"), reason=res.get("reason"),
                path=res.get("path", []), store=_rel(db.path), as_of=res.get("as_of"))
     return out
@@ -109,18 +128,23 @@ def why_text(ans):
 def cmd_why(args):
     date = args.date or (args.leg[:10] if graph.LEG_RE.match(args.leg) else None)
     db = graph.open_store(resolve_store(args.store, date))
+    marketed = {}
     try:
-        leg_id = graph.resolve_leg(db, args.leg, args.date)
+        leg_id = graph.resolve_leg(db, args.leg, args.date, marketed=marketed)
     except graph.Ambiguous as e:
         print(str(e))
         return 2
     graph.require_date(db, leg_id[:10])
     ans = why_answer(db, leg_id, as_of=args.as_of)
+    if marketed and not args.json:
+        print(f"note: {marketed['text']}")
     if args.json:
+        if marketed:
+            ans = {**ans, "marketed_as": {k: marketed[k] for k in ("flight", "operated_as", "leg_id")}}
         print(json.dumps(ans, indent=2, default=str))
     else:
         print(why_text(ans))
-    return 0
+    return 0 if ans["found"] else 1
 
 
 def cmd_build(args):
