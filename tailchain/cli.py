@@ -7,7 +7,7 @@ import os
 import sys
 from pathlib import Path
 
-from tailchain import graph, mcp
+from tailchain import build, graph, mcp
 
 ROOT = graph.ROOT
 DEMO = ROOT / "bundles" / "demo.rl"
@@ -44,8 +44,18 @@ def _tail_break(db, out, res):
     if not prev:
         return
     p = prev[0]
-    broke = (f"this aircraft's previous leg in the data, {p['carrier']}{p['flight']} {p['origin']}→{p['dest']} "
-             f"({p['leg_id']}), does not connect to {anchor['origin']} (an aircraft swap or a conflicting tail record)")
+    name = f"{p['carrier']}{p['flight']} {p['origin']}→{p['dest']} ({p['leg_id']})"
+    broke = f"this aircraft's previous leg in the data, {name}, does not connect to {anchor['origin']} (an aircraft swap or a conflicting tail record)"
+    if p["dest"] == anchor["origin"] and p.get("sched_arr_utc"):
+        gap = graph._mins(anchor["sched_dep_utc"]) - graph._mins(p["sched_arr_utc"])
+        land, dep = str(p["sched_arr_utc"])[11:16], str(anchor["sched_dep_utc"])[11:16]
+        if gap < build.GAP_MIN:
+            broke = (f"this aircraft's previous leg in the data, {name}, is scheduled to land at {anchor['origin']} at "
+                     f"{land}Z, after this flight's {dep}Z departure (an aircraft swap or overlapping schedule records)")
+        elif gap > build.GAP_MAX:
+            broke = (f"this aircraft's previous leg in the data, {name}, is scheduled to land at {anchor['origin']} at "
+                     f"{land}Z on {str(p['sched_arr_utc'])[:10]}, more than 24 h before this flight's {dep}Z departure "
+                     f"(outside the 24 h window in which legs are linked)")
     old = mcp.END_PHRASE["no_link"]
     assert old in out["summary"]
     out["summary"] = out["summary"].replace(old, broke)

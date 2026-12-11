@@ -204,6 +204,32 @@ class LiveEndToEnd(unittest.TestCase):
             finally:
                 db.close()
 
+    def test_watch_after_a_finished_replay_pages_by_commit_and_keeps_results_untouched(self):
+        committed = ROOT / "results" / "live_alert_quality.json"
+        before = committed.read_bytes() if committed.exists() else None
+        with tempfile.TemporaryDirectory() as d:
+            into = Path(d) / "run"
+            w = subprocess.run([str(PY), "-m", "tailchain.cli", "replay", "--day", DAY, "--from-store", str(DEMO),
+                                "--into", str(into), "--start", "2026-09-21T21:00", "--end", "2026-09-21T22:30",
+                                "--speed", "0"], cwd=ROOT, env=ENV, text=True, capture_output=True, timeout=120)
+            self.assertEqual(w.returncode, 0, w.stderr)
+            r = subprocess.run([str(PY), "-m", "tailchain.cli", "watch", "--live", str(into), "--interval", "0.05",
+                                "--duration", "60", "--score"], cwd=ROOT, env=ENV, text=True, capture_output=True,
+                               timeout=120)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("OH5376 DCA→GRR sched 00:58Z +178 carried (3 h 28 min ahead)", r.stdout)
+            self.assertRegex(r.stdout, r"\d+ alerts \(\d+ legs\) over 20 commits;")
+            self.assertTrue((into / "alert_quality.json").exists())
+        self.assertEqual(committed.read_bytes() if committed.exists() else None, before)
+
+    def test_commit_time_is_the_commit_not_the_latest(self):
+        st = {"seq": 19, "sim_until": "2026-09-21T22:30:00", "start": "2026-09-21T21:00:00",
+              "end": "2026-09-21T22:30:00", "step_min": 30}
+        m = graph._mins
+        self.assertEqual(live.commit_time(st, 2), m("2026-09-21T22:00:00"))
+        self.assertEqual(live.commit_time(st, 19), m("2026-09-21T22:30:00"))
+        self.assertEqual(live.commit_time({**st, "step_min": None}, 2), m("2026-09-21T22:30:00"))
+
 
 if __name__ == "__main__":
     unittest.main()

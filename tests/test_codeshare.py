@@ -87,6 +87,17 @@ class TailBreakAndCoverage(unittest.TestCase):
         self.assertEqual(r["end"], "tail_break")
         self.assertIn(want, r["summary"])
 
+    def test_tail_break_overlap_sentence(self):
+        want = ("this aircraft's previous leg in the data, OH5144 RIC→CLT (2026-09-21:OH:5144:RIC), is scheduled to land "
+                "at CLT at 20:29Z, after this flight's 19:30Z departure (an aircraft swap or overlapping schedule "
+                "records), so the trace ends there and this data cannot say whether the airline caused it")
+        out = tc("why", "2026-09-21:OH:5470:CLT").stdout
+        self.assertIn(want, out)
+        self.assertNotIn("does not connect", out)
+        r = tool("why_late", {"leg_id": "2026-09-21:OH:5470:CLT"})["structuredContent"]
+        self.assertEqual(r["end"], "tail_break")
+        self.assertIn(want, r["summary"])
+
     def test_other_legs(self):
         self.assertIn("tail_break", tc("why", "2026-09-21:WN:22:DAL", "--json").stdout)
         self.assertIn("not late", tc("why", "F92547", "--date", "2026-09-21").stdout)

@@ -4,6 +4,7 @@
 MATCH (l:Leg {id: $id})
 MATCH (p:Leg {tail: l.tail})
 WHERE p.sched_dep_utc < l.sched_dep_utc AND p.id <> l.id
-RETURN p.id AS leg_id, p.carrier AS carrier, p.flight AS flight, p.origin AS origin, p.dest AS dest
+RETURN p.id AS leg_id, p.carrier AS carrier, p.flight AS flight, p.origin AS origin, p.dest AS dest,
+       toString(p.sched_arr_utc) AS sched_arr_utc, toString(p.sched_dep_utc) AS sched_dep_utc
 ORDER BY p.sched_dep_utc DESC
 LIMIT 1

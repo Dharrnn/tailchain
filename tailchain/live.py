@@ -38,7 +38,7 @@ SET l.dep_utc = localdatetime(r.dep_utc), l.dep_delay = r.dep_delay,
     l.late_aircraft_min = r.late_aircraft_min, l.carrier_min = r.carrier_min, l.weather_min = r.weather_min,
     l.nas_min = r.nas_min, l.security_min = r.security_min"""
 CREATE_REPLAY = """CREATE (:Replay {day: date($day), start: localdatetime($start), end: localdatetime($end), seq: 0,
-                 sim_until: localdatetime($start), wall_ms: $w, done: false})"""
+                 step_min: $step, sim_until: localdatetime($start), wall_ms: $w, done: false})"""
 APPLY = {
     "dep": "SET l.dep_utc = localdatetime(e.dep_utc), l.dep_delay = e.dep_delay",
     "arr": "SET l.arr_utc = localdatetime(e.arr_utc), l.arr_delay = e.arr_delay, "
@@ -392,7 +392,7 @@ def replay(day, into, from_store=None, start=None, end=None, speed=SPEED, step_m
         rows = blank_rows(legs, start)
         for i in range(0, len(rows), BLANK_BATCH):
             cur.execute(BLANK, {"rows": rows[i:i + BLANK_BATCH]})
-        cur.execute(CREATE_REPLAY, {"day": day, "start": start, "end": end, "w": _ms()})
+        cur.execute(CREATE_REPLAY, {"day": day, "start": start, "end": end, "step": step_min, "w": _ms()})
         conn.commit()
         events = replay_events(legs, start, end)
         out(f"{shown}: {len(rows)} legs blanked at {start}; replaying {len(events)} events to {end}")
@@ -581,6 +581,14 @@ def score_text(s, out_path):
             f"base rate {_pct(br['right'], br['legs'])} ({br['right']} of {br['legs']})")
 
 
+def commit_time(status, seq):
+    """Simulated minute commit `seq` was complete up to (steps(): start + seq*step, capped at end), from the
+    Replay row; the row's own sim_until for the latest commit or for a store written before step_min was kept."""
+    if status.get("step_min") is None or seq >= status["seq"]:
+        return graph._mins(status["sim_until"])
+    return min(graph._mins(status["start"]) + seq * status["step_min"], graph._mins(status["end"]))
+
+
 def watch(live_dir, interval=0.2, duration=None, do_score=False, truth=None, score_out=None, out=print):
     """Follow a replay store (07 §5): poll live_status every `interval` s; on a new seq read the commit's seeds
     (live_changed) and print the knock-on alerts; stop when the writer is done (or after `duration` s). Returns
@@ -605,13 +613,15 @@ def watch(live_dir, interval=0.2, duration=None, do_score=False, truth=None, sco
                 r = st[0]
                 day, seq = r["day"], r["seq"]
                 if last is None or seq > last:
-                    now = graph._mins(r["sim_until"])
-                    if seq > (last or 0):
-                        rows = srv.query(graph.statement("live_changed"), {"c": last or 0, "s": seq, "late": LATE_MIN})
+                    # One commit per query: a backlog (watch started after the replay) never builds one huge value,
+                    # and each alert's "ahead" runs from the commit that caused it, not from when it was first read.
+                    for q in range((last or 0) + 1, seq + 1):
+                        now = commit_time(r, q)
+                        rows = srv.query(graph.statement("live_changed"), {"c": q - 1, "s": q, "late": LATE_MIN})
                         for seed in rows:
                             flags = knock_on(seed, flagged, now, table)
                             if flags:
-                                a = {"at": _iso(now), "seq": seq, "seed": seed["leg_id"],
+                                a = {"at": _iso(now), "seq": q, "seed": seed["leg_id"],
                                      "legs": [f["leg_id"] for f in flags], "text": alert_text(seed, flags, now)}
                                 alerts.append(a)
                                 out(a["text"])
@@ -631,11 +641,11 @@ def watch(live_dir, interval=0.2, duration=None, do_score=False, truth=None, sco
     out(summary_text(len(alerts), len(flagged), commits, stats))
     run = {"alerts": alerts, "flagged": flagged, "commits": commits, "stats": stats, "day": day, "done": done}
     if do_score and day:
-        run["score"] = write_score(run, truth, score_out, out)
+        run["score"] = write_score(run, live_dir, truth, score_out, out)
     return run
 
 
-def write_score(run, truth=None, score_out=None, out=print):
+def write_score(run, live_dir, truth=None, score_out=None, out=print):
     from tailchain import cli
     day = run["day"]
     src = Path(truth) if truth else default_source(day)
@@ -648,7 +658,7 @@ def write_score(run, truth=None, score_out=None, out=print):
              rule="a flag is right when the leg departed >= 15 min late or was cancelled (live_truth.cypher); "
                   "base rate: the same share over every leg dated the day",
              alert_list=[{k: a[k] for k in ("at", "seed", "legs", "text")} for a in run["alerts"]])
-    path = Path(score_out or ROOT / "results" / "live_alert_quality.json")
+    path = Path(score_out) if score_out else Path(live_dir) / "alert_quality.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n")
     out(score_text(s, cli._rel(path)))
@@ -700,7 +710,7 @@ def register(sub, common):
     w.add_argument("--duration", type=float, help="stop after this many seconds")
     w.add_argument("--score", action="store_true", help="score the alerts against the un-replayed store")
     w.add_argument("--truth", help="the store with the real outcomes (default stores/days/<day>.rl, else demo)")
-    w.add_argument("--score-out", help="default results/live_alert_quality.json")
+    w.add_argument("--score-out", help="default <live>/alert_quality.json (gitignored); write results/live_alert_quality.json only when passed explicitly")
     w.set_defaults(fn=cmd_watch)
     b = common(sub.add_parser("baseline", help="exploratory trivial rule for the live alerts (flag after any late "
                                                "inbound)"))
