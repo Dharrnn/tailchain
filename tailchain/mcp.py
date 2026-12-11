@@ -114,7 +114,9 @@ def decision_chain(res, as_of=None):
                               "short of the real start and this data cannot say whether the airline caused it"}[decision]
     more = "".join(f" (+{a['minutes']} min added on {_leg_name(path[i])}, BTS: {a['bts']})" for i, a in
                    sorted(added.items(), reverse=True))
-    out["summary"] = f"{name} {what}; it started {where}: {started}, {verdict}{more}."
+    own, own_min = graph._cause(anchor, graph.OWN_CAUSES) if k else (None, 0)   # AA2976: 511 carrier min of its own
+    also = f" (BTS also codes {own_min} min {own} on this flight itself)" if own and not anchor["cancelled"] else ""
+    out["summary"] = f"{name} {what}; it started {where}: {started}, {verdict}{more}{also}."
     hops_disagree = any(h["bts"] == "disagrees" for h in out["chain"])
     hard_decision = CONTROL.get(root_cause(hard)[0], "untraceable") if hard else "untraceable"
     out.update(decision=decision, needs_judgment=decision == "untraceable" or not agree,

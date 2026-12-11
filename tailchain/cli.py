@@ -168,6 +168,10 @@ def cmd_build(args):
 
 def cmd_decisions(args):
     from tailchain import decisions
+    bundles = (ROOT / "bundles").resolve()
+    if bundles in Path(args.store).expanduser().resolve().parents:
+        raise SystemExit(f"decisions --store {args.store}: refusing to rewrite a committed bundle in place; "
+                         "copy it first, or rebuild with: tailchain build --month 2026-09 --demo")
     print(decisions.run(args.store, args.computed_at))
     return 0
 

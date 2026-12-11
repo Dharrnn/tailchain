@@ -54,7 +54,7 @@ test('DL3161: re-origination on an inherited hop is named, the root still decide
   const d = answer('2026-09-21:DL:3161:ATL');
   assert.equal(d.decision, 'not_controllable');
   assert.equal(d.confidence, 'high');
-  assert.match(d.summary, /on DL1795 PHL→ATL: an air-traffic \(NAS\) delay of 61 min, so it was not the airline's own delay \(BTS: NAS\) \(\+85 min added on DL2799 BWI→ATL, BTS: NAS 74, carrier 8\)\.$/);
+  assert.match(d.summary, /on DL1795 PHL→ATL: an air-traffic \(NAS\) delay of 61 min, so it was not the airline's own delay \(BTS: NAS\) \(\+85 min added on DL2799 BWI→ATL, BTS: NAS 74, carrier 8\) \(BTS also codes 36 min NAS delay on this flight itself\)\.$/);
   assert.equal(d.root.span_min, 714);
 });
 
@@ -143,7 +143,7 @@ test('fixture AA1234: rooted at the cancelled AA100 (C), not the airline', () =>
   assert.equal(d.decision, 'not_controllable');
   assert.equal(d.confidence, 'high');
   assert.ok(d.summary.startsWith('AA1234 PHL→ORD arrived +187 min late; it started 1 flight back'));
-  assert.equal(d.summary, 'AA1234 PHL→ORD arrived +187 min late; it started 1 flight back (4 h 30 min earlier, scheduled) on AA100 DCA→PHL: cancelled (BTS code C, NAS), so it was not the airline\'s own delay (BTS: NAS).');
+  assert.equal(d.summary, 'AA1234 PHL→ORD arrived +187 min late; it started 1 flight back (4 h 30 min earlier, scheduled) on AA100 DCA→PHL: cancelled (BTS code C, NAS), so it was not the airline\'s own delay (BTS: NAS) (BTS also codes 37 min NAS delay on this flight itself).');
 });
 
 test('fixture AA50: 35 min absorbed by the 7 h turn; with min turn 400 it absorbs 20 and passes 15', () => {

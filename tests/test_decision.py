@@ -62,11 +62,22 @@ class RealCases(unittest.TestCase):
             "2026-09-21:DL:3161:ATL", "not_controllable", "high",
             "DL3161 ATL→DFW arrived +141 min late; it started 3 flights back (11 h 54 min earlier, scheduled) on "
             "DL1795 PHL→ATL: an air-traffic (NAS) delay of 61 min, so it was not the airline's own delay (BTS: NAS) "
-            "(+85 min added on DL2799 BWI→ATL, BTS: NAS 74, carrier 8).")
+            "(+85 min added on DL2799 BWI→ATL, BTS: NAS 74, carrier 8) "
+            "(BTS also codes 36 min NAS delay on this flight itself).")
         self.assertEqual(out["root"]["span_min"], 714)
         self.assertIn("(+85 min added on DL2799 BWI→ATL, BTS: NAS 74, carrier 8)", out["summary"])
         added = [h["added"] for h in out["chain"] if h["added"]]
         self.assertEqual(added, [{"minutes": 85, "bts": "NAS 74, carrier 8"}])
+
+    def test_own_minutes_named_when_traced_back(self):
+        # AA2976: the walk stops at an uncoded root, but BTS gives the flight itself 511 carrier minutes: say so.
+        out, _ = self.check(
+            "2026-09-21:AA:2976:ORD", "untraceable", "low",
+            "AA2976 ORD→CLT arrived +615 min late; it started 2 flights back (13 h 12 min earlier, scheduled) on "
+            "AA2131 ORD→SAN: a delay of 110 min, but BTS codes that leg late-aircraft as well (or gives no cause), so "
+            "the trace stops short of the real start and this data cannot say whether the airline caused it "
+            "(BTS also codes 511 min carrier delay on this flight itself).")
+        self.assertEqual(out["root"]["hops_back"], 2)
 
     def test_own_root_hops_zero(self):
         out, _ = self.check(

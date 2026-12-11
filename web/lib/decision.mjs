@@ -312,7 +312,9 @@ export function decisionChain(res, asOf = null) {
   }[decision];
   const more = Object.entries(add).sort((a, b) => b[0] - a[0])
     .map(([i, a]) => ` (+${a.minutes} min added on ${legName(path[i])}, BTS: ${a.bts})`).join('');
-  out.summary = `${name} ${what}; it started ${where}: ${started}, ${verdict}${more}.`;
+  const [own, ownMin] = k ? cause(anchor, OWN_CAUSES) : [null, 0];   // AA2976: 511 carrier min of its own
+  const also = own && !anchor.cancelled ? ` (BTS also codes ${ownMin} min ${own} on this flight itself)` : '';
+  out.summary = `${name} ${what}; it started ${where}: ${started}, ${verdict}${more}${also}.`;
   const hopsDisagree = out.chain.some((h) => h.bts === 'disagrees');
   const hardDecision = hard ? (CONTROL[rootCause(hard)[0]] ?? 'untraceable') : 'untraceable';
   out.decision = decision;

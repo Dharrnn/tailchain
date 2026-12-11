@@ -202,6 +202,13 @@ class ReviewRegressionTests(unittest.TestCase):
         self.assertNotEqual(p.returncode, 0)
         self.assertEqual((ROOT / "bundles" / "demo.rl").stat().st_size, before)
 
+    def test_decisions_refuses_committed_bundle(self):
+        mtime = (ROOT / "bundles" / "demo.rl").stat().st_mtime_ns
+        p = tc("decisions", "--store", "bundles/demo.rl")
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn("refusing to rewrite a committed bundle", p.stderr)
+        self.assertEqual((ROOT / "bundles" / "demo.rl").stat().st_mtime_ns, mtime)
+
     def test_malformed_params_do_not_kill_the_server(self):
         out, p = mcp_session([{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": ["x"]},
                               {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": ["a"]}},

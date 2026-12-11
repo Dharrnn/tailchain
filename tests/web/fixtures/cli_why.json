@@ -113,7 +113,7 @@
   },
   "2026-09-21:DL:3161:ATL": {
    "decision": "not_controllable",
-   "summary": "DL3161 ATL→DFW arrived +141 min late; it started 3 flights back (11 h 54 min earlier, scheduled) on DL1795 PHL→ATL: an air-traffic (NAS) delay of 61 min, so it was not the airline's own delay (BTS: NAS) (+85 min added on DL2799 BWI→ATL, BTS: NAS 74, carrier 8).",
+   "summary": "DL3161 ATL→DFW arrived +141 min late; it started 3 flights back (11 h 54 min earlier, scheduled) on DL1795 PHL→ATL: an air-traffic (NAS) delay of 61 min, so it was not the airline's own delay (BTS: NAS) (+85 min added on DL2799 BWI→ATL, BTS: NAS 74, carrier 8) (BTS also codes 36 min NAS delay on this flight itself).",
    "root": {
     "leg_id": "2026-09-21:DL:1795:PHL",
     "cause": "NAS",
@@ -361,6 +361,116 @@
     "soft": "slack-aware",
     "agree": true,
     "hard_root": null
+   }
+  },
+  "2026-09-21:AA:2976:ORD": {
+   "decision": "untraceable",
+   "summary": "AA2976 ORD→CLT arrived +615 min late; it started 2 flights back (13 h 12 min earlier, scheduled) on AA2131 ORD→SAN: a delay of 110 min, but BTS codes that leg late-aircraft as well (or gives no cause), so the trace stops short of the real start and this data cannot say whether the airline caused it (BTS also codes 511 min carrier delay on this flight itself).",
+   "root": {
+    "leg_id": "2026-09-21:AA:2131:ORD",
+    "cause": "unknown",
+    "minutes": 110,
+    "hops_back": 2,
+    "cancel_code": null,
+    "span_min": 792
+   },
+   "chain": [
+    {
+     "leg_id": "2026-09-21:AA:2131:ORD",
+     "role": "root",
+     "arr_delay": 118,
+     "bts": "disagrees",
+     "passed_min": 115,
+     "added": null
+    },
+    {
+     "leg_id": "2026-09-21:AA:2131:SAN",
+     "role": "inherited",
+     "arr_delay": 113,
+     "bts": "agrees",
+     "passed_min": 110,
+     "added": null
+    },
+    {
+     "leg_id": "2026-09-21:AA:2976:ORD",
+     "role": "asked",
+     "arr_delay": 615,
+     "bts": "agrees",
+     "passed_min": null,
+     "added": null
+    }
+   ],
+   "confidence": "low",
+   "needs_judgment": true,
+   "end": null,
+   "rules": {
+    "hard": "bts-codes-v1",
+    "soft": "slack-aware",
+    "agree": true,
+    "hard_root": {
+     "leg_id": "2026-09-21:AA:2131:ORD",
+     "cause": "unknown",
+     "hops_back": 2
+    }
+   }
+  },
+  "2026-09-21:WN:4378:MDW": {
+   "decision": "not_controllable",
+   "summary": "WN4378 MDW→CLT arrived +65 min late; it started 3 flights back (8 h 40 min earlier, scheduled) on WN4002 BNA→MYR: an air-traffic (NAS) delay of 48 min, so it was not the airline's own delay (BTS: NAS) (BTS also codes 8 min carrier delay on this flight itself).",
+   "root": {
+    "leg_id": "2026-09-21:WN:4002:BNA",
+    "cause": "NAS",
+    "minutes": 48,
+    "hops_back": 3,
+    "cancel_code": null,
+    "span_min": 520
+   },
+   "chain": [
+    {
+     "leg_id": "2026-09-21:WN:4002:BNA",
+     "role": "root",
+     "arr_delay": 55,
+     "bts": "agrees",
+     "passed_min": 55,
+     "added": null
+    },
+    {
+     "leg_id": "2026-09-21:WN:4002:MYR",
+     "role": "inherited",
+     "arr_delay": 53,
+     "bts": "agrees",
+     "passed_min": 53,
+     "added": null
+    },
+    {
+     "leg_id": "2026-09-21:WN:4002:BWI",
+     "role": "inherited",
+     "arr_delay": 60,
+     "bts": "agrees",
+     "passed_min": 60,
+     "added": null
+    },
+    {
+     "leg_id": "2026-09-21:WN:4378:MDW",
+     "role": "asked",
+     "arr_delay": 65,
+     "bts": "agrees",
+     "passed_min": null,
+     "added": null
+    }
+   ],
+   "confidence": "high",
+   "needs_judgment": false,
+   "end": null,
+   "rules": {
+    "hard": "bts-codes-v1",
+    "soft": "slack-aware",
+    "agree": true,
+    "hard_root": {
+     "leg_id": "2026-09-21:WN:4002:BNA",
+     "cause": "NAS",
+     "hops_back": 3
+    }
    }
   }
  }

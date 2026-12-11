@@ -19,8 +19,8 @@
   </a>
   <nav class="secnav" aria-label="Sections">
     <a href="#why" data-sec="why" aria-current="page">Why was it late?</a>
-    <a href="#trips" data-sec="trips">Your trips</a><!-- [trips] -->
     <a href="#hood" data-sec="hood">Under the hood</a>
+    <a href="#trips" data-sec="trips">Your trips</a><!-- [trips] -->
   </nav>
   <div id="livebadge" class="livebadge" role="status" aria-live="polite" title="Precomputed answers while Relate 1.6.0 loads the graph into this tab">
     <span class="dot" aria-hidden="true"></span><span class="t vh">Relate 1.6.0 is loading the graph into this tab</span><span class="ts" aria-hidden="true">Relate 1.6.0 loading</span><span class="lt" hidden></span>
@@ -131,17 +131,17 @@
 <section id="hood" class="sec hood" aria-labelledby="hood-h" hidden>
   <h1 id="hood-h">Under the hood</h1>
   <p class="seclede">The graph this page holds and your own Cypher against it, on the same Relate 1.6.0 WASM store in this tab.</p>
-  <div class="hblock" id="hood-graph">
-    <h2>The graph in this tab</h2>
-    <p class="lede" id="store-lede">Counted live once the whole graph has loaded.</p>
-    <div class="counts" id="counts-labels"></div>
-    <div class="counts" id="counts-types"></div>
-  </div>
   <div class="hblock" id="hood-ledger">
     <h2>The Judgment Ledger</h2>
     <p class="lede" id="ledger-lede">Counted live once the whole graph has loaded (ledger.cypher).</p>
     <ul class="ledger-lines" id="ledger-lines"></ul>
     <p class="ledger-links"><a href="https://github.com/Dharrnn/tailchain/tree/main/demo/ledger-runs" target="_blank" rel="noopener">The three agents’ runs (demo/ledger-runs/)</a> · <a href="?flight=AA2976&amp;date=2026-09-21#why">AA2976, where two agents overrode TailChain</a></p>
+  </div>
+  <div class="hblock" id="hood-graph">
+    <h2>The graph in this tab</h2>
+    <p class="lede" id="store-lede">Counted live once the whole graph has loaded.</p>
+    <div class="counts" id="counts-labels"></div>
+    <div class="counts" id="counts-types"></div>
   </div>
   <div class="hblock" id="hood-cypher">
     <h2>Run your own Cypher</h2>
