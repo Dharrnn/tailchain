@@ -8,9 +8,9 @@ and tells you, or your AI agent, whose delay it really was.
 **Judges start here (5 minutes):**
 
 1. **See it:** open **[dharrnn.github.io/tailchain](https://dharrnn.github.io/tailchain/)** (Relate 1.6.0 WASM in
-   your browser; no install, server or keys). The answer and its graph appear at once; the live graph is ready in
-   about 20 s.
-2. **Run it:** `./judge.sh` (verifies Relate's signed release, installs it, passes three checks in about 10 s), then
+   your browser; no install, server or keys). The answer and its graph appear at once; the whole live graph is ready
+   in 20-30 s on a first visit, and a return visit reopens it from the browser's storage.
+2. **Run it:** `./judge.sh` (verifies Relate's signed release, installs it, passes three checks in 5-15 s), then
    `./tailchain.sh why OH5376 --date 2026-09-21`.
 3. **Watch agents use it:** `claude --mcp-config demo/mcp.json`, or read the real runs in
    [`demo/agent-runs/`](demo/agent-runs/) and the Judgment Ledger in [`demo/ledger-runs/`](demo/ledger-runs/).
@@ -217,7 +217,7 @@ You need macOS or Linux, Python 3.11+ and OpenSSH 8.1+ (for `ssh-keygen -Y verif
 
 `judge.sh` verifies the Relate 1.6.0 release signature against Neo4j's release key, checks every pinned hash,
 installs `relate-db` 1.6.0 into `.venv` from hash-pinned wheels and the Relate CLI into `tools/relate`, then runs
-three checks on the committed graph. It ends with `judge.sh: all checks PASS in <N>s` (about 10 s on a fresh clone).
+three checks on the committed graph. It ends with `judge.sh: all checks PASS in <N>s` (5-15 s on a fresh clone, mostly the wheel install).
 
 Ask your own questions with the wrapper (it runs `python -m tailchain.cli` from `.venv`):
 
@@ -244,7 +244,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Then open `http://127.0.0.1:8000/web/?flight=OH5376&date=2026-09-21`. If port 8000 is taken, use another, for example
-8080. The answer paints at once from precomputed rows; the live graph is ready in about 20 s.
+8080. The answer paints at once from precomputed rows; the whole live graph is ready in 20-30 s on a first visit.
 
 **Agents.** `demo/mcp.json` starts two MCP servers on the same file: `tailchain` (ten read-only domain tools:
 `why_late`, `precedents`, `search_context`, `similar_delays`, `what_if_on_time`, `knock_on_alerts`, `blast_radius`,
@@ -283,7 +283,7 @@ PYTHONPATH=. .venv/bin/python -m unittest discover -s tests
 npm test
 ```
 
-The Python suite has 122 tests. The node suite has 50 (no `npm install` needed: it uses the vendored WASM); it holds
+The Python suite has 182 tests (about 3 minutes). The node suite has 93 (about 40 s; no `npm install` needed: it uses the vendored WASM); it holds
 the browser's answers to the Python answers field by field. One rail test needs the raw Digitraffic week and skips
 without it.
 
@@ -326,7 +326,7 @@ example. Licences and attributions: [`DATA_LICENSES.md`](DATA_LICENSES.md).
 | Criterion (points) | Where to see it |
 |---|---|
 | Relate and connected context (30) | the walk and the QPP on `NEXT_ON_TAIL`; FAA programs, weather and hub banks linked to each leg; the judgment ledger and `precedents`; the page running Relate WASM; two MCP servers on one file |
-| Functionality and completeness (25) | CLI, MCP server and page give the same answer word for word; `judge.sh`; 122 Python and 50 node tests |
+| Functionality and completeness (25) | CLI, MCP server and page give the same answer word for word; `judge.sh`; 182 Python and 93 node tests |
 | Usefulness (20) | same official reason, opposite answers; 203 three-hour delays behind "late aircraft" traced to the airline's own delay; a traveller can ask by ticket number; an agent with only the raw graph answers 18/24, with the stored verdicts 24/24, vs 13/24 from the flight's own record |
 | Documentation and reproducibility (15) | this README; every answer ends with a `verify` command; signed pins; real data with licences |
 | Creativity (10) | delay blame as a graph walk; the same Cypher on Finnish trains; agents citing earlier judgments |

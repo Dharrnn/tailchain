@@ -20,7 +20,7 @@ tells you, or your AI agent, whose delay it really was.
 
 - **Live demo (no install):** https://dharrnn.github.io/tailchain/
 - **Repository:** https://github.com/Dharrnn/tailchain
-- **Demo video:** add the YouTube or Vimeo link after uploading `video/tailchain-demo.mp4`
+- **Demo video:** add the YouTube or Vimeo link after uploading `video/tailchain-demo.mp4` (under 2 minutes)
 
 ## Inspiration
 
@@ -42,7 +42,12 @@ Same official reason, opposite answers:
   OH5626 Raleigh → Washington: an air-traffic delay of 202 min. **Not the airline.** An FAA ground stop at Washington
   was in force for 87 of the 206 minutes that flight waited.
 - **DL1018** Fort Lauderdale → Raleigh, 20 Sep 2026, +377 min, also "late aircraft". Traced back 2 flights to DL1279
-  Tampa → Raleigh: a carrier delay of 392 min. **The airline.**
+  Tampa → Raleigh: a carrier delay of 392 min. **The airline.** For an airline's own delay, TailChain quotes what that
+  airline commits to on the US DOT Airline Customer Service Dashboard (for Delta: rebooking, a meal or meal voucher when
+  the wait is 3 hours or more, hotel and transport for an overnight delay; DL1018 left 6 h 25 min late). It quotes the
+  table; it never says what a passenger is owed.
+
+Ask by the number on your ticket: AA5376 resolves through `MARKETED_BY` to the flight PSA Airlines operated as OH5376.
 
 What it found in five real days (19-23 Sep 2026): of the 654,733 minutes BTS filed as "late aircraft", TailChain traces
 24% back to the airline's own delays and 36% to air traffic, weather or security; for 40% the data cannot tell. 203
@@ -62,12 +67,24 @@ delays of three hours or more trace back to the airline's own delay behind a "la
   "has this happened before?" (`precedents`), and in the Judgment Ledger three Claude agents adjudicated open
   Decisions **concurrently in one shared Relate graph**, each write a transaction with a lease: 24 judgments, 48
   commits, the two agents on each Decision agreeing on 11 of 12, each Judgment citing the legs it relied on (three runs of one model: a consistency check, not independent proof). On AA2976 two agents overrode "untraceable" by citing BTS's 511 carrier minutes on the flight itself.
+- **Full-text and vector `SEARCH`, then the graph:** "thunderstorms chicago" finds the O'Hare ground stop and walks to
+  the 60 flights that waited and the 179 verdicts that cite it; "delays like this one" searches a vector index of
+  12-dimension delay fingerprints on the Decisions (no model: fixed scaling of delay, cause shares, hops, slack, FAA
+  program) and walks to each neighbour's root and verdict.
+- **Reading forward, live:** `replay` writes a real day into a directory store commit by commit; `watch` follows it with
+  Relate's `--read-only=live` and flags flights that will inherit a delay. It flags OH5376 3 h 28 min before departure;
+  over the whole day 83.5% of its late-inbound alerts were right, median warning 193 minutes (one development day,
+  scored after the fact).
 - **What-if in a rolled-back transaction:** "If OH5626 had left on time, N613NN's next 8 legs would have arrived with
   696 fewer delay minutes (4 late legs → 0)", simulated in a Relate transaction and rolled back, the store verified
   unchanged.
-- **Agents:** TailChain's MCP server (why_late, precedents, search_context, what_if_on_time, knock_on_alerts,
-  blast_radius, origins_at, worst_root, flight_lookup) next to **Relate's own MCP server** (`read_cypher`, `get_schema`) on the same file; an
-  agent skill; `relate skill install`.
+- **Agents:** TailChain's MCP server (why_late, precedents, search_context, similar_delays, what_if_on_time,
+  knock_on_alerts, blast_radius, origins_at, worst_root, flight_lookup) next to **Relate's own MCP server**
+  (`read_cypher`, `get_schema`) on the same file; an agent skill; `relate skill install`.
+- **In the browser:** Relate WASM in a worker holds the whole graph, kept in OPFS for return visits; every answer draws
+  its graph (legs, aircraft, airports, hub bank, FAA program, the derived Decision and any agents' Judgments) from live
+  queries; Your trips is a private Relate store per traveller in the tab; an ontology applies 217 constraints to a
+  copy of the store.
 
 ## Does the graph help agents? Measured
 
@@ -92,8 +109,10 @@ into the next flight, that flight leaves 15+ minutes late 93.4% of the time, aga
 - **Python (standard library + `relate-db` 1.6.0)** for the build, the walk, the CLI and the MCP server; **static ES
   modules** with vendored Relate WASM for the page (no build step); 83+ Cypher statements loaded by name by both.
 - **Trust:** `./judge.sh` verifies the Relate 1.6.0 release signature against Neo4j's key, installs from hash-pinned
-  wheels and passes its checks in about 10 seconds on a fresh clone; CI runs it with 122 Python and 50 node tests,
+  wheels and passes its checks in 5-15 seconds on a fresh clone; CI runs it with 182 Python and 93 node tests,
   which hold the browser's answers to the Python answers word for word.
+- **Every month verified:** all 18 BTS files for January-September match their pinned SHA-256s, and each month
+  reproduces the design's per-month counts (5,298,995 legs); the committed graph holds the demo days.
 - **Generality:** the same rule restated over a domain-free schema agrees with the flight walk on 75,448 of 75,448 legs
   and runs unchanged on a week of Finnish commuter trains.
 
