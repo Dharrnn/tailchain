@@ -3,7 +3,7 @@
   "n": 24,
   "model": "sonnet",
   "gold_rule": "bts-codes-v1",
-  "total_cost_usd": 0.92,
+  "total_cost_usd": 3.12,
   "A": {
    "name": "flight record only",
    "correct": 13,
@@ -62,16 +62,100 @@
    },
    "guessed_wrong": 0
   },
+  "C": {
+   "name": "raw graph (Relate MCP only; stored verdicts still in the file)",
+   "correct": 24,
+   "accuracy": 1.0,
+   "cannot_tell": 6,
+   "no_valid_answer": 0,
+   "cost_usd": 0.98,
+   "confusion": {
+    "CONTROLLABLE": {
+     "CONTROLLABLE": 6,
+     "NOT_CONTROLLABLE": 0,
+     "CANNOT_TELL": 0,
+     "null": 0
+    },
+    "NOT_CONTROLLABLE": {
+     "CONTROLLABLE": 0,
+     "NOT_CONTROLLABLE": 12,
+     "CANNOT_TELL": 0,
+     "null": 0
+    },
+    "CANNOT_TELL": {
+     "CONTROLLABLE": 0,
+     "NOT_CONTROLLABLE": 0,
+     "CANNOT_TELL": 6,
+     "null": 0
+    }
+   },
+   "guessed_wrong": 0,
+   "traversal": {
+    "walked_next_on_tail": 9,
+    "own_row_only": 15,
+    "read_stored_verdict": 24,
+    "no_cypher": 0
+   }
+  },
+  "D": {
+   "name": "raw graph, stored verdicts removed",
+   "correct": 18,
+   "accuracy": 0.75,
+   "cannot_tell": 7,
+   "no_valid_answer": 0,
+   "cost_usd": 1.23,
+   "confusion": {
+    "CONTROLLABLE": {
+     "CONTROLLABLE": 4,
+     "NOT_CONTROLLABLE": 0,
+     "CANNOT_TELL": 2,
+     "null": 0
+    },
+    "NOT_CONTROLLABLE": {
+     "CONTROLLABLE": 1,
+     "NOT_CONTROLLABLE": 10,
+     "CANNOT_TELL": 1,
+     "null": 0
+    },
+    "CANNOT_TELL": {
+     "CONTROLLABLE": 1,
+     "NOT_CONTROLLABLE": 1,
+     "CANNOT_TELL": 4,
+     "null": 0
+    }
+   },
+   "guessed_wrong": 3,
+   "traversal": {
+    "walked_next_on_tail": 23,
+    "own_row_only": 1,
+    "read_stored_verdict": 0,
+    "no_cypher": 0
+   }
+  },
   "gold_counts": {
    "CONTROLLABLE": 6,
    "NOT_CONTROLLABLE": 12,
    "CANNOT_TELL": 6
   },
-  "flips": {
-   "both_right": 13,
-   "only_B_right": 11,
-   "only_A_right": 0,
-   "both_wrong": 0
+  "flips_vs_A": {
+   "B": {
+    "both_right": 13,
+    "only_arm_right": 11,
+    "only_A_right": 0,
+    "both_wrong": 0
+   },
+   "C": {
+    "both_right": 13,
+    "only_arm_right": 11,
+    "only_A_right": 0,
+    "both_wrong": 0
+   },
+   "D": {
+    "both_right": 12,
+    "only_arm_right": 6,
+    "only_A_right": 1,
+    "both_wrong": 5
+   }
   },
   "tailchain_verdict_matches_gold": 24
  },
@@ -105,6 +189,36 @@
      "tool_calls": [
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0461,
+     "turns": 3,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher"
+     ],
+     "cypher_calls": 1,
+     "walked_next_on_tail": false,
+     "read_stored_verdict": true,
+     "own_row_only": true
+    },
+    "D": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0578,
+     "turns": 5,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 3,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -137,6 +251,37 @@
      "tool_calls": [
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.0496,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": true,
+     "own_row_only": false
+    },
+    "D": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.0576,
+     "turns": 5,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 3,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -169,6 +314,37 @@
      "tool_calls": [
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.0515,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": true,
+     "own_row_only": false
+    },
+    "D": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.0628,
+     "turns": 5,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 3,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -202,6 +378,35 @@
       "why_late",
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0383,
+     "turns": 3,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher"
+     ],
+     "cypher_calls": 1,
+     "walked_next_on_tail": false,
+     "read_stored_verdict": true,
+     "own_row_only": true
+    },
+    "D": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0483,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -234,6 +439,36 @@
      "tool_calls": [
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0504,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": false,
+     "read_stored_verdict": true,
+     "own_row_only": true
+    },
+    "D": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0494,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -267,6 +502,35 @@
       "why_late",
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0374,
+     "turns": 3,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher"
+     ],
+     "cypher_calls": 1,
+     "walked_next_on_tail": false,
+     "read_stored_verdict": true,
+     "own_row_only": true
+    },
+    "D": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0523,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -300,6 +564,36 @@
       "why_late",
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0398,
+     "turns": 3,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher"
+     ],
+     "cypher_calls": 1,
+     "walked_next_on_tail": false,
+     "read_stored_verdict": true,
+     "own_row_only": true
+    },
+    "D": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.052,
+     "turns": 5,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 3,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -332,6 +626,36 @@
      "tool_calls": [
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0299,
+     "turns": 3,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher"
+     ],
+     "cypher_calls": 1,
+     "walked_next_on_tail": false,
+     "read_stored_verdict": true,
+     "own_row_only": true
+    },
+    "D": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0514,
+     "turns": 5,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 3,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -364,6 +688,36 @@
      "tool_calls": [
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.0546,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": true,
+     "own_row_only": false
+    },
+    "D": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.0527,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": false,
+     "read_stored_verdict": false,
+     "own_row_only": true
     }
    }
   },
@@ -397,6 +751,35 @@
       "why_late",
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0398,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": false,
+     "read_stored_verdict": true,
+     "own_row_only": true
+    },
+    "D": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0281,
+     "turns": 3,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher"
+     ],
+     "cypher_calls": 1,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -429,6 +812,36 @@
      "tool_calls": [
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.0441,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": true,
+     "own_row_only": false
+    },
+    "D": {
+     "answer": "CONTROLLABLE",
+     "correct": false,
+     "cost_usd": 0.0384,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -462,6 +875,36 @@
       "why_late",
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0313,
+     "turns": 3,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher"
+     ],
+     "cypher_calls": 1,
+     "walked_next_on_tail": false,
+     "read_stored_verdict": true,
+     "own_row_only": true
+    },
+    "D": {
+     "answer": "CANNOT_TELL",
+     "correct": false,
+     "cost_usd": 0.0544,
+     "turns": 5,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 3,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -495,6 +938,35 @@
       "why_late",
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0309,
+     "turns": 3,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher"
+     ],
+     "cypher_calls": 1,
+     "walked_next_on_tail": false,
+     "read_stored_verdict": true,
+     "own_row_only": true
+    },
+    "D": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0433,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -528,6 +1000,35 @@
       "why_late",
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0313,
+     "turns": 3,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher"
+     ],
+     "cypher_calls": 1,
+     "walked_next_on_tail": false,
+     "read_stored_verdict": true,
+     "own_row_only": true
+    },
+    "D": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0419,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -560,6 +1061,37 @@
      "tool_calls": [
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.0666,
+     "turns": 5,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 3,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": true,
+     "own_row_only": false
+    },
+    "D": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": false,
+     "cost_usd": 0.0575,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -593,6 +1125,35 @@
       "why_late",
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0333,
+     "turns": 3,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher"
+     ],
+     "cypher_calls": 1,
+     "walked_next_on_tail": false,
+     "read_stored_verdict": true,
+     "own_row_only": true
+    },
+    "D": {
+     "answer": "CONTROLLABLE",
+     "correct": false,
+     "cost_usd": 0.0483,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -626,6 +1187,35 @@
       "why_late",
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0416,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": false,
+     "read_stored_verdict": true,
+     "own_row_only": true
+    },
+    "D": {
+     "answer": "CANNOT_TELL",
+     "correct": false,
+     "cost_usd": 0.0369,
+     "turns": 3,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher"
+     ],
+     "cypher_calls": 1,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -658,6 +1248,36 @@
      "tool_calls": [
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0328,
+     "turns": 3,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher"
+     ],
+     "cypher_calls": 1,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": true,
+     "own_row_only": false
+    },
+    "D": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0487,
+     "turns": 5,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 3,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -691,6 +1311,36 @@
       "why_late",
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0328,
+     "turns": 3,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher"
+     ],
+     "cypher_calls": 1,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": true,
+     "own_row_only": false
+    },
+    "D": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0517,
+     "turns": 5,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 3,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -723,6 +1373,35 @@
      "tool_calls": [
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0307,
+     "turns": 3,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher"
+     ],
+     "cypher_calls": 1,
+     "walked_next_on_tail": false,
+     "read_stored_verdict": true,
+     "own_row_only": true
+    },
+    "D": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0406,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -756,6 +1435,35 @@
       "why_late",
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0309,
+     "turns": 3,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher"
+     ],
+     "cypher_calls": 1,
+     "walked_next_on_tail": false,
+     "read_stored_verdict": true,
+     "own_row_only": true
+    },
+    "D": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0432,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -789,6 +1497,38 @@
      "tool_calls": [
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0514,
+     "turns": 5,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 3,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": true,
+     "own_row_only": false
+    },
+    "D": {
+     "answer": "NOT_CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0914,
+     "turns": 5,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 3,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -821,6 +1561,38 @@
      "tool_calls": [
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.0419,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": true,
+     "own_row_only": false
+    },
+    "D": {
+     "answer": "CANNOT_TELL",
+     "correct": true,
+     "cost_usd": 0.0738,
+     "turns": 6,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 4,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   },
@@ -854,6 +1626,36 @@
       "why_late",
       "why_late"
      ]
+    },
+    "C": {
+     "answer": "CONTROLLABLE",
+     "correct": true,
+     "cost_usd": 0.0406,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": false,
+     "read_stored_verdict": true,
+     "own_row_only": true
+    },
+    "D": {
+     "answer": "CANNOT_TELL",
+     "correct": false,
+     "cost_usd": 0.0452,
+     "turns": 4,
+     "tool_calls": [
+      "get_schema",
+      "read_cypher",
+      "read_cypher"
+     ],
+     "cypher_calls": 2,
+     "walked_next_on_tail": true,
+     "read_stored_verdict": false,
+     "own_row_only": false
     }
    }
   }

@@ -4,7 +4,7 @@ import unittest
 
 from tests.test_cli_mcp import call, init, mcp_session, tc
 
-NOTE = ("note: AA5376 is sold by American Airlines (AA) and operated by OH as OH5376; "
+NOTE = ("note: AA5376 is sold by American Airlines (AA) and operated by PSA Airlines (OH) as OH5376; "
         "answering for 2026-09-21:OH:5376:DCA")
 
 
@@ -22,7 +22,7 @@ class CodeshareCli(unittest.TestCase):
 
     def test_dl_marketed_regional(self):
         p = tc("why", "DL5863", "--date", "2026-09-21")
-        self.assertIn("is sold by Delta Air Lines (DL) and operated by YX as YX5863", p.stdout.splitlines()[0])
+        self.assertIn("is sold by Delta Air Lines (DL) and operated by Republic Airline (YX) as YX5863", p.stdout.splitlines()[0])
 
     def test_operating_number_has_no_note(self):
         out = tc("why", "OH5376", "--date", "2026-09-21").stdout

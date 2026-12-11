@@ -365,8 +365,10 @@ def marketed_note(carrier, flight, row):
     name = re.sub(r"\s+(Inc\.?|Co\.?|Corp\.?)$", "", row.get("marketing_name") or "")
     sold = f"{name} ({carrier.upper()})" if name else carrier.upper()
     op = row["operating"]
+    op_name = re.sub(r"\s+(Inc\.?|Co\.?|Corp\.?)$", "", row.get("operating_name") or "")
+    by = f"{op_name} ({op[:2]})" if op_name else op[:2]
     return {"flight": f"{carrier.upper()}{int(flight)}", "operated_as": op, "leg_id": row["leg_id"],
-            "text": f"{carrier.upper()}{int(flight)} is sold by {sold} and operated by {op[:2]} as {op}; "
+            "text": f"{carrier.upper()}{int(flight)} is sold by {sold} and operated by {by} as {op}; "
                     f"answering for {row['leg_id']}"}
 
 

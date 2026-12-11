@@ -5,14 +5,23 @@
 Your flight was late and the airline said "late aircraft". TailChain follows the plane back through a Relate graph
 and tells you, or your AI agent, whose delay it really was.
 
-- **Status:** Live (Relate by Neo4j Hackathon 2026, theme "Context, connected")
-- **Last reviewed:** 2026-12-11
-- **Owner:** Dharrnn
+**Judges start here (5 minutes):**
+
+1. **See it:** open **[dharrnn.github.io/tailchain](https://dharrnn.github.io/tailchain/)** (Relate 1.6.0 WASM in
+   your browser; no install, server or keys). The answer and its graph appear at once; the live graph is ready in
+   about 20 s.
+2. **Run it:** `./judge.sh` (verifies Relate's signed release, installs it, passes three checks in about 10 s), then
+   `./tailchain.sh why OH5376 --date 2026-09-21`.
+3. **Watch agents use it:** `claude --mcp-config demo/mcp.json`, or read the real runs in
+   [`demo/agent-runs/`](demo/agent-runs/) and the Judgment Ledger in [`demo/ledger-runs/`](demo/ledger-runs/).
 
 ![Two flights, the same official reason, opposite answers](video/poster.png)
 
-**Live demo:** **[dharrnn.github.io/tailchain](https://dharrnn.github.io/tailchain/)**: Relate 1.6.0 WASM answers in your browser, no install, no server, no keys.
-**Demo video (1:49):** [`video/tailchain-demo.mp4`](video/tailchain-demo.mp4). **Run it locally in one command:** `./judge.sh`.
+**Demo video (1:50):** [`video/tailchain-demo.mp4`](video/tailchain-demo.mp4).
+
+- **Status:** Live (Relate by Neo4j Hackathon 2026, theme "Context, connected")
+- **Last reviewed:** 2026-12-11
+- **Owner:** Dharrnn
 
 ## Use case
 
@@ -212,7 +221,19 @@ agent's answer into its own private Relate store, never the public data.
 claude --mcp-config demo/mcp.json
 ```
 
-**Does the graph make the agent more reliable? Measured.** On 24 late flights that BTS codes "late aircraft", Claude Sonnet answered "was it the airline's own delay?" correctly **24 of 24** times with TailChain's graph tools, against **13 of 24** with only the flight's own record (what a flight-status API gives); 11 of its 13 misses were "cannot tell" on flights the graph could trace. Gold is the independent BTS-codes rule (`bts-codes-v1`), n = 24, one run each, $0.92 in total. Method, limits and every transcript: [`docs/agent-eval.md`](docs/agent-eval.md); to re-grade from the saved transcripts without a key, run `PYTHONPATH=. .venv/bin/python -m tailchain.agent_eval grade`.
+**Does the graph make the agent more reliable? Measured.** On 24 late flights that BTS codes "late aircraft", Claude
+Sonnet answered "was it the airline's own delay?" against the independent BTS-codes rule (`bts-codes-v1`), one run each:
+
+| What the agent could see | Correct |
+|---|---|
+| The flight's own record only (what a flight-status API gives) | 13 / 24 |
+| The raw Relate graph via Relate's own MCP (`read_cypher`), TailChain's stored verdicts removed | **18 / 24** (it walked `NEXT_ON_TAIL` itself in 23 of 24 runs) |
+| The raw Relate graph with TailChain's `Decision` nodes in it | **24 / 24** (it found and cited the stored verdicts) |
+| TailChain's MCP tools | 24 / 24 (relays the tool's verdict, which computes the rule) |
+
+The links alone lift the agent from 13 to 18; the judgments stored in the graph take it to 24. n = 24, one model, $3.12
+for all four arms. Method, limits and transcripts: [`docs/agent-eval.md`](docs/agent-eval.md); to re-grade from the
+saved transcripts without a key, run `PYTHONPATH=. .venv/bin/python -m tailchain.agent_eval grade`.
 
 Real, unedited Claude runs are in [`demo/agent-runs/`](demo/agent-runs/). To teach a coding agent this project,
 copy the skill: `mkdir -p ~/.claude/skills && cp -r skills/tailchain ~/.claude/skills/`. Relate's own skill
@@ -271,7 +292,7 @@ example. Licences and attributions: [`DATA_LICENSES.md`](DATA_LICENSES.md).
 |---|---|
 | Relate and connected context (30) | the walk and the QPP on `NEXT_ON_TAIL`; FAA programs, weather and hub banks linked to each leg; the judgment ledger and `precedents`; the page running Relate WASM; two MCP servers on one file |
 | Functionality and completeness (25) | CLI, MCP server and page give the same answer word for word; `judge.sh`; 122 Python and 50 node tests |
-| Usefulness (20) | same official reason, opposite answers; 203 three-hour delays behind "late aircraft" traced to the airline's own delay; a traveller can ask by ticket number; agents answer 24/24 with the graph vs 13/24 without |
+| Usefulness (20) | same official reason, opposite answers; 203 three-hour delays behind "late aircraft" traced to the airline's own delay; a traveller can ask by ticket number; an agent with only the raw graph answers 18/24, with the stored verdicts 24/24, vs 13/24 from the flight's own record |
 | Documentation and reproducibility (15) | this README; every answer ends with a `verify` command; signed pins; real data with licences |
 | Creativity (10) | delay blame as a graph walk; the same Cypher on Finnish trains; agents citing earlier judgments |
 

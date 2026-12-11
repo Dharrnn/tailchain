@@ -71,10 +71,15 @@ delays of three hours or more trace back to the airline's own delay behind a "la
 
 ## Does the graph help agents? Measured
 
-On 24 late flights that BTS codes "late aircraft", Claude Sonnet answered "was it the airline's own delay?" correctly
-**24 of 24** times with TailChain's graph tools, against **13 of 24** with only the flight's own record (what a
-flight-status API gives). Gold is the independent BTS-codes rule; n = 24, one run each, $0.92 in total; transcripts
-re-grade without a key.
+On 24 late flights that BTS codes "late aircraft", scored against the independent BTS-codes rule (n = 24, one run each,
+Claude Sonnet, $3.12 in total; transcripts re-grade without a key):
+
+- with only the flight's own record (what a flight-status API gives): **13 / 24**;
+- with only the raw Relate graph through Relate's own MCP (`read_cypher`) and TailChain's stored verdicts removed:
+  **18 / 24**, the agent writing its own Cypher walk along `NEXT_ON_TAIL` in 23 of 24 runs;
+- with the raw graph including TailChain's stored `Decision` nodes: **24 / 24**, the agent finding and citing them.
+
+The links lift the agent from 13 to 18; the judgments stored in the graph take it to 24.
 
 The carry rule behind every answer, checked against what happened: when it says an inbound aircraft passes 15+ minutes
 into the next flight, that flight leaves 15+ minutes late 93.4% of the time, against 58.0% for "the inbound was late"
