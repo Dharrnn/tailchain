@@ -56,11 +56,24 @@ class CliTests(unittest.TestCase):
 
     def test_precedents_summary(self):
         p = tc("precedents", "2026-09-21:OH:5376:DCA")
-        self.assertTrue(p.stdout.startswith(
+        self.assertEqual(p.stdout.strip(), (
             "Decided before why:2026-09-21:OH:5376:DCA (not_controllable): 126 rooted at RDU (43 controllable, "
-            "83 not_controllable); 74 NAS at RDU (74 not_controllable); "), p.stdout)
-        self.assertTrue(p.stdout.strip().endswith("5 about N613NN's earlier flights (1 controllable, "
-                                                  "3 not_controllable, 1 untraceable)."), p.stdout)
+            "83 not_controllable); 74 NAS at RDU (74 not_controllable); 17 citing FAA program 20260921-136 "
+            "(17 not_controllable); 5 about N613NN's earlier flights (1 controllable, 3 not_controllable, "
+            "1 untraceable)."))
+
+
+class ClaimTests(unittest.TestCase):
+    def test_claim_counts(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = tc("claim", "--flight", "OH5376", "--date", "2026-09-21", "--out", str(Path(d) / "claim.rl"))
+            self.assertEqual(p.returncode, 0, p.stderr)
+            self.assertRegex(p.stdout.splitlines()[0], r"claim\.rl: the claim for 2026-09-21:OH:5376:DCA "
+                             r"\(not_controllable\) from bundles/demo\.rl, 14 nodes and 15 relationships, sha256 [0-9a-f]{64}$")
+
+    def test_memory_refuses_public_store(self):
+        p = tc("mcp", "--memory", "bundles/x", stdin="")
+        self.assertNotEqual(p.returncode, 0)
 
 
 class McpTests(unittest.TestCase):
@@ -171,7 +184,7 @@ class McpTests(unittest.TestCase):
             self.assertEqual((a["seq"], b["seq"]), (1, 2))
             self.assertEqual(a["decision_id"], "why:2026-09-21:OH:5376:DCA@agent")
             pr = json.loads(out[4]["result"]["content"][0]["text"])
-            self.assertTrue(pr["summary"].startswith("You asked about this before: 1 (not_controllable). "))
+            self.assertTrue(pr["summary"].startswith("You asked about this before: 1 (1 not_controllable). "))
 
 
 if __name__ == "__main__":

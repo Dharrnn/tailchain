@@ -93,3 +93,69 @@ def register(sub, common):
     m = common(sub.add_parser("mcp", help="the MCP server on stdio"))
     m.add_argument("--memory")
     m.set_defaults(fn=cmd_mcp)
+    register_claim(sub, common)
+
+
+def cmd_claim(args):
+    """One flight's claim file: a private .rl holding a Trip, the Decision with its chain and citations, the queries
+    behind it (SHA-256) and the US DOT commitment (replicate/03 §6, 11 §4)."""
+    import hashlib
+    from pathlib import Path
+
+    import relate
+
+    from tailchain import cli, decisions, memory
+
+    leg = args.leg_id or args.flight
+    if not leg:
+        raise SystemExit("claim: pass --flight FL --date D, or --leg-id ID")
+    date = args.date or (leg[:10] if graph.LEG_RE.match(leg) else None)
+    db = _store(args, date)
+    try:
+        leg_id = graph.resolve_leg(db, leg, args.date, verb="claim")
+    except graph.Ambiguous as e:
+        print(str(e))
+        return 2
+    graph.require_date(db, leg_id[:10])
+    why = cli.why_answer(db, leg_id, as_of=args.as_of)
+    if not why["found"]:
+        print(f"no leg {leg_id} in this store")
+        return 1
+    waits = graph.run(db, "root_waits", {"id": why["root"]["leg_id"]}) if why.get("root") else []
+    by = "tailchain"
+    flight = f"{why['path'][0]['carrier']}{why['path'][0]['flight']}"
+    trip = f"claim-{flight}-{leg_id[:10]}"
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if out.exists():
+        out.unlink()
+    conn = relate.connect(str(out))
+    cur = conn.cursor()
+    cur.execute(graph.statement("memory_trip"), {"trip": trip, "name": f"{flight} {leg_id[:10]}",
+                                                 "leg": {"leg_id": leg_id, "flight": flight, "date": leg_id[:10]}})
+    cur.execute(graph.statement("memory_record"), memory.params(why, waits, by, trip))
+    queries = [{"file": f, "text": (graph.ROOT / f).read_text(),
+                "sha256": hashlib.sha256((graph.ROOT / f).read_bytes()).hexdigest()} for f in decisions.QUERY_FILES]
+    cur.execute(graph.statement("claim_extras"), {"trip": trip, "queries": queries})
+    conn.commit()
+    cur.execute("MATCH (n) RETURN count(n) AS n")
+    nodes = cur.fetchall()[0]["n"]
+    cur.execute("MATCH ()-[r]->() RETURN count(r) AS n")
+    rels = cur.fetchall()[0]["n"]
+    conn.close()
+    sha = hashlib.sha256(out.read_bytes()).hexdigest() if out.is_file() else "(directory store)"
+    print(f"{out}: the claim for {leg_id} ({why['decision']}) from {cli._rel(db.path)}, {nodes} nodes and {rels} "
+          f"relationships, sha256 {sha}")
+    print(f"summary: {why['summary']}")
+    print(f"open it: tools/relate query --database {out} \"MATCH (t:Trip)-[:HAS_DECISION]->(d:Decision)-[:ABOUT]->"
+          f"(l:LegRef) RETURN t.name AS trip, l.flight AS flight, d.verdict AS verdict, d.cause AS cause\"")
+    return 0
+
+
+def register_claim(sub, common):
+    c = common(sub.add_parser("claim", help="one flight's claim file (a private .rl)"))
+    c.add_argument("--flight")
+    c.add_argument("--leg-id")
+    c.add_argument("--date")
+    c.add_argument("--out", required=True)
+    c.set_defaults(fn=cmd_claim)

@@ -546,7 +546,8 @@ def _precedents(db, args):
                                                  f"decided nothing about it (it decides legs 15+ min late or "
                                                  f"cancelled)"})
     d = graph.run(db, "decision", {"id": leg_id})[0]
-    d = {**d, "decision_id": d["decision_id"], "root_airport": d["root_airport"], "derived": True}
+    d = {k: d[k] for k in ("decision_id", "verdict", "cause", "root_leg_id", "root_airport", "hops_back", "at", "via",
+                           "cites", "derived", "method", "query_hash", "computed_at")} | {"tail": d["tail"]}
     rows = graph.run(db, "precedents", {"id": leg_id})
     asked = []
     memory = _session.get("memory")

@@ -50,6 +50,23 @@ def subset(parts, dates=DEMO_DATES, faa=None):
                 banks=banks, departs_in=dep_in, arrives_in=arr_in, faa=faa)
 
 
+def compact(path: Path):
+    """relate clone into a fresh file, then replace: the writes leave a WAL in the store (04 §1, §4)."""
+    import os, subprocess
+    cli = Path("tools/relate")
+    if not cli.exists():
+        print("  (tools/relate missing: store left uncompacted; run scripts/get-relate-cli.sh)")
+        return
+    tmp = path.with_suffix(".clone.rl")
+    if tmp.exists():
+        tmp.unlink()
+    subprocess.run([str(cli), "clone", str(path), str(tmp)], check=True, capture_output=True,
+                   env={**os.environ, "RELATE_TELEMETRY": "off"})
+    before = path.stat().st_size
+    os.replace(tmp, path)
+    print(f"  compacted {path}: {before / 1e6:.1f} -> {path.stat().st_size / 1e6:.1f} MB")
+
+
 def main(out="bundles/demo.rl", computed_at="2026-12-10"):
     carriers = build.load_carriers(RAW / "ref" / "unique_carriers.csv")
     parts = month_parts()
@@ -60,6 +77,7 @@ def main(out="bundles/demo.rl", computed_at="2026-12-10"):
     print(json.dumps(counts, indent=1))
     from tailchain import decisions
     print(decisions.run(out, computed_at))
+    compact(Path(out))
     print(f"built {out}")
 
 

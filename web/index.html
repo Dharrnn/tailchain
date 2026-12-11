@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TailChain: blame follows the plane</title>
+<meta name="description" content="40% of US flight-delay minutes have one official reason: the plane arrived late. TailChain follows the plane back through a Relate graph, running in your browser, to the flight where the delay started, and says whether it was the airline.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111113'/%3E%3Ccircle cx='9' cy='20' r='3.2' fill='%23b45309'/%3E%3Ccircle cx='23' cy='12' r='3.2' fill='%23fff'/%3E%3Cpath d='M11.5 18.3 20.5 13.7' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="first.css">
+<link rel="modulepreload" href="app.js">
+</head>
+<body data-sec="why">
+<a class="skip" href="#why">Skip to the content</a>
+<header class="bar">
+  <a class="mark" href="./" aria-label="TailChain, home">
+    <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#111113"/><circle cx="9" cy="20" r="3.2" fill="#b45309"/><circle cx="23" cy="12" r="3.2" fill="#fff"/><path d="M11.5 18.3 20.5 13.7" stroke="#fff" stroke-width="2"/></svg>
+    TailChain
+  </a>
+  <nav class="secnav" aria-label="Sections">
+    <a href="#why" data-sec="why" aria-current="page">Why was it late?</a>
+    <a href="#hood" data-sec="hood">Under the hood</a>
+  </nav>
+  <div id="livebadge" class="livebadge" role="status" aria-live="polite" title="Precomputed answers while Relate 1.6.0 loads the graph into this tab">
+    <span class="dot" aria-hidden="true"></span><span class="t vh">Relate 1.6.0 is loading the graph into this tab</span><span class="ts" aria-hidden="true">Relate 1.6.0 loading</span><span class="lt" hidden></span>
+  </div>
+</header>
+
+<main>
+<section id="why" class="sec" aria-labelledby="why-h">
+  <div class="intro">
+    <div>
+      <h1 id="why-h">Same official reason. Opposite answers.</h1>
+      <p class="s-sub">40% of US flight-delay minutes have one official reason: the plane arrived late.<sup><a href="#fn1" aria-label="footnote 1">1</a></sup> TailChain follows each plane back to the flight where its delay began, and reads that flight’s own record.</p>
+      <p class="s-what">A Relate graph in this tab: <b>Relate 1.6.0</b>, Neo4j’s embedded graph database, running in your browser. Agents get the same walk as MCP tools.</p>
+    </div>
+    <div class="pair" id="pair" aria-label="The two flights of the story">
+      <button type="button" class="pcard outside" data-f="OH5376" data-d="2026-09-21" aria-pressed="false">
+        <div class="pf">OH5376 · 21 Sep</div><div class="pr">Washington → Grand Rapids, +140 min</div>
+        <div class="pofficial">Officially: <s>the plane arrived late</s></div>
+        <div class="pv">Not the airline.</div><div class="pw">Air traffic at Raleigh, three flights back.</div>
+      </button>
+      <button type="button" class="pcard airline" data-f="DL1018" data-d="2026-09-20" aria-pressed="false">
+        <div class="pf">DL1018 · 20 Sep</div><div class="pr">Fort Lauderdale → Raleigh, +377 min</div>
+        <div class="pofficial">Officially: <s>the plane arrived late</s></div>
+        <div class="pv">The airline.</div><div class="pw">Its own delay at Tampa, two flights back.</div>
+      </button>
+    </div>
+  </div>
+
+  <div class="lookrow">
+    <form id="lookup" role="search" aria-label="Look up any flight" aria-describedby="lookup-hint">
+      <label for="flight">Any flight</label>
+      <input id="flight" name="flight" placeholder="e.g. DL1018" maxlength="7" autocomplete="off" spellcheck="false" autocapitalize="characters">
+      <label class="vh" for="date">Date</label>
+      <select id="date" name="date">
+        <option value="2026-09-19">19 Sep 2026</option><option value="2026-09-20">20 Sep 2026</option>
+        <option value="2026-09-21" selected>21 Sep 2026</option><option value="2026-09-22">22 Sep 2026</option>
+        <option value="2026-09-23">23 Sep 2026</option>
+      </select>
+      <button class="btn" type="submit">Look up</button>
+    </form>
+    <div class="chips" id="suggest" role="group" aria-label="Example flights">
+      <span class="chips-l">Try</span>
+      <button type="button" class="chip" data-f="OH5376" data-d="2026-09-21" aria-pressed="false"><span class="sd outside"></span><b>OH5376, 21 Sep</b> the story’s flight</button>
+      <button type="button" class="chip" data-f="DL1018" data-d="2026-09-20" aria-pressed="false"><span class="sd airline"></span><b>DL1018, 20 Sep</b> the airline's own</button>
+      <button type="button" class="chip" data-f="YX3459" data-d="2026-09-21" aria-pressed="false"><span class="sd"></span><b>YX3459, 21 Sep</b> can't tell</button>
+      <button type="button" class="chip" data-f="DL3161" data-d="2026-09-21" aria-pressed="false"><span class="sd outside"></span><b>DL3161, 21 Sep</b> delay added on the way</button>
+    </div>
+  </div>
+  <p class="vh" id="lookup-hint">Carrier code and flight number, for example DL1018, and a date in the demo bundle (leg dates 2026-09-19..23, every US flight BTS reports). Lookups run on the live store in this tab.</p>
+  <p class="loadline" id="loadline" role="status" aria-live="polite"><span class="bar" aria-hidden="true"><i></i></span><span class="lt">Starting Relate 1.6.0 WASM in a worker…</span></p>
+
+  <section class="answer pending" id="answer" aria-live="polite" tabindex="-1" aria-label="The answer">
+    <p class="q">Was it the airline?</p>
+    <h2 class="a">Looking up OH5376 on 21 Sep 2026.</h2>
+    <p class="sub">The live store is opening in this page; the answer appears here as soon as it is open.</p>
+  </section>
+
+  <section class="chainwrap" id="chainwrap" hidden aria-label="The plane's day">
+    <p class="chaincap" id="chaincap"></p>
+    <div class="chain"><ol class="strip" id="strip" aria-label="The plane's flights that day, earliest first"></ol></div>
+  </section>
+
+  <div class="steps" id="steps" hidden>
+    <button type="button" class="step" id="back" aria-pressed="true" aria-controls="dir"><span class="t">Back to where it started</span><span class="num"></span></button>
+    <span class="links">
+      <button type="button" class="linkish" id="graphbtn" aria-pressed="false" aria-controls="graph">See it as a graph</button>
+      <button type="button" class="linkish" id="cypher" aria-haspopup="dialog">The Cypher behind it</button>
+    </span>
+  </div>
+
+  <section class="graphwrap" id="graph" hidden aria-labelledby="graph-h">
+    <div class="dir-head"><h2 id="graph-h">The walk, in the graph</h2>
+      <p>Each flight is a <code>:Leg</code> node; <code>NEXT_ON_TAIL</code> links it to the same plane’s next flight. The walk goes back while each turn still passed 15 min or more on, and stops where the delay began.</p></div>
+    <div id="graphsvg"></div>
+    <p class="ginsp" id="ginsp" aria-live="polite">Select a node for its properties.</p>
+  </section>
+
+  <section class="dir" id="dir" hidden aria-labelledby="dir-h"></section>
+</section>
+
+<section id="hood" class="sec hood" aria-labelledby="hood-h" hidden>
+  <h1 id="hood-h">Under the hood</h1>
+  <p class="seclede">The graph this page holds and your own Cypher against it, on the same Relate 1.6.0 WASM store in this tab.</p>
+  <div class="hblock" id="hood-graph">
+    <h2>The graph in this tab</h2>
+    <p class="lede" id="store-lede">Counted live once the whole graph has loaded.</p>
+    <div class="counts" id="counts-labels"></div>
+    <div class="counts" id="counts-types"></div>
+  </div>
+  <div class="hblock" id="hood-cypher">
+    <h2>Run your own Cypher</h2>
+    <h3>Your statement, on the live store, read-only</h3>
+    <p class="lede">Runs in the same worker, against the same live store. Writes are refused; results are capped at 200 rows; Relate stops a statement still running after 15 s.</p>
+    <div class="examples" id="cy-examples"></div>
+    <p style="margin-top:16px"><label class="cylabel" for="cy-text">Cypher statement <small>(Ctrl or Cmd + Enter runs it)</small></label></p>
+    <textarea id="cy-text" rows="9" spellcheck="false"></textarea>
+    <p class="cytype" id="cy-type" aria-live="polite"></p>
+    <div class="cyrow"><button class="btn" id="cy-run" type="button" disabled>Run</button><span class="hint" id="cy-mode">Waits for the live store.</span></div>
+    <p class="cystatus" id="cy-status" role="status" aria-live="polite"></p>
+    <details class="plan" id="cy-plan-wrap" hidden><summary>The PROFILE plan</summary><pre class="code" id="cy-plan"></pre></details>
+    <div id="cy-result"></div>
+  </div>
+</section>
+</main>
+
+<footer class="hfoot">
+  <div class="fin">
+    <span id="data-badge" role="note" title="Leg dates are local departure dates: the 23rd holds one Guam leg, UA200 GUM-HNL, that leaves on the 22nd UTC">Real data: BTS On-Time, demo bundle 2026-09-19..23; full stores Jan-Sep 2026 via CLI; fetched 2026-12-09</span>
+    <p>Relate 1.6.0 WASM (Apache-2.0). Runs the same Cypher files as the Python CLI. No server, no keys.</p>
+    <p class="fn" id="fn1">1 Official record: BTS On-Time Performance, every reported US flight, Jan-Sep 2026. 40.1% of delay minutes are coded “late-arriving aircraft”. A root is TailChain’s inference from BTS’s own minutes and the scheduled rotation; “BTS agrees” is a consistency check with the airlines’ codes, not a confirmation. FAA programs are associations by a published rule: in force while a plane waited, never named as the cause.</p>
+  </div>
+</footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-h">
+  <div class="sheet-in">
+    <button class="btn quiet sheet-close" type="button" id="sheet-x">Close</button>
+    <h2 id="sheet-h">The Cypher behind this answer.</h2>
+    <p class="lead" id="sheet-lead"></p>
+    <div id="sheet-body"></div>
+    <p style="margin-top:26px"><a href="#hood-cypher" id="sheet-own">Run your own read-only Cypher on the same store (Under the hood)</a></p>
+  </div>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -212,14 +212,11 @@ def bank_leg(i, minute, origin="ORD", dest="DEN", date="2026-09-20", block=120):
 
 
 class TestHubBanks(unittest.TestCase):
-    def setUp(self):
-        # 50 marketed departures per day on one date makes ORD a UA hub.
-        self.legs = [bank_leg(i, m) for i, m in enumerate(list(range(0, 60, 2)) + [100] * 10 + list(range(300, 320)))]
-        self.legs = self.legs[:30] + self.legs[30:]
-        self.marketed = {l["id"]: ("UA", 1) for l in self.legs}
-
     def test_below_threshold_is_no_hub(self):
-        self.assertEqual(build.hub_banks(self.legs, self.marketed, TZ)[0], [])
+        legs = [bank_leg(i, i) for i in range(49)]  # 49 marketed departures on one date: under the 50/day rule
+        self.assertEqual(build.hub_banks(legs, {l["id"]: ("UA", 1) for l in legs}, TZ)[0], [])
+        legs.append(bank_leg(49, 49))
+        self.assertEqual(len(build.hub_banks(legs, {l["id"]: ("UA", 1) for l in legs}, TZ)[0]), 1)
 
     def make_hub(self):
         # 60 departures: 30 spaced 2 min (span 58), 10 at +100 (gap 42 > 20 -> new wave), 20 at +300.. (new wave)
@@ -232,7 +229,7 @@ class TestHubBanks(unittest.TestCase):
         self.assertEqual([b["id"] for b in banks], ["UA:ORD:2026-09-20:01", "UA:ORD:2026-09-20:02", "UA:ORD:2026-09-20:03"])
         self.assertEqual([b["departures"] for b in banks], [30, 10, 20])
         self.assertEqual(departs["L0"], "UA:ORD:2026-09-20:01")
-        self.assertEqual(departs["L40"], "UA:ORD:2026-09-20:02")
+        self.assertEqual(departs["L35"], "UA:ORD:2026-09-20:02")
 
     def test_wave_span_limit_splits_a_continuous_stream(self):
         # one departure every 10 min for 70 departures: gaps are fine but a wave spans at most 60 min
