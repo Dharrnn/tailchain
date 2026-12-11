@@ -65,8 +65,8 @@ delays of three hours or more trace back to the airline's own delay behind a "la
 - **What-if in a rolled-back transaction:** "If OH5626 had left on time, N613NN's next 8 legs would have arrived with
   696 fewer delay minutes (4 late legs → 0)", simulated in a Relate transaction and rolled back, the store verified
   unchanged.
-- **Agents:** TailChain's MCP server (why_late, precedents, search_context, what_if_on_time, blast_radius, origins_at,
-  worst_root, flight_lookup) next to **Relate's own MCP server** (`read_cypher`, `get_schema`) on the same file; an
+- **Agents:** TailChain's MCP server (why_late, precedents, search_context, what_if_on_time, knock_on_alerts,
+  blast_radius, origins_at, worst_root, flight_lookup) next to **Relate's own MCP server** (`read_cypher`, `get_schema`) on the same file; an
   agent skill; `relate skill install`.
 
 ## Does the graph help agents? Measured

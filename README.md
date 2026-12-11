@@ -140,6 +140,26 @@ Decided before why:2026-09-21:OH:5376:DCA (not_controllable): 126 rooted at RDU 
 - **Full-text `SEARCH`, then the graph** (`./tailchain.sh search thunderstorms chicago`, MCP `search_context`): one
   Cypher 25 statement finds the FAA programs, then walks to the flights that waited while each was in force and the
   verdicts that cite it (the O'Hare ground stop of 19 Sep: 60 flights waited, 179 Decisions cite it).
+- **Read forward: a live replay** (`replay`, `watch`, MCP `knock_on_alerts`). `replay` writes one real day into a
+  directory store commit by commit, as if live; `watch` follows that store with Relate's live read-only mode and flags
+  flights that will inherit a delay, with how far ahead. On 21 Sep it flags the hero at 21:30Z:
+  `OH5376 DCA→GRR sched 00:58Z +178 carried (3 h 28 min ahead)`. Over the whole day 83.5% of its late-inbound alerts
+  were right, with a median warning of 193 minutes (`results/live_alert_quality.json`; one development day, scored
+  after the fact). Run the replay, then follow it from a second terminal while it runs:
+
+  ```bash
+  ./tailchain.sh replay --day 2026-09-21 --from-store bundles/demo.rl --into stores/live/hero --start 2026-09-21T21:00 --end 2026-09-21T22:30 --speed 60
+  ```
+
+  ```bash
+  ./tailchain.sh watch --live stores/live/hero --duration 120
+  ```
+
+- **On the page:** under every answer, the graph card (legs, aircraft, airports, hub bank, FAA program, the derived
+  Decision), "Decided before" (TailChain's precedents), the forward panel and the hub-bank card ("35 departures it could
+  not connect to at Washington and Philadelphia"), a blast-radius map and a 19-23 Sep event replay under "Under the
+  hood", and **Your trips**: a private Relate store in your browser (OPFS) with Undo and a claim export. The demo graph
+  is kept in OPFS, so a return visit opens it read-only without a download.
 - **Is the carry rule right?** When it says an inbound aircraft passes 15+ minutes into the next flight, that flight
   leaves 15+ minutes late 93.4% of the time, against 58.0% for "the inbound was late" (F1 0.648 vs 0.584 over 66,435
   legs; descriptive, after the fact: [`docs/backtest.md`](docs/backtest.md)).
@@ -183,9 +203,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 Then open `http://127.0.0.1:8000/web/?flight=OH5376&date=2026-09-21`. If port 8000 is taken, use another, for example
 8080. The answer paints at once from precomputed rows; the live graph is ready in about 20 s.
 
-**Agents.** `demo/mcp.json` starts two MCP servers on the same file: `tailchain` (six read-only domain tools:
-`why_late`, `blast_radius`, `flight_lookup`, `origins_at`, `worst_root`, `precedents`) and `relate` (Relate's own
-`read_cypher` and `get_schema`). With `--memory DIR`, TailChain's server adds `record_decision`, which writes an
+**Agents.** `demo/mcp.json` starts two MCP servers on the same file: `tailchain` (nine read-only domain tools:
+`why_late`, `precedents`, `search_context`, `what_if_on_time`, `knock_on_alerts`, `blast_radius`, `flight_lookup`,
+`origins_at`, `worst_root`) and `relate` (Relate's own `read_cypher` and `get_schema`). With `--memory DIR`, TailChain's server adds `record_decision`, which writes an
 agent's answer into its own private Relate store, never the public data.
 
 ```bash
