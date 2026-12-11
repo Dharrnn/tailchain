@@ -181,7 +181,7 @@ export function phaseSteps(demo, plan, i, batch = 5000) {
     if (rows === undefined || rows === null) return;
     for (let k = 0; k < rows.length; k += b) {
       const slice = rows.slice(k, k + b);
-      steps.push({ n: slice.length, fn: (db) => run(db, statement, { ...params, rows: slice }) });
+      steps.push({ n: slice.length, k: statement.slice(0, 60), fn: (db) => run(db, statement, { ...params, rows: slice }) });
     }
   };
   const ph = plan.phases[i];
@@ -198,7 +198,7 @@ export function phaseSteps(demo, plan, i, batch = 5000) {
     add(arr(demo.advisories), LOAD_ADVISORIES);
     for (const [key, st] of FAA_STATIC) add(arr(demo[key]), st);
   }
-  add(ph.legs, LOAD_LEGS, undefined, i === 0 ? batch : 2500);
+  add(ph.legs, LOAD_LEGS, undefined, i === 0 ? batch : 1000);
   add(arr(demo.next).filter((r) => (mine.has(r[0]) || mine.has(r[1])) && loaded(r[0]) && loaded(r[1])), LOAD_NEXT);
   if (arr(demo.carriers).length) add(ph.legs.map((r) => [r[0], r[2], r[4]]), LOAD_FLOWN_OPERATED);
   add(linksOf('marketed'), LOAD_MARKETED);
@@ -214,25 +214,27 @@ export function phaseSteps(demo, plan, i, batch = 5000) {
     return first;
   };
   plan.bankFirst ??= firstUse(['departs_in', 'arrives_in']);
-  plan.wxFirst ??= firstUse(['dep_weather', 'arr_weather']);
   add(arr(demo.banks).filter((b) => (plan.bankFirst.get(b[0]) ?? (last ? i : -1)) === i), LOAD_BANKS);
   add(linksOf('departs_in'), linkLoader('DEPARTS_IN', 'Bank'));
   add(linksOf('arrives_in'), linkLoader('ARRIVES_IN', 'Bank'));
-  add(arr(demo.weather).filter((w) => (plan.wxFirst.get(w[0]) ?? (last ? i : -1)) === i), LOAD_WEATHER);
-  add(linksOf('dep_weather'), linkLoader('DEP_WEATHER', 'WeatherHour'));
-  add(linksOf('arr_weather'), linkLoader('ARR_WEATHER', 'WeatherHour'));
   if (i === 0) add(arr(demo.events), LOAD_EVENTS);
   return steps;
 }
 
+// The weather hours (no answer on the first screen reads them) load after the last day, before the Decisions.
+// A deviation from 08 §4's per-phase weather; queries that read them wait for the whole graph (WAIT_FULL).
+export const WAIT_FULL = new Set(['weather', 'x_weather']);
 export function decisionSteps(demo, batch = 5000) {
   const steps = [];
   const add = (rows, statement, params) => {
     for (let k = 0; k < arr(rows).length; k += batch) {
       const slice = rows.slice(k, k + batch);
-      steps.push({ n: slice.length, fn: (db) => run(db, statement, { ...params, rows: slice }) });
+      steps.push({ n: slice.length, k: statement.slice(0, 60), fn: (db) => run(db, statement, { ...params, rows: slice }) });
     }
   };
+  add(demo.weather, LOAD_WEATHER);
+  add(demo.dep_weather, linkLoader('DEP_WEATHER', 'WeatherHour'));
+  add(demo.arr_weather, linkLoader('ARR_WEATHER', 'WeatherHour'));
   if (arr(demo.decisions).length && demo.decision_meta) {
     add(demo.decisions, LOAD_DECISIONS, demo.decision_meta);
     add(demo.rooted_at, decisionLink('ROOTED_AT', 'Leg'));
@@ -290,8 +292,8 @@ export function reacher(demo, rows) {
     forward: (p, i) => walkIds(i.next, p.id, 6),
     x_prev: (p, i) => walkIds(i.prev, p.id, 1),
     x_next: (p, i) => walkIds(i.next, p.id, 1),
-    x_leg: ONE, x_airports: ONE, x_aircraft: ONE, x_carriers: ONE, x_faa: ONE, x_weather: ONE, x_banks: ONE,
-    aircraft: ONE, advisory: ONE, weather: ONE, root_waits: ONE,
+    x_leg: ONE, x_airports: ONE, x_aircraft: ONE, x_carriers: ONE, x_faa: ONE, x_banks: ONE,
+    aircraft: ONE, advisory: ONE, root_waits: ONE,
     legs: (p) => ids(p.ids),
     x_exposed: (p, i) => [p.id, ...(i.deps.get(i.lands.get(p.id)) ?? [])],
     bank: (p, i) => ids(p.ids).flatMap((id) => [id, ...(i.deps.get(i.lands.get(id)) ?? [])]),

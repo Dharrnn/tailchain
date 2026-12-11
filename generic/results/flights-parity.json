@@ -1,0 +1,45 @@
+{
+ "legs": 75448,
+ "agree": 75448,
+ "mismatches": [],
+ "decisions": {
+  "not_controllable": 11179,
+  "not_late": 53125,
+  "untraceable": 2803,
+  "controllable": 8341
+ },
+ "rules": {
+  "self": 11601,
+  "none": 55148,
+  "walk": 8323,
+  "cancelled_upstream": 363,
+  "cancelled_inbound": 13
+ },
+ "cascade": [
+  {
+   "cause_class": "not_controllable",
+   "origins": 6298,
+   "origin_min": 454118,
+   "reached": 5176,
+   "knock_on_min": 313538,
+   "multiplier": 1.69
+  },
+  {
+   "cause_class": "controllable",
+   "origins": 5764,
+   "origin_min": 453675,
+   "reached": 4379,
+   "knock_on_min": 210906,
+   "multiplier": 1.465
+  },
+  {
+   "cause_class": "uncoded",
+   "origins": 482,
+   "origin_min": 56050,
+   "reached": 310,
+   "knock_on_min": 19448,
+   "multiplier": 1.347
+  }
+ ],
+ "seconds": 81
+}

@@ -207,6 +207,7 @@ ol.strip { list-style: none; margin: 0; padding: 0; display: flex; align-items: 
 .col.root { background: var(--rw); border-color: var(--rb); box-shadow: 0 0 0 3px var(--rw), var(--shadow-sm); }
 .col.root .fig, .col.root h3 { color: var(--rc); }
 .col.asked { border-color: var(--ink); }
+.col.asked details { margin-top: auto; }
 .cols.outside { --rc: var(--outside); --rw: var(--outside-wash); --rb: var(--outside-border); }
 .cols.airline { --rc: var(--airline); --rw: var(--airline-wash); --rb: var(--airline-border); }
 .cols.unknown { --rc: var(--ink-2); --rw: var(--wash); --rb: var(--rule-strong); }
@@ -306,7 +307,7 @@ footer .fin { max-width: 1320px; margin: 0 auto; display: grid; gap: 8px; font-s
   .pair { grid-template-columns: 1fr; }
   .lookrow { gap: 12px; }
   #lookup { width: 100%; }
-  #lookup label { width: 100%; }
+  #lookup label:not(.vh) { width: 100%; }
   #lookup input { flex: 1 1 100px; }
   #lookup select { flex: 1 1 120px; }
   .answer { padding: 20px 18px 18px; }

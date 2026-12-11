@@ -1,0 +1,104 @@
+{
+ "week": "2026-11-30",
+ "min_turn": 8,
+ "stats": {
+  "trains": 11819,
+  "jobs_dropped_duplicate_id": 0,
+  "links_dropped": 52,
+  "min_turn_samples": 172
+ },
+ "coverage": {
+  "trains": 11819,
+  "jobs": 8748,
+  "jobs_with_unit": 6777,
+  "units": 132,
+  "links": 7072,
+  "multi_inbound_jobs": 384,
+  "late_jobs": 857,
+  "late_with_coded_row": 768,
+  "late_with_no_unit": 410,
+  "cancelled": 16,
+  "cancelled_with_cause": 0,
+  "cause_minutes_by_class": {
+   "controllable": 2847,
+   "not_controllable": 7581,
+   "unknown": 521,
+   "inherited": 402
+  },
+  "min_turn": {
+   "median": 8,
+   "n": 172,
+   "p10": 5,
+   "p90": 166
+  },
+  "inherited_check": {
+   "late_jobs_with_unit_coded_inherited": 29,
+   "walk_finds_earlier_job": 27,
+   "minutes_equal": 9,
+   "median_abs_difference": 1
+  }
+ },
+ "store_rows": {
+  "CauseClass": 70,
+  "Location": 63,
+  "Resource": 132,
+  "Job": 8748,
+  "FROM": 8748,
+  "TO": 8748,
+  "USES": 9038,
+  "CAUSE": 1732,
+  "NEXT_ON_RESOURCE": 7072,
+  "bytes": 1531904
+ },
+ "decisions": {
+  "not_late": 7875,
+  "controllable": 173,
+  "not_controllable": 562,
+  "untraceable": 138
+ },
+ "rules": {
+  "none": 7988,
+  "self": 707,
+  "walk": 52,
+  "cancelled_upstream": 1
+ },
+ "cascade": [
+  {
+   "cause_class": "not_controllable",
+   "origins": 528,
+   "origin_min": 3635,
+   "reached": 73,
+   "knock_on_min": 260,
+   "multiplier": 1.072
+  },
+  {
+   "cause_class": "controllable",
+   "origins": 165,
+   "origin_min": 1232,
+   "reached": 23,
+   "knock_on_min": 69,
+   "multiplier": 1.056
+  },
+  {
+   "cause_class": "uncoded",
+   "origins": 90,
+   "origin_min": 444,
+   "reached": 7,
+   "knock_on_min": 13,
+   "multiplier": 1.029
+  },
+  {
+   "cause_class": "unknown",
+   "origins": 22,
+   "origin_min": 179,
+   "reached": 2,
+   "knock_on_min": 2,
+   "multiplier": 1.011
+  }
+ ],
+ "example_lines": [
+  "Z 9864 LH\u2192HKI (2026-12-04:9864:LH): controllable; root 2026-12-04:9863:HKI 1 job(s) back by rule 'walk', cause K2 (Kalustovika, controllable, 25 min)\n  Z 9864 LH\u2192HKI 24 <- Z 9863 HKI\u2192LH 30",
+  "Z 9863 HKI\u2192LH (2026-12-04:9863:HKI) delay 30: 3 later job(s) on its resource within 6 moves, 2 reached by its delay, 21 knock-on min\n  +1 Z 9864 LH\u2192HKI delay 24 passed in 19, knock-on 19\n  +2 R 9729 HKI\u2192RI delay 2 passed in 6, knock-on 2\n  +3 R 9730 RI\u2192HKI delay 1"
+ ],
+ "attribution": "Source: Fintraffic / digitraffic.fi, license CC 4.0 BY"
+}

@@ -43,7 +43,9 @@ function waitFor(name, params) {
   if (state.failed) return Promise.reject(new Error(state.failed));
   if (ready(name, params)) return Promise.resolve(0);
   const t = performance.now();
-  return new Promise((resolve, reject) => waiters.push({ name, params, resolve: () => resolve(performance.now() - t), reject }));
+  inflight--;   // a message waiting for data must not hold the loader that brings it
+  return new Promise((resolve, reject) => waiters.push({ name, params,
+    resolve: () => { inflight++; resolve(performance.now() - t); }, reject: (e) => { inflight++; reject(e); } }));
 }
 function wake() {
   const keep = [];
@@ -90,15 +92,22 @@ function readyMsg(phase) {
   const phases = state.plan.phases.map((p, i) => ({ name: p.name, label: p.label, legs: p.legs.length, done: Boolean(state.done[i]) }));
   post({ type: 'ready', phase, core: Boolean(state.done[0]), full: state.full, phases, loaded: state.loaded,
     total: state.total, store: 'memory', kept: false, readOnly: false, legs: state.plan.rows.length,
-    dates: state.demo?.meta?.dates ?? [], meta: state.demo?.meta ?? null, ms: Math.round(performance.now() - state.t0) });
+    dates: state.demo?.meta?.dates ?? [], meta: state.demo?.meta ?? null, ms: Math.round(performance.now() - state.t0), marks: state.marks });
 }
 
 const yieldNow = () => new Promise((r) => setTimeout(r, 0));
+// The page's reads come first: while a message is in flight, or one arrived in the last 250 ms, the loader waits.
+let inflight = 0, lastMsg = 0;
+async function politeYield() {
+  await yieldNow();
+  while (inflight > 0 || performance.now() - lastMsg < 250) await new Promise((r) => setTimeout(r, 20));
+}
 
 async function load(dataUrl) {
   state.t0 = performance.now();
   progress('Downloading the demo graph (75k legs)…', 'download', 0, true);
   const demo = await fetchDemo(dataUrl);
+  state.marks = { parsed: Math.round(performance.now() - state.t0) };
   state.demo = demo;
   const plan = engine.planLoad(demo);
   state.plan = plan;
@@ -124,6 +133,7 @@ async function load(dataUrl) {
     try { db.rollback(); } catch { /* failed already */ }
     throw err;
   }
+  state.marks.phase0 = Math.round(performance.now() - state.t0);
   state.done[0] = true;
   readyMsg('hero');
   wake();
@@ -135,7 +145,7 @@ async function load(dataUrl) {
         s.fn(db);
         state.loaded += s.n;
         progress(`Live: ${p0.label}. Loading ${plan.phases[i].label} (${pctOf()}% of the graph written)…`, plan.phases[i].name, pctOf());
-        if (performance.now() - t > 50) { await yieldNow(); t = performance.now(); }
+        if (performance.now() - t > 30) { await politeYield(); t = performance.now(); }
       }
       state.done[i] = true;
       readyMsg(plan.phases[i].name);
@@ -146,8 +156,8 @@ async function load(dataUrl) {
     for (const s of dec) {
       s.fn(db);
       state.loaded += s.n;
-      progress(`Live: every day. Loading TailChain's decisions (${pctOf()}% of the graph written)…`, 'decisions', pctOf());
-      if (performance.now() - t > 50) { await yieldNow(); t = performance.now(); }
+      progress(`Live: every day. Loading the weather hours and TailChain's decisions (${pctOf()}% of the graph written)…`, 'decisions', pctOf());
+      if (performance.now() - t > 30) { await politeYield(); t = performance.now(); }
     }
     engine.run(db, engine.META_COMPLETE);
     state.full = true;
@@ -227,7 +237,7 @@ const handlers = {
     state.db.setStatementTimeout(15000);
     try {
       const r = cypher.runReadOnly(state.db, m.text);
-      return { ...r, readOnly: false, waited: Math.round(waited) };
+      return { result: r, readOnly: false, waited: Math.round(waited) };
     } finally {
       state.db.setStatementTimeout(0);
     }
@@ -236,6 +246,12 @@ const handlers = {
 
 self.onmessage = async (ev) => {
   const m = ev.data;
+  lastMsg = performance.now();
+  inflight++;
+  try { await onMessage(m); } finally { inflight--; lastMsg = performance.now(); }
+};
+
+async function onMessage(m) {
   try {
     await libs;
   } catch (err) {
@@ -253,4 +269,4 @@ self.onmessage = async (ev) => {
   } catch (err) {
     post({ id: m.id, error: fail(err) });
   }
-};
+}

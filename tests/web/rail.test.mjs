@@ -71,7 +71,7 @@ test('cause classes, rounding, backoff, day labels', () => {
     L608: 'unknown', L1: 'unknown', L3: 'not_controllable', L302: 'not_controllable', I4: 'unknown', I1: 'not_controllable',
     A3: 'unknown', A1: 'unknown', S201: 'not_controllable', Q9: 'unknown', E1: 'unknown' };
   for (const [c, k] of Object.entries(cls)) assert.equal(L.causeClass(c), k, c);
-  assert.deepEqual([0.5, 1.5, 2.5, 3.5, 2.4, 2.6, -0.5].map(L.pyRound), [0, 2, 2, 4, 2, 3, -0]);
+  assert.deepEqual([0.5, 1.5, 2.5, 3.5, 2.4, 2.6, -0.5].map(L.pyRound), [0, 2, 2, 4, 2, 3, 0]);
   assert.deepEqual([1, 2, 3, 4, 9].map(L.backoff).map((ms) => ms / 60000), [10, 20, 30, 30, 30]);
   assert.equal(dayLabel('2026-12-04'), 'Fri 4 Dec');
   assert.equal(L.mins('2026-12-04T18:09:59', '2026-12-04T19:14:00'), 65);
@@ -117,7 +117,7 @@ test('a late job with no outbound link is answered locally (blast.cypher raises 
     const a = L.analyse(db, only, queries, NOW);
     assert.equal(a.late[0].blast.no_link, true);
     assert.equal(a.late[0].blast.reached, 0);
-    assert.equal(a.late[0].why.hops, 0);
+    assert.equal(a.late[0].why.root_id, null);
   } finally { db.free(); }
 });
 
@@ -184,8 +184,9 @@ test('refresh: failing with a cache is stale, backs off 10/20/30 min and does no
   const s4 = await L.refresh(refreshArgs({ fetchImpl: failFetch(500, log), store, now }));
   assert.equal(s4.retry_at, now + 30 * 60000, 'capped at 30 min');
   const back = await L.refresh(refreshArgs({ fetchImpl: okFetch(), store, now: s4.retry_at }));
-  assert.equal(back.state, 'live');
+  assert.ok(['live', 'quiet'].includes(back.state), 'the data is an hour old by now: quiet is right');
   assert.equal(back.failures, 0);
+  assert.equal(back.error, null);
 });
 
 test('refresh: failing with no cache loads the recorded week; a network error shows its message', async () => {

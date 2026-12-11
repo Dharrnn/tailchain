@@ -14,27 +14,31 @@ export function drawGraph(host, insp, { res, d, W, aircraft, advisory, tone }) {
   const stopAt = Math.min(path.length - 1, k + 1);           // one leg beyond the root: where the walk stopped
   const legs = path.slice(0, stopAt + 1).reverse();          // oldest first
   const width = Math.max(320, Math.round(host.clientWidth || 900));
-  const narrow = width < 760;
+  const GAP = 120;
+  const wideNW = Math.min(168, Math.floor((width - 40 - (legs.length - 1) * GAP) / legs.length));
+  const narrow = width < 760 || wideNW < 112;
   const [rc, rw, rb] = TONE[tone] ?? TONE.unknown;
   const nodes = [];
   const edges = [];
-  const NW = narrow ? Math.min(200, width - 150) : Math.min(176, Math.floor((width - 40) / legs.length) - 44);
+  const NW = narrow ? Math.min(200, Math.floor(width * 0.48)) : wideNW;
   const NH = 62;
   const roleOf = (row) => (row.hops === 0 ? 'asked' : d.root && row.leg_id === d.root.leg_id ? 'root'
     : row.hops > k ? 'stop' : 'inh');
   legs.forEach((row, i) => {
-    const x = narrow ? 8 : 20 + i * ((width - 40 - NW) / Math.max(1, legs.length - 1));
-    const y = narrow ? 70 + i * 112 : 150;
+    const step = Math.min((width - 40 - NW) / Math.max(1, legs.length - 1), NW + 250);
+    const x0 = (width - (NW + step * (legs.length - 1))) / 2;
+    const x = narrow ? 8 : x0 + i * step;
+    const y = narrow ? 16 + i * 112 : 150;
     nodes.push({ id: row.leg_id, kind: 'Leg', role: roleOf(row), x, y, w: NW, h: NH, row,
       l1: `:Leg ${fl(row)}`, l2: `${row.origin} → ${row.dest}`,
-      l3: row.cancelled ? 'cancelled' : row.arr_delay == null ? 'no arrival' : `${signed(row.arr_delay)} min` });
+      l3: row.cancelled ? 'cnx' : row.arr_delay == null ? 'div' : signed(row.arr_delay) });
   });
   for (let i = 0; i + 1 < legs.length; i++) {
     const u = legs[i], b = legs[i + 1];
     const stops = roleOf(u) === 'stop';
-    edges.push({ from: u.leg_id, to: b.leg_id, type: 'NEXT_ON_TAIL', hot: !stops && roleOf(u) !== 'stop',
-      label: `NEXT_ON_TAIL {gap_min: ${u.turn_gap_min}}`,
-      sub: u.passed_min == null ? '' : stops ? `${u.passed_min} min passed: the walk stops` : `${u.passed_min} min passed on` });
+    edges.push({ from: u.leg_id, to: b.leg_id, type: 'NEXT_ON_TAIL', hot: !stops,
+      label: 'NEXT_ON_TAIL', turn: `${u.turn_gap_min} min turn`,
+      sub: u.passed_min == null ? '' : stops ? `${u.passed_min} passed: walk stops` : `${u.passed_min} min passed on` });
   }
   const rootNode = nodes.find((n) => n.role === 'root') ?? nodes.find((n) => n.role === 'asked');
   const ctx = [];
@@ -46,17 +50,18 @@ export function drawGraph(host, insp, { res, d, W, aircraft, advisory, tone }) {
   }
   if (rootNode && d.root && rootNode.role === 'root') {
     const r = rootNode.row;
-    const cx = narrow ? NW + 26 : rootNode.x;
+    const cx = narrow ? NW + 26 : Math.max(8, rootNode.x - 60);
     const cy = narrow ? rootNode.y : 300;
     nodes.push({ id: 'ap', kind: 'Airport', role: 'ctx', x: cx, y: cy, w: narrow ? width - NW - 34 : 150, h: 50,
       l1: ':Airport', l2: W.city(r.origin), props: { iata: r.origin, name: W.city(r.origin) } });
     edges.push({ from: rootNode.id, to: 'ap', type: 'FROM', label: 'FROM' });
     ctx.push('ap');
     if (advisory) {
-      const ax = narrow ? cx : Math.min(width - 200, rootNode.x + 190);
+      const ax = narrow ? cx : Math.min(width - 192, rootNode.x + rootNode.w / 2 + 70);
       const ay = narrow ? cy + 62 : cy;
       nodes.push({ id: 'adv', kind: 'Advisory', role: 'adv', x: ax, y: ay, w: narrow ? width - NW - 34 : 184, h: 50,
-        l1: `:Advisory ${advisory.num ?? ''}`.trim(), l2: `FAA ${programWord(advisory.type)}, ${advisory.airport}`, props: advisory });
+        l1: `:Advisory ${advisory.num ?? ''}`.trim(), l2: narrow ? `FAA ${advisory.type === 'GDP' ? 'GDP' : 'ground stop'}` : `FAA ${programWord(advisory.type)}, ${advisory.airport}`,
+        l3: narrow && advisory.overlap > 0 ? `${advisory.overlap}m` : null, props: advisory });
       edges.push({ from: rootNode.id, to: 'adv', type: 'WAITED_DURING', hot: 'adv', label: advisory.overlap > 0 ? `WAITED_DURING {overlap_min: ${advisory.overlap}}` : 'in force while it waited' });
     }
   }
@@ -94,16 +99,24 @@ export function drawGraph(host, insp, { res, d, W, aircraft, advisory, tone }) {
     const hot = e.hot === 'adv' ? '#b45309' : e.hot ? rc : '#a1a1aa';
     g('line', { x1, y1, x2, y2, stroke: hot, 'stroke-width': e.hot ? 2 : 1.25, 'marker-end': `url(#${e.hot ? 'arrhot' : 'arr'})`,
       'stroke-dasharray': e.type === 'NEXT_ON_TAIL' && !e.hot ? '4 4' : 'none' });
-    if (e.label) {
-      const lx = narrow && e.type === 'NEXT_ON_TAIL' ? x1 + 14 : (x1 + x2) / 2;
-      const ly = narrow && e.type === 'NEXT_ON_TAIL' ? (y1 + y2) / 2 - 4 : (y1 + y2) / 2 - (e.type === 'NEXT_ON_TAIL' ? 10 : 0);
-      const anchor = narrow && e.type === 'NEXT_ON_TAIL' ? 'start' : 'middle';
-      const t = g('text', { x: lx, y: ly, 'text-anchor': anchor, 'font-family': 'ui-monospace, SF Mono, Menlo, monospace', 'font-size': 11, fill: '#52525b', 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 4 });
-      t.textContent = e.label;
-      if (e.sub) {
-        const s = g('text', { x: lx, y: ly + 15, 'text-anchor': anchor, 'font-family': 'system-ui, sans-serif', 'font-size': 11.5, fill: e.hot ? rc : '#71717a', 'font-weight': e.hot ? 600 : 400, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 4 });
-        s.textContent = e.sub;
-      }
+    const mono = 'ui-monospace, SF Mono, Menlo, monospace';
+    const txt = (x, y, str, attrs = {}) => {
+      const t = g('text', { x, y, 'font-family': mono, 'font-size': 10.5, fill: '#71717a', 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 4, ...attrs });
+      t.textContent = str;
+      return t;
+    };
+    if (e.type === 'NEXT_ON_TAIL') {
+      const anchor = narrow ? 'start' : 'middle';
+      const lx = narrow ? x1 + 14 : (x1 + x2) / 2;
+      const ly = narrow ? (y1 + y2) / 2 - 12 : y1 - 9;
+      txt(lx, ly, e.label, { 'text-anchor': anchor });
+      txt(lx, narrow ? ly + 14 : y1 + 19, e.turn, { 'text-anchor': anchor, fill: '#52525b', 'font-family': 'system-ui, sans-serif', 'font-size': 11.5 });
+      if (e.sub) txt(lx, narrow ? ly + 28 : y1 + 34, e.sub, { 'text-anchor': anchor, fill: e.hot ? rc : '#71717a', 'font-weight': e.hot ? 600 : 400, 'font-family': 'system-ui, sans-serif', 'font-size': 11.5 });
+    } else if (e.label && !narrow) {
+      const f = e.type === 'FROM' ? 0.5 : 0.62;
+      const lx = x1 + (x2 - x1) * f + (narrow ? 0 : e.type === 'FROM' ? -8 : 8);
+      const ly = y1 + (y2 - y1) * f + (narrow ? -6 : 0);
+      txt(lx, ly, e.label, { 'text-anchor': narrow ? 'start' : e.type === 'FROM' ? 'end' : 'start', fill: e.hot === 'adv' ? '#b45309' : '#71717a' });
     }
   }
   for (const n of nodes) {
@@ -118,7 +131,7 @@ export function drawGraph(host, insp, { res, d, W, aircraft, advisory, tone }) {
     const t2 = g('text', { x: n.x + 12, y: n.y + 39, 'font-size': 14, 'font-weight': 600, fill: n.role === 'stop' ? '#71717a' : '#111113', 'font-family': 'system-ui, -apple-system, sans-serif' }, grp);
     t2.textContent = n.l2;
     if (n.l3) {
-      const t3 = g('text', { x: n.x + n.w - 12, y: n.y + 20, 'text-anchor': 'end', 'font-family': 'ui-monospace, SF Mono, Menlo, monospace', 'font-size': 12, 'font-weight': 600,
+      const t3 = g('text', { x: n.x + n.w - 12, y: n.y + 39, 'text-anchor': 'end', 'font-family': 'ui-monospace, SF Mono, Menlo, monospace', 'font-size': 13, 'font-weight': 700,
         fill: n.role === 'root' ? rc : n.role === 'stop' ? '#a1a1aa' : '#111113' }, grp);
       t3.textContent = n.l3;
     }
