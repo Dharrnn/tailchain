@@ -43,11 +43,13 @@ test('ledger.json.gz: deterministic (gzip mtime 0, rows sorted, version = SHA-25
 });
 
 const py = new URL('.venv/bin/python', root);
-test('export_ledger.py writes the same bytes again', { skip: !fs.existsSync(py) && 'no .venv' }, () => {
-  const before = crypto.createHash('sha256').update(read('web/data/ledger.json.gz')).digest('hex');
+// The JSON inside must match byte for byte; the deflate stream depends on the platform's zlib build (CI: Linux != macOS).
+test('export_ledger.py writes the same JSON again', { skip: !fs.existsSync(py) && 'no .venv' }, () => {
+  const body = () => crypto.createHash('sha256').update(zlib.gunzipSync(read('web/data/ledger.json.gz'))).digest('hex');
+  const before = body();
   const r = spawnSync(py.pathname, ['web/export/export_ledger.py'], { cwd: root.pathname, encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
-  assert.equal(crypto.createHash('sha256').update(read('web/data/ledger.json.gz')).digest('hex'), before);
+  assert.equal(body(), before);
 });
 
 let db;
