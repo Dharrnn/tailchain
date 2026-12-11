@@ -10,33 +10,33 @@
   "decisions_judged": 12
  },
  "verdicts": {
-  "untraceable": 12,
+  "untraceable": 11,
   "controllable": 4,
-  "not_controllable": 8
+  "not_controllable": 9
  },
  "between_agents": {
   "decisions_with_2_or_more": 12,
-  "unanimous": 12,
+  "unanimous": 11,
   "n": 12,
-  "agree": 12,
-  "rate": 1.0,
+  "agree": 11,
+  "rate": 0.917,
   "counted_as": "pairs of current Judgments by different agents on the same Decision"
  },
  "with_tailchain": {
   "n": 24,
-  "agree": 18,
-  "rate": 0.75
+  "agree": 17,
+  "rate": 0.708
  },
  "with_rules": {
   "soft_slack_aware": {
    "n": 24,
-   "agree": 18,
-   "rate": 0.75
+   "agree": 17,
+   "rate": 0.708
   },
   "hard_bts_codes_v1": {
    "n": 24,
-   "agree": 16,
-   "rate": 0.667
+   "agree": 15,
+   "rate": 0.625
   },
   "where_rule_verdicts_differ": {
    "judgments": 2,
@@ -45,9 +45,9 @@
    "neither": 0
   },
   "root_leg": {
-   "judgments_naming_a_root": 17,
-   "soft": 7,
-   "hard": 3
+   "judgments_naming_a_root": 13,
+   "soft": 5,
+   "hard": 1
   }
  },
  "by_tailchain_cause": {
@@ -61,7 +61,7 @@
   },
   "none (untraced)": {
    "n": 12,
-   "agree_with_tailchain": 10
+   "agree_with_tailchain": 9
   },
   "unknown": {
    "n": 6,
@@ -76,22 +76,34 @@
   },
   {
    "confidence": "0.50-0.70",
-   "n": 7,
-   "agree_with_tailchain": 4
+   "n": 8,
+   "agree_with_tailchain": 3
   },
   {
    "confidence": "0.70-0.85",
-   "n": 11,
-   "agree_with_tailchain": 10
+   "n": 9,
+   "agree_with_tailchain": 9
   },
   {
    "confidence": "0.85-1.00",
-   "n": 6,
-   "agree_with_tailchain": 4
+   "n": 7,
+   "agree_with_tailchain": 5
   }
  ],
  "agents": {
   "agent-a": {
+   "model": "claude sonnet (Claude Code -p)",
+   "current": 9,
+   "superseded": 0,
+   "verdicts": {
+    "untraceable": 4,
+    "controllable": 2,
+    "not_controllable": 3
+   },
+   "mean_confidence": 0.739,
+   "agree_with_tailchain": 7
+  },
+  "agent-b": {
    "model": "claude sonnet (Claude Code -p)",
    "current": 8,
    "superseded": 0,
@@ -100,32 +112,20 @@
     "controllable": 1,
     "not_controllable": 3
    },
-   "mean_confidence": 0.725,
+   "mean_confidence": 0.688,
    "agree_with_tailchain": 5
-  },
-  "agent-b": {
-   "model": "claude sonnet (Claude Code -p)",
-   "current": 8,
-   "superseded": 0,
-   "verdicts": {
-    "untraceable": 5,
-    "controllable": 1,
-    "not_controllable": 2
-   },
-   "mean_confidence": 0.731,
-   "agree_with_tailchain": 7
   },
   "agent-c": {
    "model": "claude sonnet (Claude Code -p)",
-   "current": 8,
+   "current": 7,
    "superseded": 0,
    "verdicts": {
-    "controllable": 2,
-    "untraceable": 3,
-    "not_controllable": 3
+    "controllable": 1,
+    "not_controllable": 3,
+    "untraceable": 3
    },
-   "mean_confidence": 0.737,
-   "agree_with_tailchain": 6
+   "mean_confidence": 0.729,
+   "agree_with_tailchain": 5
   }
  },
  "claims": {
@@ -137,17 +137,43 @@
  },
  "examples": [
   {
+   "why_picked": "agents disagree",
+   "decision_id": "why:2026-09-21:WN:2158:LAS",
+   "judgment_id": "judgment:why:2026-09-21:WN:2158:LAS@agent-c#1",
+   "by": "agent-c",
+   "verdict": "untraceable",
+   "confidence": 0.7,
+   "rationale": "WN2158 LAS\u2192DEN arrived +23, BTS coding late_aircraft_min 16 and nas_min 7 (carrier 0). The inbound WN1241 DEN\u2192LAS arrived -10 and the upstream legs are on time (WN2494:MCI +12 was fully absorbed), so nothing on N284WN passes 16 min into this leg. The dominant 16 min is a late-aircraft code with no late aircraft behind it, which this data cannot explain; only 7 min (NAS) is attributable, so I keep untraceable, in agreement with both rules.",
+   "legs": [
+    {
+     "leg_id": "2026-09-21:WN:2494:MCI",
+     "role": "chain"
+    },
+    {
+     "leg_id": "2026-09-21:WN:1241:DEN",
+     "role": "chain"
+    },
+    {
+     "leg_id": "2026-09-21:WN:2158:LAS",
+     "role": "context"
+    }
+   ],
+   "tailchain_verdict": "untraceable",
+   "seq": 1,
+   "commit": 36
+  },
+  {
    "why_picked": "disagrees with TailChain",
    "decision_id": "why:2026-09-21:AA:2976:ORD",
-   "judgment_id": "judgment:why:2026-09-21:AA:2976:ORD@agent-c#1",
-   "by": "agent-c",
+   "judgment_id": "judgment:why:2026-09-21:AA:2976:ORD@agent-b#1",
+   "by": "agent-b",
    "verdict": "controllable",
    "confidence": 0.9,
-   "rationale": "AA2976 arrived +615 and BTS codes carrier 511 min on this leg itself (late-aircraft 104, NAS 0, weather 0), so 83% of the delay is the airline's own. The 104 inherited minutes come from AA2131 SAN-ORD (+113, passed_min 110), whose trace goes to AA2131 ORD-SAN (late-aircraft 110, NAS 7, carrier 1), and the chain stops there without a coded cause. That gap changes at most 104 of 615 minutes. I disagree with both rules' untraceable verdict: the carrier 511 min on AA2976 alone decides it.",
+   "rationale": "AA2976 ORD-CLT arrived +615, and BTS codes 511 min as carrier on this leg itself (carrier_min 511, late aircraft 104, NAS and weather 0). That is about 83% of the delay, and it is the airline's own. The remaining 104 late-aircraft minutes come from AA2131 SAN-ORD (+113, carrier 7, late aircraft 106) and AA2131 ORD-SAN (+118, late aircraft 110, NAS 7). Those upstream legs have no clear cause, so TailChain's untraceable is too cautious. Carrier minutes alone decide it.",
    "legs": [
     {
      "leg_id": "2026-09-21:AA:2131:ORD",
-     "role": "context"
+     "role": "chain"
     },
     {
      "leg_id": "2026-09-21:AA:2131:SAN",
@@ -160,16 +186,16 @@
    ],
    "tailchain_verdict": "untraceable",
    "seq": 1,
-   "commit": 43
+   "commit": 44
   },
   {
    "why_picked": "agrees with TailChain",
    "decision_id": "why:2026-09-21:DL:607:JFK",
-   "judgment_id": "judgment:why:2026-09-21:DL:607:JFK@agent-c#1",
-   "by": "agent-c",
+   "judgment_id": "judgment:why:2026-09-21:DL:607:JFK@agent-a#1",
+   "by": "agent-a",
    "verdict": "not_controllable",
    "confidence": 0.85,
-   "rationale": "DL607 left JFK 3 min early (dep_delay -3) and arrived +19, and BTS codes all 19 min as NAS on this leg itself (nas_min 19, late_aircraft_min 0), so the delay began in flight, not on the inbound. The hard rule's root (2026-09-20:DL:334:DTW, carrier 81 min) is about 24 hours earlier. The inbound DL795 LAS-JFK arrived 00:40Z and DL607 departed 11:30Z, so the overnight turn absorbed all 47 min (absorbed_min 47, passed_min 0). I disagree with the hard rule and agree with TailChain.",
+   "rationale": "DL607 left JFK 3 min early (dep_delay -3), so the inbound DL795 (+47 arrival, late_aircraft 47) was fully absorbed by the turn; nothing was carried forward. The +19 arrival is BTS-coded NAS 19 min on this leg itself (carrier 0, late_aircraft 0). The hard rule's root, DL334 DTW (carrier 81), is two hops back and was absorbed (68 min absorbed at DL795), so I side with the soft rule.",
    "legs": [
     {
      "leg_id": "2026-09-20:DL:334:DTW",
@@ -177,7 +203,7 @@
     },
     {
      "leg_id": "2026-09-20:DL:795:LAS",
-     "role": "context"
+     "role": "chain"
     },
     {
      "leg_id": "2026-09-21:DL:607:JFK",
@@ -187,57 +213,31 @@
    "tailchain_verdict": "not_controllable",
    "seq": 1,
    "commit": 4
-  },
-  {
-   "why_picked": "least confident",
-   "decision_id": "why:2026-09-21:WN:786:BWI",
-   "judgment_id": "judgment:why:2026-09-21:WN:786:BWI@agent-a#1",
-   "by": "agent-a",
-   "verdict": "not_controllable",
-   "confidence": 0.5,
-   "rationale": "WN786 BWI-BNA arrived +52, and BTS splits it as nas_min 30, late_aircraft_min 16, carrier_min 6 on the flight itself. The largest block, 30 min, is NAS, so I lean not_controllable even though TailChain's walk ends at inbound_uncoded (inbound WN4321 ORF-BWI arrived +14, under the 15 min threshold). The 16 late-aircraft min trace loosely to WN1322 BWI-ORF (carrier_min 15), so up to about 22 min could be the airline's, which keeps confidence low. The verdict rests on NAS being the biggest share, not on a clean chain.",
-   "legs": [
-    {
-     "leg_id": "2026-09-21:WN:1322:BWI",
-     "role": "context"
-    },
-    {
-     "leg_id": "2026-09-21:WN:4321:ORF",
-     "role": "chain"
-    },
-    {
-     "leg_id": "2026-09-21:WN:786:BWI",
-     "role": "root"
-    }
-   ],
-   "tailchain_verdict": "untraceable",
-   "seq": 1,
-   "commit": 21
   }
  ],
  "runs": {
   "agents": {
    "agent-a": {
-    "cost_usd": 0.21,
-    "turns": 18
+    "cost_usd": 0.2,
+    "turns": 21
    },
    "agent-b": {
-    "cost_usd": 0.23,
-    "turns": 20
+    "cost_usd": 0.17,
+    "turns": 18
    },
    "agent-c": {
-    "cost_usd": 0.22,
-    "turns": 18
+    "cost_usd": 0.16,
+    "turns": 16
    }
   },
-  "total_cost_usd": 0.66,
+  "total_cost_usd": 0.53,
   "model": "sonnet",
   "how": "demo/ledger_run.py: concurrent `claude -p` agents, one MCP server each",
   "writer_lock": {
-   "writes": 48,
-   "waited": 48,
-   "max_ms": 10976,
-   "mean_ms": 3181
+   "writes": 49,
+   "waited": 29,
+   "max_ms": 8336,
+   "mean_ms": 1525
   }
  }
 }

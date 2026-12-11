@@ -6,7 +6,7 @@ Repeat up to 8 times: call open_judgments (limit 1); if claimed is empty, stop. 
 
 Finally call ledger_summary and end with three lines: how many you judged, how often you agreed with TailChain, and the case you were least sure of.
 
-**Tool call:** `open_judgments` `{"limit": 1, "by": "agent-a"}`
+**Tool call:** `open_judgments` `{"limit": 1}`
 
 <details><summary>Result of <code>open_judgments</code></summary>
 
@@ -18,7 +18,7 @@ Finally call ledger_summary and end with three lines: how many you judged, how o
    "decision_id": "why:2026-09-21:DL:607:JFK",
    "lease": {
     "by": "agent-a",
-    "until": "2026-12-11T17:17:05Z"
+    "until": "2026-12-11T17:24:46Z"
    },
    "resumed": false,
    "evidence": {
@@ -154,7 +154,7 @@ Finally call ledger_summary and end with three lines: how many you judged, how o
   }
  ],
  "still_open": 11,
- "lock_wait_ms": 3167,
+ "lock_wait_ms": 0,
  "next": "record_judgment for each claimed decision_id",
  "evidence_source": "queries/why_late.cypher and queries/decision.cypher on the public store",
  "store": "bundles/demo.rl"
@@ -162,9 +162,9 @@ Finally call ledger_summary and end with three lines: how many you judged, how o
 ```
 </details>
 
-**Tool call:** `record_judgment` `{"decision_id": "why:2026-09-21:DL:607:JFK", "verdict": "not_controllable", "confidence": 0.85, "rationale": "DL607 left JFK 3 min early (dep_delay -3) and BTS codes its own 19 min arrival delay as NAS (nas_min 19, late_aircraft_min 0). The inbound DL795 LAS-JFK was +47 but arrived 00:40Z and DL607 was scheduled 11:30Z, so the overnight turn absorbed all 47 min (passed_min 0). The hard rule's root DL334 DTW (carrier 81 min) is two hops back and fully absorbed, so it did not cause this delay; I side with the soft rule.", "legs": [{"leg_id": "2026-09-21:DL:607:JFK", "role": "root"}, {"leg_id": "2026-09-20:DL:795:LAS", "role": "chain"}, {"leg_id": "2026-09-20:DL:334:DTW", "role": "context"}]}`
+**Tool call:** `record_judgment` `{"decision_id": "why:2026-09-21:DL:607:JFK", "verdict": "not_controllable", "confidence": 0.85, "rationale": "DL607 left JFK 3 min early (dep_delay -3), so the inbound DL795 (+47 arrival, late_aircraft 47) was fully absorbed by the turn; nothing was carried forward. The +19 arrival is BTS-coded NAS 19 min on this leg itself (carrier 0, late_aircraft 0). The hard rule's root, DL334 DTW (carrier 81), is two hops back and was absorbed (68 min absorbed at DL795), so I side with the soft rule.", "legs": [{"leg_id": "2026-09-21:DL:607:JFK", "role": "root"}, {"leg_id": "2026-09-20:DL:795:LAS", "role": "chain"}, {"leg_id": "2026-09-20:DL:334:DTW", "role": "context"}]}`
 
-**Tool call:** `open_judgments` `{"limit": 1, "by": "agent-a"}`
+**Tool call:** `open_judgments` `{"limit": 1}`
 
 <details><summary>Result of <code>record_judgment</code></summary>
 
@@ -174,14 +174,484 @@ Finally call ledger_summary and end with three lines: how many you judged, how o
  "by": "agent-a",
  "id": "judgment:why:2026-09-21:DL:607:JFK@agent-a#1",
  "seq": 1,
- "commit": 6,
- "at": "2026-12-11T17:07:14Z",
+ "commit": 4,
+ "at": "2026-12-11T17:14:53Z",
  "verdict": "not_controllable",
  "confidence": 0.85,
- "rationale": "DL607 left JFK 3 min early (dep_delay -3) and BTS codes its own 19 min arrival delay as NAS (nas_min 19, late_aircraft_min 0). The inbound DL795 LAS-JFK was +47 but arrived 00:40Z and DL607 was scheduled 11:30Z, so the overnight turn absorbed all 47 min (passed_min 0). The hard rule's root DL334 DTW (carrier 81 min) is two hops back and fully absorbed, so it did not cause this delay; I side with the soft rule.",
+ "rationale": "DL607 left JFK 3 min early (dep_delay -3), so the inbound DL795 (+47 arrival, late_aircraft 47) was fully absorbed by the turn; nothing was carried forward. The +19 arrival is BTS-coded NAS 19 min on this leg itself (carrier 0, late_aircraft 0). The hard rule's root, DL334 DTW (carrier 81), is two hops back and was absorbed (68 min absorbed at DL795), so I side with the soft rule.",
  "written": true,
  "supersedes": null,
- "lock_wait_ms": 4031,
+ "lock_wait_ms": 503,
+ "ledger": "stores/ledger",
+ "evidence": {
+  "cypher": [
+   "queries/ledger_record.cypher"
+  ],
+  "transaction": "lease check, leg check and write in one transaction, committed before this answer"
+ },
+ "store": "bundles/demo.rl"
+}
+```
+</details>
+
+<details><summary>Result of <code>open_judgments</code></summary>
+
+```json
+{
+ "by": "agent-a",
+ "claimed": [
+  {
+   "decision_id": "why:2026-09-21:AA:2953:DCA",
+   "lease": {
+    "by": "agent-a",
+    "until": "2026-12-11T17:24:55Z"
+   },
+   "resumed": false,
+   "evidence": {
+    "leg_id": "2026-09-21:AA:2953:DCA",
+    "tailchain": {
+     "verdict": "controllable",
+     "cause": "carrier",
+     "confidence": "medium",
+     "rules_agree": false,
+     "end": null,
+     "cites": []
+    },
+    "rules": {
+     "soft": {
+      "root_leg_id": "2026-09-21:AA:2953:DCA",
+      "cause": "carrier",
+      "verdict": "controllable"
+     },
+     "hard": {
+      "root_leg_id": "2026-09-21:AA:2680:BTV",
+      "cause": "carrier",
+      "verdict": "controllable"
+     }
+    },
+    "summary": "AA2953 DCA→MEM arrived +16 min late; it started on this flight itself: a carrier (airline) delay of 7 min, so it was the airline's own delay.",
+    "chain": [
+     {
+      "leg_id": "2026-09-21:AA:2953:DCA",
+      "role": "asked",
+      "arr_delay": 16,
+      "bts": "none",
+      "passed_min": null,
+      "added": null
+     }
+    ],
+    "path": [
+     {
+      "hops": 0,
+      "leg_id": "2026-09-21:AA:2953:DCA",
+      "tail": "N827AW",
+      "origin": "DCA",
+      "dest": "MEM",
+      "sched_dep_utc": "2026-09-21T12:26:00",
+      "sched_arr_utc": "2026-09-21T15:00:00",
+      "dep_delay": 30,
+      "arr_delay": 16,
+      "cancelled": false,
+      "cancel_code": null,
+      "late_aircraft_min": 2,
+      "carrier_min": 7,
+      "weather_min": 0,
+      "nas_min": 7,
+      "security_min": 0,
+      "bts": "none"
+     },
+     {
+      "hops": 1,
+      "leg_id": "2026-09-21:AA:2680:BTV",
+      "tail": "N827AW",
+      "origin": "BTV",
+      "dest": "DCA",
+      "sched_dep_utc": "2026-09-21T09:00:00",
+      "sched_arr_utc": "2026-09-21T10:46:00",
+      "dep_delay": 40,
+      "arr_delay": 57,
+      "cancelled": false,
+      "cancel_code": null,
+      "late_aircraft_min": 0,
+      "carrier_min": 40,
+      "weather_min": 0,
+      "nas_min": 17,
+      "security_min": 0,
+      "bts": "none",
+      "passed_min": 11,
+      "absorbed_min": 46
+     },
+     {
+      "hops": 2,
+      "leg_id": "2026-09-20:AA:1780:DCA",
+      "tail": "N827AW",
+      "origin": "DCA",
+      "dest": "BTV",
+      "sched_dep_utc": "2026-09-21T02:19:00",
+      "sched_arr_utc": "2026-09-21T03:59:00",
+      "dep_delay": 80,
+      "arr_delay": 80,
+      "cancelled": false,
+      "cancel_code": null,
+      "late_aircraft_min": 80,
+      "carrier_min": 0,
+      "weather_min": 0,
+      "nas_min": 0,
+      "security_min": 0,
+      "bts": "none",
+      "passed_min": 0,
+      "absorbed_min": 80
+     },
+     {
+      "hops": 3,
+      "leg_id": "2026-09-20:AA:1944:TPA",
+      "tail": "N827AW",
+      "origin": "TPA",
+      "dest": "DCA",
+      "sched_dep_utc": "2026-09-20T23:00:00",
+      "sched_arr_utc": "2026-09-21T01:24:00",
+      "dep_delay": 110,
+      "arr_delay": 93,
+      "cancelled": false,
+      "cancel_code": null,
+      "late_aircraft_min": 91,
+      "carrier_min": 2,
+      "weather_min": 0,
+      "nas_min": 0,
+      "security_min": 0,
+      "bts": "none",
+      "passed_min": 92,
+      "absorbed_min": 1
+     },
+     {
+      "hops": 4,
+      "leg_id": "2026-09-20:AA:1944:DCA",
+      "tail": "N827AW",
+      "origin": "DCA",
+      "dest": "TPA",
+      "sched_dep_utc": "2026-09-20T19:47:00",
+      "sched_arr_utc": "2026-09-20T22:18:00",
+      "dep_delay": 113,
+      "arr_delay": 110,
+      "cancelled": false,
+      "cancel_code": null,
+      "late_aircraft_min": 104,
+      "carrier_min": 6,
+      "weather_min": 0,
+      "nas_min": 0,
+      "security_min": 0,
+      "bts": "none",
+      "passed_min": 110,
+      "absorbed_min": 0
+     },
+     {
+      "hops": 5,
+      "leg_id": "2026-09-20:AA:2916:RSW",
+      "tail": "N827AW",
+      "origin": "RSW",
+      "dest": "DCA",
+      "sched_dep_utc": "2026-09-20T15:51:00",
+      "sched_arr_utc": "2026-09-20T18:24:00",
+      "dep_delay": 155,
+      "arr_delay": 145,
+      "cancelled": false,
+      "cancel_code": null,
+      "late_aircraft_min": 94,
+      "carrier_min": 51,
+      "weather_min": 0,
+      "nas_min": 0,
+      "security_min": 0,
+      "bts": "none",
+      "passed_min": 116,
+      "absorbed_min": 29
+     },
+     {
+      "hops": 6,
+      "leg_id": "2026-09-20:AA:2916:DCA",
+      "tail": "N827AW",
+      "origin": "DCA",
+      "dest": "RSW",
+      "sched_dep_utc": "2026-09-20T12:20:00",
+      "sched_arr_utc": "2026-09-20T15:11:00",
+      "dep_delay": 130,
+      "arr_delay": 100,
+      "cancelled": false,
+      "cancel_code": null,
+      "late_aircraft_min": 100,
+      "carrier_min": 0,
+      "weather_min": 0,
+      "nas_min": 0,
+      "security_min": 0,
+      "bts": "none",
+      "passed_min": 100,
+      "absorbed_min": 0
+     }
+    ],
+    "verify": ".venv/bin/python -m tailchain.cli why 2026-09-21:AA:2953:DCA --json"
+   }
+  }
+ ],
+ "still_open": 10,
+ "lock_wait_ms": 0,
+ "next": "record_judgment for each claimed decision_id",
+ "evidence_source": "queries/why_late.cypher and queries/decision.cypher on the public store",
+ "store": "bundles/demo.rl"
+}
+```
+</details>
+
+**Tool call:** `record_judgment` `{"decision_id": "why:2026-09-21:AA:2953:DCA", "verdict": "controllable", "confidence": 0.75, "rationale": "AA2953 arrived +16, which BTS splits carrier 7, NAS 7, late_aircraft 2. The inbound AA2680 BTV arrived +57 (carrier 40, NAS 17) and the turn absorbed 46 of it, so AA2953 left DCA +30. Carrier is the largest coded share on both legs and both rules root in carrier delay, though the 7 NAS minutes keep this from being clean.", "legs": [{"leg_id": "2026-09-21:AA:2680:BTV", "role": "root"}, {"leg_id": "2026-09-21:AA:2953:DCA", "role": "chain"}, {"leg_id": "2026-09-20:AA:1780:DCA", "role": "context"}]}`
+
+**Tool call:** `open_judgments` `{"limit": 1}`
+
+<details><summary>Result of <code>record_judgment</code></summary>
+
+```json
+{
+ "decision_id": "why:2026-09-21:AA:2953:DCA",
+ "by": "agent-a",
+ "id": "judgment:why:2026-09-21:AA:2953:DCA@agent-a#1",
+ "seq": 1,
+ "commit": 8,
+ "at": "2026-12-11T17:15:01Z",
+ "verdict": "controllable",
+ "confidence": 0.75,
+ "rationale": "AA2953 arrived +16, which BTS splits carrier 7, NAS 7, late_aircraft 2. The inbound AA2680 BTV arrived +57 (carrier 40, NAS 17) and the turn absorbed 46 of it, so AA2953 left DCA +30. Carrier is the largest coded share on both legs and both rules root in carrier delay, though the 7 NAS minutes keep this from being clean.",
+ "written": true,
+ "supersedes": null,
+ "lock_wait_ms": 319,
+ "ledger": "stores/ledger",
+ "evidence": {
+  "cypher": [
+   "queries/ledger_record.cypher"
+  ],
+  "transaction": "lease check, leg check and write in one transaction, committed before this answer"
+ },
+ "store": "bundles/demo.rl"
+}
+```
+</details>
+
+<details><summary>Result of <code>open_judgments</code></summary>
+
+```json
+{
+ "by": "agent-a",
+ "claimed": [
+  {
+   "decision_id": "why:2026-09-21:UA:2100:STL",
+   "lease": {
+    "by": "agent-a",
+    "until": "2026-12-11T17:25:03Z"
+   },
+   "resumed": false,
+   "evidence": {
+    "leg_id": "2026-09-21:UA:2100:STL",
+    "tailchain": {
+     "verdict": "not_controllable",
+     "cause": "NAS",
+     "confidence": "medium",
+     "rules_agree": false,
+     "end": null,
+     "cites": []
+    },
+    "rules": {
+     "soft": {
+      "root_leg_id": "2026-09-21:UA:2100:STL",
+      "cause": "NAS",
+      "verdict": "not_controllable"
+     },
+     "hard": {
+      "root_leg_id": "2026-09-20:UA:1297:DEN",
+      "cause": "NAS",
+      "verdict": "not_controllable"
+     }
+    },
+    "summary": "UA2100 STL→SFO arrived +39 min late; it started on this flight itself: an air-traffic (NAS) delay of 39 min, so it was not the airline's own delay (BTS: NAS).",
+    "chain": [
+     {
+      "leg_id": "2026-09-21:UA:2100:STL",
+      "role": "asked",
+      "arr_delay": 39,
+      "bts": "none",
+      "passed_min": null,
+      "added": null
+     }
+    ],
+    "path": [
+     {
+      "hops": 0,
+      "leg_id": "2026-09-21:UA:2100:STL",
+      "tail": "N814UA",
+      "origin": "STL",
+      "dest": "SFO",
+      "sched_dep_utc": "2026-09-21T13:42:00",
+      "sched_arr_utc": "2026-09-21T18:04:00",
+      "dep_delay": 50,
+      "arr_delay": 39,
+      "cancelled": false,
+      "cancel_code": null,
+      "late_aircraft_min": 0,
+      "carrier_min": 0,
+      "weather_min": 0,
+      "nas_min": 39,
+      "security_min": 0,
+      "bts": "none"
+     },
+     {
+      "hops": 1,
+      "leg_id": "2026-09-20:UA:1297:DEN",
+      "tail": "N814UA",
+      "origin": "DEN",
+      "dest": "STL",
+      "sched_dep_utc": "2026-09-21T02:25:00",
+      "sched_arr_utc": "2026-09-21T04:31:00",
+      "dep_delay": 43,
+      "arr_delay": 62,
+      "cancelled": false,
+      "cancel_code": null,
+      "late_aircraft_min": 38,
+      "carrier_min": 5,
+      "weather_min": 0,
+      "nas_min": 19,
+      "security_min": 0,
+      "bts": "none",
+      "passed_min": 0,
+      "absorbed_min": 62
+     },
+     {
+      "hops": 2,
+      "leg_id": "2026-09-20:UA:2212:STL",
+      "tail": "N814UA",
+      "origin": "STL",
+      "dest": "DEN",
+      "sched_dep_utc": "2026-09-20T23:55:00",
+      "sched_arr_utc": "2026-09-21T02:22:00",
+      "dep_delay": 11,
+      "arr_delay": -2,
+      "cancelled": false,
+      "cancel_code": null,
+      "bts": "none",
+      "passed_min": 0,
+      "absorbed_min": 0
+     },
+     {
+      "hops": 3,
+      "leg_id": "2026-09-20:UA:488:SFO",
+      "tail": "N814UA",
+      "origin": "SFO",
+      "dest": "STL",
+      "sched_dep_utc": "2026-09-20T19:00:00",
+      "sched_arr_utc": "2026-09-20T22:59:00",
+      "dep_delay": 26,
+      "arr_delay": 20,
+      "cancelled": false,
+      "cancel_code": null,
+      "late_aircraft_min": 15,
+      "carrier_min": 5,
+      "weather_min": 0,
+      "nas_min": 0,
+      "security_min": 0,
+      "bts": "none",
+      "passed_min": 19,
+      "absorbed_min": 1
+     },
+     {
+      "hops": 4,
+      "leg_id": "2026-09-20:UA:1257:PDX",
+      "tail": "N814UA",
+      "origin": "PDX",
+      "dest": "SFO",
+      "sched_dep_utc": "2026-09-20T16:00:00",
+      "sched_arr_utc": "2026-09-20T17:56:00",
+      "dep_delay": 44,
+      "arr_delay": 41,
+      "cancelled": false,
+      "cancel_code": null,
+      "late_aircraft_min": 0,
+      "carrier_min": 0,
+      "weather_min": 0,
+      "nas_min": 41,
+      "security_min": 0,
+      "bts": "none",
+      "passed_min": 31,
+      "absorbed_min": 10
+     },
+     {
+      "hops": 5,
+      "leg_id": "2026-09-19:UA:1812:SFO",
+      "tail": "N814UA",
+      "origin": "SFO",
+      "dest": "PDX",
+      "sched_dep_utc": "2026-09-19T23:28:00",
+      "sched_arr_utc": "2026-09-20T01:19:00",
+      "dep_delay": 7,
+      "arr_delay": 9,
+      "cancelled": false,
+      "cancel_code": null,
+      "bts": "none",
+      "passed_min": 0,
+      "absorbed_min": 9
+     },
+     {
+      "hops": 6,
+      "leg_id": "2026-09-19:UA:2279:RNO",
+      "tail": "N814UA",
+      "origin": "RNO",
+      "dest": "SFO",
+      "sched_dep_utc": "2026-09-19T21:14:00",
+      "sched_arr_utc": "2026-09-19T22:31:00",
+      "dep_delay": -7,
+      "arr_delay": 16,
+      "cancelled": false,
+      "cancel_code": null,
+      "late_aircraft_min": 0,
+      "carrier_min": 0,
+      "weather_min": 0,
+      "nas_min": 16,
+      "security_min": 0,
+      "bts": "none",
+      "passed_min": 13,
+      "absorbed_min": 3
+     }
+    ],
+    "verify": ".venv/bin/python -m tailchain.cli why 2026-09-21:UA:2100:STL --json"
+   }
+  }
+ ],
+ "still_open": 9,
+ "lock_wait_ms": 0,
+ "next": "record_judgment for each claimed decision_id",
+ "evidence_source": "queries/why_late.cypher and queries/decision.cypher on the public store",
+ "store": "bundles/demo.rl"
+}
+```
+</details>
+
+**Answer:**
+
+Both rules say NAS; UA2100's own leg is coded NAS 39 with no carrier minutes.
+
+**Tool call:** `record_judgment` `{"decision_id": "why:2026-09-21:UA:2100:STL", "verdict": "not_controllable", "confidence": 0.85, "rationale": "UA2100 arrived +39, coded entirely NAS 39 (carrier 0, late_aircraft 0) on its own leg. The inbound UA1297 DEN arrived +62 (late_aircraft 38, NAS 19, carrier 5), but the long overnight turn absorbed all 62 min. The hard rule's root UA1297 is also NAS-dominant, so both rules reach not_controllable.", "legs": [{"leg_id": "2026-09-21:UA:2100:STL", "role": "root"}, {"leg_id": "2026-09-20:UA:1297:DEN", "role": "chain"}]}`
+
+**Tool call:** `open_judgments` `{"limit": 1}`
+
+<details><summary>Result of <code>record_judgment</code></summary>
+
+```json
+{
+ "decision_id": "why:2026-09-21:UA:2100:STL",
+ "by": "agent-a",
+ "id": "judgment:why:2026-09-21:UA:2100:STL@agent-a#1",
+ "seq": 1,
+ "commit": 12,
+ "at": "2026-12-11T17:15:09Z",
+ "verdict": "not_controllable",
+ "confidence": 0.85,
+ "rationale": "UA2100 arrived +39, coded entirely NAS 39 (carrier 0, late_aircraft 0) on its own leg. The inbound UA1297 DEN arrived +62 (late_aircraft 38, NAS 19, carrier 5), but the long overnight turn absorbed all 62 min. The hard rule's root UA1297 is also NAS-dominant, so both rules reach not_controllable.",
+ "written": true,
+ "supersedes": null,
+ "lock_wait_ms": 1378,
  "ledger": "stores/ledger",
  "evidence": {
   "cypher": [
@@ -204,7 +674,7 @@ Finally call ledger_summary and end with three lines: how many you judged, how o
    "decision_id": "why:2026-09-21:AA:2355:DCA",
    "lease": {
     "by": "agent-a",
-    "until": "2026-12-11T17:17:25Z"
+    "until": "2026-12-11T17:25:12Z"
    },
    "resumed": false,
    "evidence": {
@@ -266,7 +736,7 @@ Finally call ledger_summary and end with three lines: how many you judged, how o
   }
  ],
  "still_open": 8,
- "lock_wait_ms": 9581,
+ "lock_wait_ms": 0,
  "next": "record_judgment for each claimed decision_id",
  "evidence_source": "queries/why_late.cypher and queries/decision.cypher on the public store",
  "store": "bundles/demo.rl"
@@ -274,9 +744,9 @@ Finally call ledger_summary and end with three lines: how many you judged, how o
 ```
 </details>
 
-**Tool call:** `record_judgment` `{"decision_id": "why:2026-09-21:AA:2355:DCA", "verdict": "untraceable", "confidence": 0.8, "rationale": "AA2355 DCA-DJT left 510 min late and BTS codes all 500 arrival minutes as late aircraft (carrier_min 0, nas_min 0). The prior leg on tail N827AW in the data, AA2953 MEM-DCA, does not connect to DCA, so the trace stops at no_link (aircraft swap or conflicting tail record). Without an upstream leg there is no root cause to quote, and a late-aircraft code alone does not say whether the airline or the NAS caused the original delay.", "legs": [{"leg_id": "2026-09-21:AA:2355:DCA", "role": "context"}, {"leg_id": "2026-09-21:AA:2953:MEM", "role": "context"}]}`
+**Tool call:** `record_judgment` `{"decision_id": "why:2026-09-21:AA:2355:DCA", "verdict": "untraceable", "confidence": 0.7, "rationale": "AA2355 DCA\u2192DJT arrived +500 with BTS late_aircraft 500 and carrier/NAS/weather 0, so the cause is an upstream aircraft, but the tail N827AW's previous leg AA2953 MEM\u2192DCA does not connect to DCA (tail_break). The walk stops at that break, so no root and no cause minutes can be named. Both rules agree on untraceable and the data cannot say whether the airline caused the 500 min.", "legs": [{"leg_id": "2026-09-21:AA:2355:DCA", "role": "chain"}, {"leg_id": "2026-09-21:AA:2953:MEM", "role": "context"}]}`
 
-**Tool call:** `open_judgments` `{"limit": 1, "by": "agent-a"}`
+**Tool call:** `open_judgments` `{"limit": 1}`
 
 <details><summary>Result of <code>record_judgment</code></summary>
 
@@ -286,232 +756,14 @@ Finally call ledger_summary and end with three lines: how many you judged, how o
  "by": "agent-a",
  "id": "judgment:why:2026-09-21:AA:2355:DCA@agent-a#1",
  "seq": 1,
- "commit": 16,
- "at": "2026-12-11T17:07:38Z",
+ "commit": 18,
+ "at": "2026-12-11T17:15:22Z",
  "verdict": "untraceable",
- "confidence": 0.8,
- "rationale": "AA2355 DCA-DJT left 510 min late and BTS codes all 500 arrival minutes as late aircraft (carrier_min 0, nas_min 0). The prior leg on tail N827AW in the data, AA2953 MEM-DCA, does not connect to DCA, so the trace stops at no_link (aircraft swap or conflicting tail record). Without an upstream leg there is no root cause to quote, and a late-aircraft code alone does not say whether the airline or the NAS caused the original delay.",
+ "confidence": 0.7,
+ "rationale": "AA2355 DCA→DJT arrived +500 with BTS late_aircraft 500 and carrier/NAS/weather 0, so the cause is an upstream aircraft, but the tail N827AW's previous leg AA2953 MEM→DCA does not connect to DCA (tail_break). The walk stops at that break, so no root and no cause minutes can be named. Both rules agree on untraceable and the data cannot say whether the airline caused the 500 min.",
  "written": true,
  "supersedes": null,
- "lock_wait_ms": 7514,
- "ledger": "stores/ledger",
- "evidence": {
-  "cypher": [
-   "queries/ledger_record.cypher"
-  ],
-  "transaction": "lease check, leg check and write in one transaction, committed before this answer"
- },
- "store": "bundles/demo.rl"
-}
-```
-</details>
-
-<details><summary>Result of <code>open_judgments</code></summary>
-
-```json
-{
- "by": "agent-a",
- "claimed": [
-  {
-   "decision_id": "why:2026-09-21:WN:786:BWI",
-   "lease": {
-    "by": "agent-a",
-    "until": "2026-12-11T17:17:40Z"
-   },
-   "resumed": false,
-   "evidence": {
-    "leg_id": "2026-09-21:WN:786:BWI",
-    "tailchain": {
-     "verdict": "untraceable",
-     "cause": null,
-     "confidence": "low",
-     "rules_agree": true,
-     "end": "inbound_uncoded",
-     "cites": []
-    },
-    "rules": {
-     "soft": {
-      "root_leg_id": null,
-      "cause": null,
-      "verdict": "untraceable"
-     },
-     "hard": {
-      "root_leg_id": null,
-      "cause": null,
-      "verdict": "untraceable"
-     }
-    },
-    "summary": "WN786 BWI→BNA arrived +52 min late; BTS codes 16 min of it late aircraft, but the inbound WN4321 ORF→BWI arrived +14 min (under 15 late), so the trace ends there and this data cannot say whether the airline caused it (BTS also codes 30 min NAS delay on this flight itself).",
-    "chain": [
-     {
-      "leg_id": "2026-09-21:WN:786:BWI",
-      "role": "asked",
-      "arr_delay": 52,
-      "bts": "disagrees",
-      "passed_min": null,
-      "added": null
-     }
-    ],
-    "path": [
-     {
-      "hops": 0,
-      "leg_id": "2026-09-21:WN:786:BWI",
-      "tail": "N7732A",
-      "origin": "BWI",
-      "dest": "BNA",
-      "sched_dep_utc": "2026-09-21T18:55:00",
-      "sched_arr_utc": "2026-09-21T20:45:00",
-      "dep_delay": 22,
-      "arr_delay": 52,
-      "cancelled": false,
-      "cancel_code": null,
-      "late_aircraft_min": 16,
-      "carrier_min": 6,
-      "weather_min": 0,
-      "nas_min": 30,
-      "security_min": 0,
-      "bts": "disagrees"
-     },
-     {
-      "hops": 1,
-      "leg_id": "2026-09-21:WN:4321:ORF",
-      "tail": "N7732A",
-      "origin": "ORF",
-      "dest": "BWI",
-      "sched_dep_utc": "2026-09-21T17:05:00",
-      "sched_arr_utc": "2026-09-21T18:10:00",
-      "dep_delay": 33,
-      "arr_delay": 14,
-      "cancelled": false,
-      "cancel_code": null,
-      "bts": "none",
-      "passed_min": 14,
-      "absorbed_min": 0
-     },
-     {
-      "hops": 2,
-      "leg_id": "2026-09-21:WN:1322:BWI",
-      "tail": "N7732A",
-      "origin": "BWI",
-      "dest": "ORF",
-      "sched_dep_utc": "2026-09-21T15:30:00",
-      "sched_arr_utc": "2026-09-21T16:30:00",
-      "dep_delay": 31,
-      "arr_delay": 23,
-      "cancelled": false,
-      "cancel_code": null,
-      "late_aircraft_min": 8,
-      "carrier_min": 15,
-      "weather_min": 0,
-      "nas_min": 0,
-      "security_min": 0,
-      "bts": "none",
-      "passed_min": 23,
-      "absorbed_min": 0
-     },
-     {
-      "hops": 3,
-      "leg_id": "2026-09-21:WN:1322:ATL",
-      "tail": "N7732A",
-      "origin": "ATL",
-      "dest": "BWI",
-      "sched_dep_utc": "2026-09-21T13:05:00",
-      "sched_arr_utc": "2026-09-21T14:55:00",
-      "dep_delay": 24,
-      "arr_delay": 9,
-      "cancelled": false,
-      "cancel_code": null,
-      "bts": "none",
-      "passed_min": 9,
-      "absorbed_min": 0
-     },
-     {
-      "hops": 4,
-      "leg_id": "2026-09-21:WN:2593:BWI",
-      "tail": "N7732A",
-      "origin": "BWI",
-      "dest": "ATL",
-      "sched_dep_utc": "2026-09-21T10:35:00",
-      "sched_arr_utc": "2026-09-21T12:30:00",
-      "dep_delay": 20,
-      "arr_delay": 26,
-      "cancelled": false,
-      "cancel_code": null,
-      "late_aircraft_min": 0,
-      "carrier_min": 0,
-      "weather_min": 0,
-      "nas_min": 6,
-      "security_min": 20,
-      "bts": "none",
-      "passed_min": 26,
-      "absorbed_min": 0
-     },
-     {
-      "hops": 5,
-      "leg_id": "2026-09-20:WN:3328:PVD",
-      "tail": "N7732A",
-      "origin": "PVD",
-      "dest": "BWI",
-      "sched_dep_utc": "2026-09-20T20:25:00",
-      "sched_arr_utc": "2026-09-20T21:55:00",
-      "dep_delay": 2,
-      "arr_delay": 0,
-      "cancelled": false,
-      "cancel_code": null,
-      "bts": "none",
-      "passed_min": 0,
-      "absorbed_min": 0
-     },
-     {
-      "hops": 6,
-      "leg_id": "2026-09-20:WN:816:BWI",
-      "tail": "N7732A",
-      "origin": "BWI",
-      "dest": "PVD",
-      "sched_dep_utc": "2026-09-20T18:30:00",
-      "sched_arr_utc": "2026-09-20T19:50:00",
-      "dep_delay": 1,
-      "arr_delay": -10,
-      "cancelled": false,
-      "cancel_code": null,
-      "bts": "none",
-      "passed_min": 0,
-      "absorbed_min": 0
-     }
-    ],
-    "verify": ".venv/bin/python -m tailchain.cli why 2026-09-21:WN:786:BWI --json"
-   }
-  }
- ],
- "still_open": 7,
- "lock_wait_ms": 1179,
- "next": "record_judgment for each claimed decision_id",
- "evidence_source": "queries/why_late.cypher and queries/decision.cypher on the public store",
- "store": "bundles/demo.rl"
-}
-```
-</details>
-
-**Tool call:** `record_judgment` `{"decision_id": "why:2026-09-21:WN:786:BWI", "verdict": "not_controllable", "confidence": 0.5, "rationale": "WN786 BWI-BNA arrived +52, and BTS splits it as nas_min 30, late_aircraft_min 16, carrier_min 6 on the flight itself. The largest block, 30 min, is NAS, so I lean not_controllable even though TailChain's walk ends at inbound_uncoded (inbound WN4321 ORF-BWI arrived +14, under the 15 min threshold). The 16 late-aircraft min trace loosely to WN1322 BWI-ORF (carrier_min 15), so up to about 22 min could be the airline's, which keeps confidence low. The verdict rests on NAS being the biggest share, not on a clean chain.", "legs": [{"leg_id": "2026-09-21:WN:786:BWI", "role": "root"}, {"leg_id": "2026-09-21:WN:4321:ORF", "role": "chain"}, {"leg_id": "2026-09-21:WN:1322:BWI", "role": "context"}]}`
-
-**Tool call:** `open_judgments` `{"limit": 1, "by": "agent-a"}`
-
-<details><summary>Result of <code>record_judgment</code></summary>
-
-```json
-{
- "decision_id": "why:2026-09-21:WN:786:BWI",
- "by": "agent-a",
- "id": "judgment:why:2026-09-21:WN:786:BWI@agent-a#1",
- "seq": 1,
- "commit": 21,
- "at": "2026-12-11T17:07:50Z",
- "verdict": "not_controllable",
- "confidence": 0.5,
- "rationale": "WN786 BWI-BNA arrived +52, and BTS splits it as nas_min 30, late_aircraft_min 16, carrier_min 6 on the flight itself. The largest block, 30 min, is NAS, so I lean not_controllable even though TailChain's walk ends at inbound_uncoded (inbound WN4321 ORF-BWI arrived +14, under the 15 min threshold). The 16 late-aircraft min trace loosely to WN1322 BWI-ORF (carrier_min 15), so up to about 22 min could be the airline's, which keeps confidence low. The verdict rests on NAS being the biggest share, not on a clean chain.",
- "written": true,
- "supersedes": null,
- "lock_wait_ms": 3412,
+ "lock_wait_ms": 4363,
  "ledger": "stores/ledger",
  "evidence": {
   "cypher": [
@@ -534,7 +786,7 @@ Finally call ledger_summary and end with three lines: how many you judged, how o
    "decision_id": "why:2026-09-21:MQ:3727:DFW",
    "lease": {
     "by": "agent-a",
-    "until": "2026-12-11T17:17:53Z"
+    "until": "2026-12-11T17:25:24Z"
    },
    "resumed": false,
    "evidence": {
@@ -686,7 +938,7 @@ Finally call ledger_summary and end with three lines: how many you judged, how o
   }
  ],
  "still_open": 6,
- "lock_wait_ms": 1600,
+ "lock_wait_ms": 0,
  "next": "record_judgment for each claimed decision_id",
  "evidence_source": "queries/why_late.cypher and queries/decision.cypher on the public store",
  "store": "bundles/demo.rl"
@@ -694,9 +946,9 @@ Finally call ledger_summary and end with three lines: how many you judged, how o
 ```
 </details>
 
-**Tool call:** `record_judgment` `{"decision_id": "why:2026-09-21:MQ:3727:DFW", "verdict": "untraceable", "confidence": 0.6, "rationale": "MQ3727 DFW-HRL arrived +32; BTS codes late_aircraft_min 18, nas_min 10, carrier_min 4. The inbound MQ3586 ABQ-DFW arrived only +5 (about 27 min of slack before the 20:32Z departure), so it cannot explain the 18 late-aircraft min, and the earlier delays (MQ3665 DFW-SGF +141, carrier 119) were fully absorbed (absorbed_min 141). The majority of the delay has a code that the tail data contradicts, so the data cannot say who caused it. Only the 10 min NAS and 4 min carrier are attributable, and they are the minority.", "legs": [{"leg_id": "2026-09-21:MQ:3727:DFW", "role": "context"}, {"leg_id": "2026-09-21:MQ:3586:ABQ", "role": "chain"}, {"leg_id": "2026-09-20:MQ:3665:DFW", "role": "context"}]}`
+**Tool call:** `record_judgment` `{"decision_id": "why:2026-09-21:MQ:3727:DFW", "verdict": "untraceable", "confidence": 0.6, "rationale": "MQ3727 arrived +32: BTS codes late_aircraft 18, NAS 10, carrier 4. The inbound MQ3586 ABQ\u2192DFW arrived only +5 (dep +4), and earlier legs on N342KR were all within 5 min after the +141 MQ3665 delay was absorbed overnight, so nothing upstream can account for the 18 late-aircraft minutes. The 14 own-leg minutes lean NAS (10 vs 4 carrier), but they are a minority of the delay and the largest part has no traceable source, so I hold untraceable.", "legs": [{"leg_id": "2026-09-21:MQ:3727:DFW", "role": "chain"}, {"leg_id": "2026-09-21:MQ:3586:ABQ", "role": "context"}, {"leg_id": "2026-09-20:MQ:3665:DFW", "role": "context"}]}`
 
-**Tool call:** `open_judgments` `{"limit": 1, "by": "agent-a"}`
+**Tool call:** `open_judgments` `{"limit": 1}`
 
 <details><summary>Result of <code>record_judgment</code></summary>
 
@@ -706,14 +958,222 @@ Finally call ledger_summary and end with three lines: how many you judged, how o
  "by": "agent-a",
  "id": "judgment:why:2026-09-21:MQ:3727:DFW@agent-a#1",
  "seq": 1,
- "commit": 26,
- "at": "2026-12-11T17:08:04Z",
+ "commit": 24,
+ "at": "2026-12-11T17:15:33Z",
  "verdict": "untraceable",
  "confidence": 0.6,
- "rationale": "MQ3727 DFW-HRL arrived +32; BTS codes late_aircraft_min 18, nas_min 10, carrier_min 4. The inbound MQ3586 ABQ-DFW arrived only +5 (about 27 min of slack before the 20:32Z departure), so it cannot explain the 18 late-aircraft min, and the earlier delays (MQ3665 DFW-SGF +141, carrier 119) were fully absorbed (absorbed_min 141). The majority of the delay has a code that the tail data contradicts, so the data cannot say who caused it. Only the 10 min NAS and 4 min carrier are attributable, and they are the minority.",
+ "rationale": "MQ3727 arrived +32: BTS codes late_aircraft 18, NAS 10, carrier 4. The inbound MQ3586 ABQ→DFW arrived only +5 (dep +4), and earlier legs on N342KR were all within 5 min after the +141 MQ3665 delay was absorbed overnight, so nothing upstream can account for the 18 late-aircraft minutes. The 14 own-leg minutes lean NAS (10 vs 4 carrier), but they are a minority of the delay and the largest part has no traceable source, so I hold untraceable.",
  "written": true,
  "supersedes": null,
- "lock_wait_ms": 3678,
+ "lock_wait_ms": 2830,
+ "ledger": "stores/ledger",
+ "evidence": {
+  "cypher": [
+   "queries/ledger_record.cypher"
+  ],
+  "transaction": "lease check, leg check and write in one transaction, committed before this answer"
+ },
+ "store": "bundles/demo.rl"
+}
+```
+</details>
+
+<details><summary>Result of <code>open_judgments</code></summary>
+
+```json
+{
+ "by": "agent-a",
+ "claimed": [
+  {
+   "decision_id": "why:2026-09-21:AS:1088:HNL",
+   "lease": {
+    "by": "agent-a",
+    "until": "2026-12-11T17:25:35Z"
+   },
+   "resumed": false,
+   "evidence": {
+    "leg_id": "2026-09-21:AS:1088:HNL",
+    "tailchain": {
+     "verdict": "untraceable",
+     "cause": null,
+     "confidence": "low",
+     "rules_agree": true,
+     "end": "inbound_uncoded",
+     "cites": []
+    },
+    "rules": {
+     "soft": {
+      "root_leg_id": null,
+      "cause": null,
+      "verdict": "untraceable"
+     },
+     "hard": {
+      "root_leg_id": null,
+      "cause": null,
+      "verdict": "untraceable"
+     }
+    },
+    "summary": "AS1088 HNL→KOA arrived +15 min late; BTS codes 15 min of it late aircraft, but the inbound AS1037 KOA→HNL arrived +6 min (under 15 late), so the trace ends there and this data cannot say whether the airline caused it.",
+    "chain": [
+     {
+      "leg_id": "2026-09-21:AS:1088:HNL",
+      "role": "asked",
+      "arr_delay": 15,
+      "bts": "disagrees",
+      "passed_min": null,
+      "added": null
+     }
+    ],
+    "path": [
+     {
+      "hops": 0,
+      "leg_id": "2026-09-21:AS:1088:HNL",
+      "tail": "N495HA",
+      "origin": "HNL",
+      "dest": "KOA",
+      "sched_dep_utc": "2026-09-21T20:59:00",
+      "sched_arr_utc": "2026-09-21T21:46:00",
+      "dep_delay": 16,
+      "arr_delay": 15,
+      "cancelled": false,
+      "cancel_code": null,
+      "late_aircraft_min": 15,
+      "carrier_min": 0,
+      "weather_min": 0,
+      "nas_min": 0,
+      "security_min": 0,
+      "bts": "disagrees"
+     },
+     {
+      "hops": 1,
+      "leg_id": "2026-09-21:AS:1037:KOA",
+      "tail": "N495HA",
+      "origin": "KOA",
+      "dest": "HNL",
+      "sched_dep_utc": "2026-09-21T19:48:00",
+      "sched_arr_utc": "2026-09-21T20:36:00",
+      "dep_delay": -6,
+      "arr_delay": 6,
+      "cancelled": false,
+      "cancel_code": null,
+      "bts": "none",
+      "passed_min": 6,
+      "absorbed_min": 0
+     },
+     {
+      "hops": 2,
+      "leg_id": "2026-09-21:AS:1048:HNL",
+      "tail": "N495HA",
+      "origin": "HNL",
+      "dest": "KOA",
+      "sched_dep_utc": "2026-09-21T18:30:00",
+      "sched_arr_utc": "2026-09-21T19:16:00",
+      "dep_delay": -4,
+      "arr_delay": -4,
+      "cancelled": false,
+      "cancel_code": null,
+      "bts": "none",
+      "passed_min": 0,
+      "absorbed_min": 0
+     },
+     {
+      "hops": 3,
+      "leg_id": "2026-09-21:AS:1014:LIH",
+      "tail": "N495HA",
+      "origin": "LIH",
+      "dest": "HNL",
+      "sched_dep_utc": "2026-09-21T17:12:00",
+      "sched_arr_utc": "2026-09-21T17:48:00",
+      "dep_delay": -6,
+      "arr_delay": -8,
+      "cancelled": false,
+      "cancel_code": null,
+      "bts": "none",
+      "passed_min": 0,
+      "absorbed_min": 0
+     },
+     {
+      "hops": 4,
+      "leg_id": "2026-09-21:AS:1003:HNL",
+      "tail": "N495HA",
+      "origin": "HNL",
+      "dest": "LIH",
+      "sched_dep_utc": "2026-09-21T16:00:00",
+      "sched_arr_utc": "2026-09-21T16:40:00",
+      "dep_delay": -2,
+      "arr_delay": 0,
+      "cancelled": false,
+      "cancel_code": null,
+      "bts": "none",
+      "passed_min": 0,
+      "absorbed_min": 0
+     },
+     {
+      "hops": 5,
+      "leg_id": "2026-09-20:AS:1225:OGG",
+      "tail": "N495HA",
+      "origin": "OGG",
+      "dest": "HNL",
+      "sched_dep_utc": "2026-09-21T06:47:00",
+      "sched_arr_utc": "2026-09-21T07:27:00",
+      "dep_delay": -7,
+      "arr_delay": -4,
+      "cancelled": false,
+      "cancel_code": null,
+      "bts": "none",
+      "passed_min": 0,
+      "absorbed_min": 0
+     },
+     {
+      "hops": 6,
+      "leg_id": "2026-09-20:AS:1216:HNL",
+      "tail": "N495HA",
+      "origin": "HNL",
+      "dest": "OGG",
+      "sched_dep_utc": "2026-09-21T05:30:00",
+      "sched_arr_utc": "2026-09-21T06:11:00",
+      "dep_delay": 0,
+      "arr_delay": -1,
+      "cancelled": false,
+      "cancel_code": null,
+      "bts": "none",
+      "passed_min": 0,
+      "absorbed_min": 0
+     }
+    ],
+    "verify": ".venv/bin/python -m tailchain.cli why 2026-09-21:AS:1088:HNL --json"
+   }
+  }
+ ],
+ "still_open": 5,
+ "lock_wait_ms": 0,
+ "next": "record_judgment for each claimed decision_id",
+ "evidence_source": "queries/why_late.cypher and queries/decision.cypher on the public store",
+ "store": "bundles/demo.rl"
+}
+```
+</details>
+
+**Tool call:** `record_judgment` `{"decision_id": "why:2026-09-21:AS:1088:HNL", "verdict": "untraceable", "confidence": 0.7, "rationale": "AS1088 arrived +15, all coded late_aircraft 15 (carrier, NAS, weather 0), but the inbound AS1037 KOA\u2192HNL arrived only +6 and every earlier leg on N495HA that day was on time or early (-8 to 0). Nothing upstream carries a coded delay, so the late-aircraft code has no root in this data. The delay sits at the 15-min threshold, so I do not assign a cause.", "legs": [{"leg_id": "2026-09-21:AS:1088:HNL", "role": "chain"}, {"leg_id": "2026-09-21:AS:1037:KOA", "role": "context"}]}`
+
+**Tool call:** `open_judgments` `{"limit": 1}`
+
+<details><summary>Result of <code>record_judgment</code></summary>
+
+```json
+{
+ "decision_id": "why:2026-09-21:AS:1088:HNL",
+ "by": "agent-a",
+ "id": "judgment:why:2026-09-21:AS:1088:HNL@agent-a#1",
+ "seq": 1,
+ "commit": 29,
+ "at": "2026-12-11T17:15:42Z",
+ "verdict": "untraceable",
+ "confidence": 0.7,
+ "rationale": "AS1088 arrived +15, all coded late_aircraft 15 (carrier, NAS, weather 0), but the inbound AS1037 KOA→HNL arrived only +6 and every earlier leg on N495HA that day was on time or early (-8 to 0). Nothing upstream carries a coded delay, so the late-aircraft code has no root in this data. The delay sits at the 15-min threshold, so I do not assign a cause.",
+ "written": true,
+ "supersedes": null,
+ "lock_wait_ms": 2555,
  "ledger": "stores/ledger",
  "evidence": {
   "cypher": [
@@ -736,7 +1196,7 @@ Finally call ledger_summary and end with three lines: how many you judged, how o
    "decision_id": "why:2026-09-21:UA:1150:DFW",
    "lease": {
     "by": "agent-a",
-    "until": "2026-12-11T17:18:07Z"
+    "until": "2026-12-11T17:25:44Z"
    },
    "resumed": false,
    "evidence": {
@@ -912,7 +1372,7 @@ Finally call ledger_summary and end with three lines: how many you judged, how o
   }
  ],
  "still_open": 4,
- "lock_wait_ms": 1479,
+ "lock_wait_ms": 0,
  "next": "record_judgment for each claimed decision_id",
  "evidence_source": "queries/why_late.cypher and queries/decision.cypher on the public store",
  "store": "bundles/demo.rl"
@@ -920,13 +1380,9 @@ Finally call ledger_summary and end with three lines: how many you judged, how o
 ```
 </details>
 
-**Answer:**
+**Tool call:** `record_judgment` `{"decision_id": "why:2026-09-21:UA:1150:DFW", "verdict": "untraceable", "confidence": 0.7, "rationale": "UA1150 arrived +46 (late_aircraft 36, carrier 5, NAS 5), passed on from UA2290 ORD\u2192DFW (+47: late_aircraft 34, carrier 6, NAS 7). UA2290's own inbound UA1314 SJC\u2192ORD arrived -32 early, so its 34 late-aircraft minutes have no upstream source, and the walk stops with no coded root. Only about 13 of UA2290's minutes are coded to a cause (carrier 6, NAS 7), too few and too mixed to call it controllable or not.", "legs": [{"leg_id": "2026-09-21:UA:2290:ORD", "role": "chain"}, {"leg_id": "2026-09-21:UA:1150:DFW", "role": "chain"}, {"leg_id": "2026-09-21:UA:1314:SJC", "role": "context"}]}`
 
-I'm on the fifth decision, UA1150 DFW→ORD. The evidence is read, and I'm recording my judgment now.
-
-**Tool call:** `record_judgment` `{"decision_id": "why:2026-09-21:UA:1150:DFW", "verdict": "untraceable", "confidence": 0.65, "rationale": "UA1150 DFW-ORD arrived +46 with late_aircraft_min 36 (carrier 5, NAS 5), and the delay passes (passed_min 38) from UA2290 ORD-DFW, which left +40 and arrived +47. UA2290's own codes are late_aircraft 34, carrier 6, NAS 7, yet its inbound UA1314 SJC-ORD arrived 32 min early, so the 34 late-aircraft min have no upstream source. The chain ends in a late-aircraft code that the tail data contradicts, and the attributable minutes (carrier 6, NAS 7) are small and split. The earlier NAS 50 on UA1310 LGA-ORD was fully absorbed, so it is not the cause. I agree with TailChain that this is untraceable.", "legs": [{"leg_id": "2026-09-21:UA:2290:ORD", "role": "root"}, {"leg_id": "2026-09-21:UA:1150:DFW", "role": "chain"}, {"leg_id": "2026-09-21:UA:1314:SJC", "role": "context"}]}`
-
-**Tool call:** `open_judgments` `{"limit": 1, "by": "agent-a"}`
+**Tool call:** `open_judgments` `{"limit": 1}`
 
 <details><summary>Result of <code>record_judgment</code></summary>
 
@@ -936,14 +1392,14 @@ I'm on the fifth decision, UA1150 DFW→ORD. The evidence is read, and I'm recor
  "by": "agent-a",
  "id": "judgment:why:2026-09-21:UA:1150:DFW@agent-a#1",
  "seq": 1,
- "commit": 31,
- "at": "2026-12-11T17:08:19Z",
+ "commit": 34,
+ "at": "2026-12-11T17:15:52Z",
  "verdict": "untraceable",
- "confidence": 0.65,
- "rationale": "UA1150 DFW-ORD arrived +46 with late_aircraft_min 36 (carrier 5, NAS 5), and the delay passes (passed_min 38) from UA2290 ORD-DFW, which left +40 and arrived +47. UA2290's own codes are late_aircraft 34, carrier 6, NAS 7, yet its inbound UA1314 SJC-ORD arrived 32 min early, so the 34 late-aircraft min have no upstream source. The chain ends in a late-aircraft code that the tail data contradicts, and the attributable minutes (carrier 6, NAS 7) are small and split. The earlier NAS 50 on UA1310 LGA-ORD was fully absorbed, so it is not the cause. I agree with TailChain that this is untraceable.",
+ "confidence": 0.7,
+ "rationale": "UA1150 arrived +46 (late_aircraft 36, carrier 5, NAS 5), passed on from UA2290 ORD→DFW (+47: late_aircraft 34, carrier 6, NAS 7). UA2290's own inbound UA1314 SJC→ORD arrived -32 early, so its 34 late-aircraft minutes have no upstream source, and the walk stops with no coded root. Only about 13 of UA2290's minutes are coded to a cause (carrier 6, NAS 7), too few and too mixed to call it controllable or not.",
  "written": true,
  "supersedes": null,
- "lock_wait_ms": 3530,
+ "lock_wait_ms": 1225,
  "ledger": "stores/ledger",
  "evidence": {
   "cypher": [
@@ -966,7 +1422,7 @@ I'm on the fifth decision, UA1150 DFW→ORD. The evidence is read, and I'm recor
    "decision_id": "why:2026-09-21:AA:527:CLT",
    "lease": {
     "by": "agent-a",
-    "until": "2026-12-11T17:18:30Z"
+    "until": "2026-12-11T17:25:54Z"
    },
    "resumed": false,
    "evidence": {
@@ -1163,7 +1619,7 @@ I'm on the fifth decision, UA1150 DFW→ORD. The evidence is read, and I'm recor
   }
  ],
  "still_open": 2,
- "lock_wait_ms": 9388,
+ "lock_wait_ms": 0,
  "next": "record_judgment for each claimed decision_id",
  "evidence_source": "queries/why_late.cypher and queries/decision.cypher on the public store",
  "store": "bundles/demo.rl"
@@ -1171,9 +1627,9 @@ I'm on the fifth decision, UA1150 DFW→ORD. The evidence is read, and I'm recor
 ```
 </details>
 
-**Tool call:** `record_judgment` `{"decision_id": "why:2026-09-21:AA:527:CLT", "verdict": "not_controllable", "confidence": 0.7, "rationale": "AA527 CLT-DCA arrived +38, and BTS codes nas_min 26, late_aircraft_min 12 and carrier_min 0 on the flight itself, so NAS is about two thirds of the delay. The 12 late-aircraft min come from AA2997 MSY-CLT (+49; carrier 18, NAS 5, late aircraft 26), which passed only 20 min on. That chain runs back to AA2030 CLT-MSY, whose 18 late-aircraft min are unexplained because its inbound AA3297 SAT-CLT arrived 18 min early. Even if all 12 inherited min were the airline's, NAS stays the larger share, so I call it not_controllable. TailChain's untraceable reflects the unresolved root, but the flight's own coding is enough to decide.", "legs": [{"leg_id": "2026-09-21:AA:527:CLT", "role": "root"}, {"leg_id": "2026-09-21:AA:2997:MSY", "role": "chain"}, {"leg_id": "2026-09-21:AA:2030:CLT", "role": "chain"}, {"leg_id": "2026-09-21:AA:3297:SAT", "role": "context"}]}`
+**Tool call:** `record_judgment` `{"decision_id": "why:2026-09-21:AA:527:CLT", "verdict": "not_controllable", "confidence": 0.6, "rationale": "AA527 arrived +38, which BTS codes NAS 26, late_aircraft 12, carrier 0, so the largest share is a NAS delay on its own leg. The 12 inherited minutes come from AA2997 MSY\u2192CLT (+49: carrier 18, NAS 5, late_aircraft 26), which would lean carrier, and AA2030 CLT\u2192MSY behind it (late_aircraft 18, carrier 3) has no coded root. Because AA527's own leg adds 26 min of NAS and no carrier minutes, I choose not_controllable over untraceable, with moderate confidence since the 12 inherited minutes are partly carrier.", "legs": [{"leg_id": "2026-09-21:AA:527:CLT", "role": "root"}, {"leg_id": "2026-09-21:AA:2997:MSY", "role": "chain"}, {"leg_id": "2026-09-21:AA:2030:CLT", "role": "context"}]}`
 
-**Tool call:** `open_judgments` `{"limit": 1, "by": "agent-a"}`
+**Tool call:** `open_judgments` `{"limit": 1}`
 
 <details><summary>Result of <code>record_judgment</code></summary>
 
@@ -1184,13 +1640,13 @@ I'm on the fifth decision, UA1150 DFW→ORD. The evidence is read, and I'm recor
  "id": "judgment:why:2026-09-21:AA:527:CLT@agent-a#1",
  "seq": 1,
  "commit": 40,
- "at": "2026-12-11T17:08:42Z",
+ "at": "2026-12-11T17:16:03Z",
  "verdict": "not_controllable",
- "confidence": 0.7,
- "rationale": "AA527 CLT-DCA arrived +38, and BTS codes nas_min 26, late_aircraft_min 12 and carrier_min 0 on the flight itself, so NAS is about two thirds of the delay. The 12 late-aircraft min come from AA2997 MSY-CLT (+49; carrier 18, NAS 5, late aircraft 26), which passed only 20 min on. That chain runs back to AA2030 CLT-MSY, whose 18 late-aircraft min are unexplained because its inbound AA3297 SAT-CLT arrived 18 min early. Even if all 12 inherited min were the airline's, NAS stays the larger share, so I call it not_controllable. TailChain's untraceable reflects the unresolved root, but the flight's own coding is enough to decide.",
+ "confidence": 0.6,
+ "rationale": "AA527 arrived +38, which BTS codes NAS 26, late_aircraft 12, carrier 0, so the largest share is a NAS delay on its own leg. The 12 inherited minutes come from AA2997 MSY→CLT (+49: carrier 18, NAS 5, late_aircraft 26), which would lean carrier, and AA2030 CLT→MSY behind it (late_aircraft 18, carrier 3) has no coded root. Because AA527's own leg adds 26 min of NAS and no carrier minutes, I choose not_controllable over untraceable, with moderate confidence since the 12 inherited minutes are partly carrier.",
  "written": true,
  "supersedes": null,
- "lock_wait_ms": 5515,
+ "lock_wait_ms": 2762,
  "ledger": "stores/ledger",
  "evidence": {
   "cypher": [
@@ -1213,7 +1669,7 @@ I'm on the fifth decision, UA1150 DFW→ORD. The evidence is read, and I'm recor
    "decision_id": "why:2026-09-21:AA:2976:ORD",
    "lease": {
     "by": "agent-a",
-    "until": "2026-12-11T17:18:44Z"
+    "until": "2026-12-11T17:26:04Z"
    },
    "resumed": false,
    "evidence": {
@@ -1333,7 +1789,7 @@ I'm on the fifth decision, UA1150 DFW→ORD. The evidence is read, and I'm recor
   }
  ],
  "still_open": 1,
- "lock_wait_ms": 1103,
+ "lock_wait_ms": 0,
  "next": "record_judgment for each claimed decision_id",
  "evidence_source": "queries/why_late.cypher and queries/decision.cypher on the public store",
  "store": "bundles/demo.rl"
@@ -1341,9 +1797,13 @@ I'm on the fifth decision, UA1150 DFW→ORD. The evidence is read, and I'm recor
 ```
 </details>
 
-**Tool call:** `record_judgment` `{"decision_id": "why:2026-09-21:AA:2976:ORD", "verdict": "controllable", "confidence": 0.9, "rationale": "AA2976 ORD-CLT arrived +615, and BTS codes carrier_min 511 on this flight itself (late_aircraft_min 104, NAS 0, weather 0), which is 83% of the delay and the airline's own. The other 104 min were inherited from AA2131 SAN-ORD (+113) and AA2131 ORD-SAN (+118), where BTS gives carrier 7 and 1 and NAS 7. The start of that inherited delay is uncoded, but it is small beside the 511 carrier minutes, so the verdict does not depend on it. I disagree with TailChain's untraceable because the flight's own coding settles it.", "legs": [{"leg_id": "2026-09-21:AA:2976:ORD", "role": "root"}, {"leg_id": "2026-09-21:AA:2131:SAN", "role": "chain"}, {"leg_id": "2026-09-21:AA:2131:ORD", "role": "chain"}]}`
+**Answer:**
 
-**Tool call:** `open_judgments` `{"limit": 1, "by": "agent-a"}`
+Judging the 7th case (AA2976). Its own leg carries 511 carrier minutes, so I'm recording controllable.
+
+**Tool call:** `record_judgment` `{"decision_id": "why:2026-09-21:AA:2976:ORD", "verdict": "controllable", "confidence": 0.9, "rationale": "AA2976 arrived +615: BTS codes carrier 511 on its own leg, with late_aircraft 104 and NAS/weather 0. The inherited ~104 min trace back to AA2131 ORD\u2192SAN\u2192ORD (+118/+113, late_aircraft 110/106, no coded root), which stays untraceable. Even so, the 511 carrier minutes dominate and were added at AA2976 itself, so the airline's own delay is clear, and I disagree with the untraceable verdict from both rules.", "legs": [{"leg_id": "2026-09-21:AA:2976:ORD", "role": "root"}, {"leg_id": "2026-09-21:AA:2131:SAN", "role": "chain"}, {"leg_id": "2026-09-21:AA:2131:ORD", "role": "context"}]}`
+
+**Tool call:** `open_judgments` `{"limit": 1}`
 
 <details><summary>Result of <code>record_judgment</code></summary>
 
@@ -1353,14 +1813,14 @@ I'm on the fifth decision, UA1150 DFW→ORD. The evidence is read, and I'm recor
  "by": "agent-a",
  "id": "judgment:why:2026-09-21:AA:2976:ORD@agent-a#1",
  "seq": 1,
- "commit": 44,
- "at": "2026-12-11T17:08:51Z",
+ "commit": 46,
+ "at": "2026-12-11T17:16:13Z",
  "verdict": "controllable",
  "confidence": 0.9,
- "rationale": "AA2976 ORD-CLT arrived +615, and BTS codes carrier_min 511 on this flight itself (late_aircraft_min 104, NAS 0, weather 0), which is 83% of the delay and the airline's own. The other 104 min were inherited from AA2131 SAN-ORD (+113) and AA2131 ORD-SAN (+118), where BTS gives carrier 7 and 1 and NAS 7. The start of that inherited delay is uncoded, but it is small beside the 511 carrier minutes, so the verdict does not depend on it. I disagree with TailChain's untraceable because the flight's own coding settles it.",
+ "rationale": "AA2976 arrived +615: BTS codes carrier 511 on its own leg, with late_aircraft 104 and NAS/weather 0. The inherited ~104 min trace back to AA2131 ORD→SAN→ORD (+118/+113, late_aircraft 110/106, no coded root), which stays untraceable. Even so, the 511 carrier minutes dominate and were added at AA2976 itself, so the airline's own delay is clear, and I disagree with the untraceable verdict from both rules.",
  "written": true,
  "supersedes": null,
- "lock_wait_ms": 1605,
+ "lock_wait_ms": 3449,
  "ledger": "stores/ledger",
  "evidence": {
   "cypher": [
@@ -1378,112 +1838,17 @@ I'm on the fifth decision, UA1150 DFW→ORD. The evidence is read, and I'm recor
 ```json
 {
  "by": "agent-a",
- "claimed": [
-  {
-   "decision_id": "why:2026-09-21:F9:3283:DFW",
-   "lease": {
-    "by": "agent-a",
-    "until": "2026-12-11T17:18:53Z"
-   },
-   "resumed": false,
-   "evidence": {
-    "leg_id": "2026-09-21:F9:3283:DFW",
-    "tailchain": {
-     "verdict": "untraceable",
-     "cause": null,
-     "confidence": "low",
-     "rules_agree": true,
-     "end": "no_link",
-     "cites": []
-    },
-    "rules": {
-     "soft": {
-      "root_leg_id": null,
-      "cause": null,
-      "verdict": "untraceable"
-     },
-     "hard": {
-      "root_leg_id": null,
-      "cause": null,
-      "verdict": "untraceable"
-     }
-    },
-    "summary": "F93283 DFW→PHX arrived +1060 min late; BTS codes 1057 min of it late aircraft, but this aircraft's previous leg in the data, F91267 SLC→LAX (2026-09-21:F9:1267:SLC), does not connect to DFW (an aircraft swap or a conflicting tail record), so the trace ends there and this data cannot say whether the airline caused it (BTS also codes 3 min NAS delay on this flight itself).",
-    "chain": [
-     {
-      "leg_id": "2026-09-21:F9:3283:DFW",
-      "role": "asked",
-      "arr_delay": 1060,
-      "bts": "disagrees",
-      "passed_min": null,
-      "added": null
-     }
-    ],
-    "path": [
-     {
-      "hops": 0,
-      "leg_id": "2026-09-21:F9:3283:DFW",
-      "tail": "N391FR",
-      "origin": "DFW",
-      "dest": "PHX",
-      "sched_dep_utc": "2026-09-22T02:04:00",
-      "sched_arr_utc": "2026-09-22T04:50:00",
-      "dep_delay": 1057,
-      "arr_delay": 1060,
-      "cancelled": false,
-      "cancel_code": null,
-      "late_aircraft_min": 1057,
-      "carrier_min": 0,
-      "weather_min": 0,
-      "nas_min": 3,
-      "security_min": 0,
-      "bts": "disagrees"
-     }
-    ],
-    "verify": ".venv/bin/python -m tailchain.cli why 2026-09-21:F9:3283:DFW --json"
-   }
-  }
- ],
+ "claimed": [],
  "still_open": 0,
- "lock_wait_ms": 1121,
- "next": "record_judgment for each claimed decision_id",
+ "lock_wait_ms": 0,
+ "next": "nothing is open to you: every Decision on the docket has its quorum of judges or a live lease",
  "evidence_source": "queries/why_late.cypher and queries/decision.cypher on the public store",
  "store": "bundles/demo.rl"
 }
 ```
 </details>
 
-**Tool call:** `record_judgment` `{"decision_id": "why:2026-09-21:F9:3283:DFW", "verdict": "untraceable", "confidence": 0.8, "rationale": "F93283 DFW-PHX arrived +1060 and BTS codes late_aircraft_min 1057 (NAS 3, carrier 0), so nearly all of it was inherited. The previous leg on tail N391FR in the data, F91267 SLC-LAX, does not connect to DFW, so the trace ends at no_link (aircraft swap or conflicting tail record). A 1057 min late-aircraft delay points to an earlier disruption, but nothing in this data shows what it was or who caused it.", "legs": [{"leg_id": "2026-09-21:F9:3283:DFW", "role": "context"}, {"leg_id": "2026-09-21:F9:1267:SLC", "role": "context"}]}`
-
 **Tool call:** `ledger_summary` `{}`
-
-<details><summary>Result of <code>record_judgment</code></summary>
-
-```json
-{
- "decision_id": "why:2026-09-21:F9:3283:DFW",
- "by": "agent-a",
- "id": "judgment:why:2026-09-21:F9:3283:DFW@agent-a#1",
- "seq": 1,
- "commit": 47,
- "at": "2026-12-11T17:08:59Z",
- "verdict": "untraceable",
- "confidence": 0.8,
- "rationale": "F93283 DFW-PHX arrived +1060 and BTS codes late_aircraft_min 1057 (NAS 3, carrier 0), so nearly all of it was inherited. The previous leg on tail N391FR in the data, F91267 SLC-LAX, does not connect to DFW, so the trace ends at no_link (aircraft swap or conflicting tail record). A 1057 min late-aircraft delay points to an earlier disruption, but nothing in this data shows what it was or who caused it.",
- "written": true,
- "supersedes": null,
- "lock_wait_ms": 918,
- "ledger": "stores/ledger",
- "evidence": {
-  "cypher": [
-   "queries/ledger_record.cypher"
-  ],
-  "transaction": "lease check, leg check and write in one transaction, committed before this answer"
- },
- "store": "bundles/demo.rl"
-}
-```
-</details>
 
 <details><summary>Result of <code>ledger_summary</code></summary>
 
@@ -1500,33 +1865,33 @@ I'm on the fifth decision, UA1150 DFW→ORD. The evidence is read, and I'm recor
   "decisions_judged": 12
  },
  "verdicts": {
-  "untraceable": 11,
+  "untraceable": 10,
   "controllable": 4,
-  "not_controllable": 8
+  "not_controllable": 9
  },
  "between_agents": {
   "decisions_with_2_or_more": 11,
-  "unanimous": 11,
+  "unanimous": 10,
   "n": 11,
-  "agree": 11,
-  "rate": 1,
+  "agree": 10,
+  "rate": 0.909,
   "counted_as": "pairs of current Judgments by different agents on the same Decision"
  },
  "with_tailchain": {
   "n": 23,
-  "agree": 17,
-  "rate": 0.739
+  "agree": 16,
+  "rate": 0.696
  },
  "with_rules": {
   "soft_slack_aware": {
    "n": 23,
-   "agree": 17,
-   "rate": 0.739
+   "agree": 16,
+   "rate": 0.696
   },
   "hard_bts_codes_v1": {
    "n": 23,
-   "agree": 15,
-   "rate": 0.652
+   "agree": 14,
+   "rate": 0.609
   },
   "where_rule_verdicts_differ": {
    "judgments": 2,
@@ -1535,9 +1900,9 @@ I'm on the fifth decision, UA1150 DFW→ORD. The evidence is read, and I'm recor
    "neither": 0
   },
   "root_leg": {
-   "judgments_naming_a_root": 17,
-   "soft": 7,
-   "hard": 3
+   "judgments_naming_a_root": 13,
+   "soft": 5,
+   "hard": 1
   }
  },
  "by_tailchain_cause": {
@@ -1551,7 +1916,7 @@ I'm on the fifth decision, UA1150 DFW→ORD. The evidence is read, and I'm recor
   },
   "none (untraced)": {
    "n": 11,
-   "agree_with_tailchain": 9
+   "agree_with_tailchain": 8
   },
   "unknown": {
    "n": 6,
@@ -1566,56 +1931,56 @@ I'm on the fifth decision, UA1150 DFW→ORD. The evidence is read, and I'm recor
   },
   {
    "confidence": "0.50-0.70",
-   "n": 7,
-   "agree_with_tailchain": 4
+   "n": 8,
+   "agree_with_tailchain": 3
   },
   {
    "confidence": "0.70-0.85",
-   "n": 10,
-   "agree_with_tailchain": 9
+   "n": 8,
+   "agree_with_tailchain": 8
   },
   {
    "confidence": "0.85-1.00",
-   "n": 6,
-   "agree_with_tailchain": 4
+   "n": 7,
+   "agree_with_tailchain": 5
   }
  ],
  "agents": {
   "agent-a": {
    "model": "claude sonnet (Claude Code -p)",
-   "current": 8,
+   "current": 9,
    "superseded": 0,
    "verdicts": {
     "untraceable": 4,
-    "controllable": 1,
+    "controllable": 2,
     "not_controllable": 3
    },
-   "mean_confidence": 0.725,
-   "agree_with_tailchain": 5
+   "mean_confidence": 0.739,
+   "agree_with_tailchain": 7
   },
   "agent-b": {
    "model": "claude sonnet (Claude Code -p)",
    "current": 7,
    "superseded": 0,
    "verdicts": {
-    "untraceable": 4,
+    "untraceable": 3,
     "controllable": 1,
-    "not_controllable": 2
+    "not_controllable": 3
    },
-   "mean_confidence": 0.721,
-   "agree_with_tailchain": 6
+   "mean_confidence": 0.671,
+   "agree_with_tailchain": 4
   },
   "agent-c": {
    "model": "claude sonnet (Claude Code -p)",
-   "current": 8,
+   "current": 7,
    "superseded": 0,
    "verdicts": {
-    "controllable": 2,
-    "untraceable": 3,
-    "not_controllable": 3
+    "controllable": 1,
+    "not_controllable": 3,
+    "untraceable": 3
    },
-   "mean_confidence": 0.737,
-   "agree_with_tailchain": 6
+   "mean_confidence": 0.729,
+   "agree_with_tailchain": 5
   }
  },
  "claims": {
@@ -1632,8 +1997,10 @@ I'm on the fifth decision, UA1150 DFW→ORD. The evidence is read, and I'm recor
 
 **Answer:**
 
-I judged 8 decisions, and the ledger shows agent-a with 8 current judgments.
-I agreed with TailChain on 5 of 8. I disagreed on AA527 CLT and AA2976 ORD, where the flight's own BTS coding settled it. The third disagreement was WN786 BWI.
-I was least sure of WN786 BWI→BNA (0.5). I called it not_controllable because NAS was 30 of its 52 min. But the 16 late-aircraft min might trace to carrier delay on WN1322, and the walk ends at an inbound that was under 15 min late.
+Judged: 9 Decisions (the ledger shows 9 current Judgments for agent-a). The queue was empty after the ninth, though the eight-call cap would have let me stop earlier.
 
-_Real run of Claude Code (`claude -p`, model sonnet) against `tailchain mcp --store bundles/demo.rl --ledger stores/ledger`, unedited: 18 turns, $0.21._
+Agreed with TailChain: 7 of 9. I disagreed on AA527 CLT (I called it not_controllable on NAS 26 of +38; TailChain said untraceable) and on AA2976 ORD (I called it controllable on carrier 511 of +615; TailChain said untraceable).
+
+Least sure: AA527 CLT at 0.6 confidence. Its 26 NAS minutes lead, but the 12 inherited minutes come from AA2997 MSY→CLT, which is carrier-heavy (carrier 18, NAS 5). I held MQ3727 DFW (untraceable) at the same 0.6.
+
+_Real run of Claude Code (`claude -p`, model sonnet) against `tailchain mcp --store bundles/demo.rl --ledger stores/ledger`, unedited: 21 turns, $0.20._

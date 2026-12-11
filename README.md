@@ -121,6 +121,29 @@ Decided before why:2026-09-21:OH:5376:DCA (not_controllable): 126 rooted at RDU 
 | `relate clone` | compacts the bundle after the build; turns one flight's claim into its own `.rl` file |
 | Signed releases | `judge.sh` verifies the 1.6.0 release signature before installing anything |
 
+### Beyond the answer: ledger, what-if, search, backtest
+
+- **The Judgment Ledger** (`tailchain ledger`, `tailchain mcp --ledger DIR`). 5,149 Decisions are flagged
+  `needs_judgment`: TailChain's two rules disagree, or the data cannot tell. Agents adjudicate them in a shared
+  Relate graph (a directory store cloned from the bundle): each takes a lease on an open Decision, then writes a
+  `(:Judgment {by, verdict, confidence, rationale})-[:ON]->(:Decision)` with `CITES_LEG` edges to the legs it relied
+  on, in one transaction; revisions are append-only (`SUPERSEDES`). In a real run, three Claude agents wrote 24
+  Judgments on 12 open Decisions concurrently (48 commits; the two agents on each Decision agreed on 11 of 12; three
+  runs of one model, so a consistency check, not independent proof). On AA2976 two agents overrode "untraceable"
+  by citing BTS's 511 carrier minutes on the flight itself. The result is committed as `bundles/ledger-demo.rl`:
+  `./tailchain.sh ledger show 2026-09-21:AA:2976:ORD --ledger bundles/ledger-demo.rl`. Transcripts:
+  [`demo/ledger-runs/`](demo/ledger-runs/); summary: `results/ledger_summary.json`.
+- **What-if in a rolled-back transaction** (`./tailchain.sh whatif OH5376 --date 2026-09-21`, MCP
+  `what_if_on_time`): "If OH5626 RDU→DCA had left on time, N613NN's next 8 legs through 2026-09-22 would have
+  arrived with 696 fewer delay minutes (4 late legs → 0), simulated in a Relate transaction and rolled back." The
+  store is verified unchanged after the rollback, and a pure-Python reference agrees exactly.
+- **Full-text `SEARCH`, then the graph** (`./tailchain.sh search thunderstorms chicago`, MCP `search_context`): one
+  Cypher 25 statement finds the FAA programs, then walks to the flights that waited while each was in force and the
+  verdicts that cite it (the O'Hare ground stop of 19 Sep: 60 flights waited, 179 Decisions cite it).
+- **Is the carry rule right?** When it says an inbound aircraft passes 15+ minutes into the next flight, that flight
+  leaves 15+ minutes late 93.4% of the time, against 58.0% for "the inbound was late" (F1 0.648 vs 0.584 over 66,435
+  legs; descriptive, after the fact: [`docs/backtest.md`](docs/backtest.md)).
+
 ## Setup and run
 
 You need macOS or Linux, Python 3.11+ and OpenSSH 8.1+ (for `ssh-keygen -Y verify`).
@@ -185,7 +208,7 @@ PYTHONPATH=. .venv/bin/python -m unittest discover -s tests
 npm test
 ```
 
-The Python suite has 94 tests. The node suite has 36 (no `npm install` needed: it uses the vendored WASM); it holds
+The Python suite has 122 tests. The node suite has 37 (no `npm install` needed: it uses the vendored WASM); it holds
 the browser's answers to the Python answers field by field. One rail test needs the raw Digitraffic week and skips
 without it.
 
@@ -227,7 +250,7 @@ example. Licences and attributions: [`DATA_LICENSES.md`](DATA_LICENSES.md).
 | Criterion (points) | Where to see it |
 |---|---|
 | Relate and connected context (30) | the walk and the QPP on `NEXT_ON_TAIL`; FAA programs, weather and hub banks linked to each leg; the judgment ledger and `precedents`; the page running Relate WASM; two MCP servers on one file |
-| Functionality and completeness (25) | CLI, MCP server and page give the same answer word for word; `judge.sh`; 94 Python and 36 node tests |
+| Functionality and completeness (25) | CLI, MCP server and page give the same answer word for word; `judge.sh`; 122 Python and 37 node tests |
 | Usefulness (20) | same official reason, opposite answers; 203 three-hour delays behind "late aircraft" traced to the airline's own delay; a traveller can ask by ticket number; agents answer 24/24 with the graph vs 13/24 without |
 | Documentation and reproducibility (15) | this README; every answer ends with a `verify` command; signed pins; real data with licences |
 | Creativity (10) | delay blame as a graph walk; the same Cypher on Finnish trains; agents citing earlier judgments |

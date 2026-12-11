@@ -4,7 +4,8 @@
 - **Last reviewed:** 2026-12-11
 - **Owner:** Dharrnn
 
-Paste each section into the matching Devpost field.
+Paste each section into the matching Devpost field. Every number below is reproduced by the repository
+(`./judge.sh`, the tests, `results/`).
 
 ## Project name
 
@@ -12,101 +13,109 @@ TailChain
 
 ## Tagline
 
-Blame follows the plane: walk a late flight back along its aircraft in a Relate graph, and find out whose delay
-it really was.
+Your flight was late and the airline said "late aircraft". TailChain follows the plane back through a Relate graph and
+tells you, or your AI agent, whose delay it really was.
+
+## Links
+
+- **Live demo (no install):** https://dharrnn.github.io/tailchain/
+- **Repository:** https://github.com/Dharrnn/tailchain
+- **Demo video:** add the YouTube or Vimeo link after uploading `video/tailchain-demo.mp4`
 
 ## Inspiration
 
-When a US flight is late, the airline files a reason with the Bureau of Transportation Statistics. In September
-2026, 40.9% of all attributed delay minutes went under one reason: "late aircraft" (3.70 M of 9.05 M minutes).
-That is a symptom, not a cause. The plane was late because an earlier flight of the same plane was late, and that
-earlier flight has its own record. The answer to "was it the airline?" is hidden in the connections between
-flights, which makes it a graph question.
+In September 2026, US airlines filed 40.9% of all attributed delay minutes under one reason: "late aircraft" (3.70 M of
+9.05 M minutes, BTS On-Time data). That names a symptom, not a cause. The plane was late because an earlier flight of
+the same plane was late, and that flight has its own record. "Was it the airline?" can only be answered by following
+the relationships between flights: a graph question.
 
 ## What it does
 
 TailChain loads every real BTS flight leg into a Relate graph and links each leg to the same aircraft's next leg
-(`NEXT_ON_TAIL`). Ask about any flight, and it walks back along the aircraft to the flight where the delay began,
-reads that flight's own BTS cause minutes, and gives one of three answers:
+(`NEXT_ON_TAIL`). Ask about any flight, even by the number on your ticket, and it walks back along the aircraft to the
+flight where the delay began, reads that flight's own BTS cause minutes, and answers: **the airline's own delay**,
+**not the airline's** (air traffic, weather or security), or **the data cannot tell**, said plainly.
 
-- **the airline's own delay** (a carrier delay, or a carrier cancellation);
-- **not the airline's** (air traffic control, weather or security);
-- **the data cannot tell**, said plainly and never dressed up as either answer.
+Same official reason, opposite answers:
 
-Two flights with the same official reason, "late aircraft", get opposite answers:
+- **OH5376** Washington → Grand Rapids, 21 Sep 2026, +140 min, officially "late aircraft". Traced back 3 flights to
+  OH5626 Raleigh → Washington: an air-traffic delay of 202 min. **Not the airline.** An FAA ground stop at Washington
+  was in force for 87 of the 206 minutes that flight waited.
+- **DL1018** Fort Lauderdale → Raleigh, 20 Sep 2026, +377 min, also "late aircraft". Traced back 2 flights to DL1279
+  Tampa → Raleigh: a carrier delay of 392 min. **The airline.**
 
-- **OH5376** Washington → Grand Rapids, 21 Sep 2026, +140 min. Traced back 3 flights to OH5626 Raleigh →
-  Washington: an air-traffic (NAS) delay of 202 min. **Not the airline.** An FAA ground stop at Washington was
-  in force for 87 of the 206 minutes that flight waited.
-- **DL1018** Fort Lauderdale → Raleigh, 20 Sep 2026, +377 min. Traced back 2 flights to DL1279 Tampa → Raleigh:
-  a carrier delay of 392 min. **The airline.**
+What it found in five real days (19-23 Sep 2026): of the 654,733 minutes BTS filed as "late aircraft", TailChain traces
+24% back to the airline's own delays and 36% to air traffic, weather or security; for 40% the data cannot tell. 203
+delays of three hours or more trace back to the airline's own delay behind a "late aircraft" label.
 
-Every answer shows the chain (minutes absorbed by each turn and passed on), checks each hop against BTS's own
-codes, cross-checks the root with a second rule, and ends with a command that reproduces it.
+## How it uses Relate
 
-It runs in three places from one Relate graph:
+- **One single-file store**, `bundles/demo.rl` (18 MB, committed): 75,448 legs, 67,072 `NEXT_ON_TAIL`, aircraft,
+  airports, hub banks, 199 FAA ground stops and delay programs, 15,392 weather hours and 22,323 `Decision` nodes:
+  123,278 nodes and 763,554 relationships. The CLI, two MCP servers and `judge.sh` open it read-only; the browser loads
+  its export into **Relate WASM**.
+- **The graph does the reasoning:** a variable-length walk back along `NEXT_ON_TAIL`, the same root as one **Cypher 25
+  quantified path pattern** with a per-hop slack test, and **full-text `SEARCH` then traversal** in one statement
+  ("thunderstorms chicago" → the O'Hare ground stop → the 60 flights that waited → the 179 verdicts that cite it).
+- **A judgment ledger:** TailChain stores its verdict on every late or cancelled leg as a derived `Decision` with
+  `ROOTED_AT`, `VIA` and `CITES` edges to its evidence and the hash of the queries that produced it. Agents ask
+  "has this happened before?" (`precedents`), and in the Judgment Ledger three Claude agents adjudicated open
+  Decisions **concurrently in one shared Relate graph**, each write a transaction with a lease: 24 judgments, 48
+  commits, the two agents on each Decision agreeing on 11 of 12, each Judgment citing the legs it relied on (three runs of one model: a consistency check, not independent proof). On AA2976 two agents overrode "untraceable" by citing BTS's 511 carrier minutes on the flight itself.
+- **What-if in a rolled-back transaction:** "If OH5626 had left on time, N613NN's next 8 legs would have arrived with
+  696 fewer delay minutes (4 late legs → 0)", simulated in a Relate transaction and rolled back, the store verified
+  unchanged.
+- **Agents:** TailChain's MCP server (why_late, precedents, search_context, what_if_on_time, blast_radius, origins_at,
+  worst_root, flight_lookup) next to **Relate's own MCP server** (`read_cypher`, `get_schema`) on the same file; an
+  agent skill; `relate skill install`.
 
-- **In the browser:** Relate 1.6.0 WASM in a worker loads the whole demo graph (75,448 legs) and answers live,
-  showing the Cypher and the PROFILE timings measured in your tab. No server.
-- **For agents:** `tailchain mcp`, an MCP server with six read-only tools (`why_late`, `blast_radius`,
-  `flight_lookup`, `origins_at`, `worst_root`, `precedents`) and an opt-in `record_decision` that writes into
-  the agent's own private Relate store.
-- **On the command line:** `tailchain why OH5376 --date 2026-09-21`, `blast`, `origins`, `precedents`, `claim`.
+## Does the graph help agents? Measured
 
-TailChain also stores its own verdict for each of the 22,323 late or cancelled legs as a `Decision` node, so an
-agent can ask "has this happened before?". For OH5376, a real Claude run used `precedents` and found 126
-earlier cases traced back to Raleigh, 74 of them air-traffic delays at Raleigh (all not the airline's), and 17
-citing the same FAA ground stop.
+On 24 late flights that BTS codes "late aircraft", Claude Sonnet answered "was it the airline's own delay?" correctly
+**24 of 24** times with TailChain's graph tools, against **13 of 24** with only the flight's own record (what a
+flight-status API gives). Gold is the independent BTS-codes rule; n = 24, one run each, $0.92 in total; transcripts
+re-grade without a key.
+
+The carry rule behind every answer, checked against what happened: when it says an inbound aircraft passes 15+ minutes
+into the next flight, that flight leaves 15+ minutes late 93.4% of the time, against 58.0% for "the inbound was late"
+(66,435 legs; descriptive, after the fact).
 
 ## How we built it
 
-- **Data:** BTS On-Time Reporting and Marketing Carrier files (September 2026), FAA ATCSCC ground-stop and
-  ground-delay advisories, IEM hourly airport weather, OurAirports, mwgg time zones and FAA NASR. All public, all
-  real, every count checked.
-- **Graph:** one Relate `.rl` file (18 MB) with legs, airports, aircraft, carriers, hub banks, weather hours, FAA
-  advisories and Decisions: 123,278 nodes and 763,554 relationships of 24 types.
-- **Logic:** the walk is one Cypher query back along `NEXT_ON_TAIL`. The slack at each turn uses a minimum turn
-  learned per carrier and airport from 19,903 real turns. The same root is also computed as a single Cypher 25
-  quantified path pattern, and on 21 September it agrees with the walk on every own-delay root.
-- **Trust:** the Relate 1.6.0 release is signature-verified against Neo4j's release key before anything is
-  installed. `./judge.sh` runs the whole check in about 10 seconds on a fresh clone. 80 Python tests and 36 node
-  tests hold the browser to the Python answers.
-- **Generality:** the same three Cypher statements, over a domain-free schema (`Job`, `Resource`,
-  `Location`), run unchanged on a week of Finnish commuter trains from Fintraffic's open API.
+- **Data, all real and public:** BTS On-Time Reporting and Marketing Carrier files, FAA ATCSCC advisories, IEM hourly
+  weather, OurAirports, mwgg time zones, FAA NASR, and Fintraffic Digitraffic for a rail example.
+- **Python (standard library + `relate-db` 1.6.0)** for the build, the walk, the CLI and the MCP server; **static ES
+  modules** with vendored Relate WASM for the page (no build step); 83+ Cypher statements loaded by name by both.
+- **Trust:** `./judge.sh` verifies the Relate 1.6.0 release signature against Neo4j's key, installs from hash-pinned
+  wheels and passes its checks in about 10 seconds on a fresh clone; CI runs it with 122 Python and 37 node tests,
+  which hold the browser's answers to the Python answers word for word.
+- **Generality:** the same rule restated over a domain-free schema agrees with the flight walk on 75,448 of 75,448 legs
+  and runs unchanged on a week of Finnish commuter trains.
 
 ## Challenges we ran into
 
-Time zones and midnight crossings: BTS gives local clock times, so every leg is converted to UTC per airport with
-DST, choosing the actual departure nearest to schedule plus delay. Deciding when delay is really passed on: a long
-turn absorbs it, so the walk uses learned minimum turns, not a flat number. Being honest about "cannot tell":
-when the inbound flight was on time or the chain breaks, TailChain says so instead of guessing.
+Local clock times across time zones and midnight; deciding when delay is really passed on (learned minimum turns per
+carrier and airport, from 19,903 real turns); and honesty: when an aircraft's previous leg does not connect, or the
+inbound was on time, TailChain says the data cannot tell instead of guessing.
 
 ## Accomplishments we're proud of
 
-Every number reproduces from public data. The demo graph's counts, the learned turn table and the hero answers
-match the design spec exactly. A real Claude agent answers a traveller's question through the MCP tools and cites
-earlier decisions from the graph. The same Relate graph answers identically in a browser tab, a CLI and an MCP
-server.
+A traveller can paste a ticket number and get a sourced answer in a browser tab, an agent gets the same answer as a
+tool, and both can cite earlier verdicts stored in the graph. Every number is reproducible from public data with one
+command.
 
 ## What we learned
 
-An embedded graph that fits in one file changes how you ship data products: the same artefact is committed,
-hashed, opened read-only by a CLI and an MCP server, and loaded into a browser tab. "Connected context" is not
-just more data: the answer to "whose fault?" only exists in the links between records.
+"Connected context" is not more data: the answer to "whose fault?" exists only in the links between records. An
+embedded graph in one file is a product format: committed, hashed, opened read-only by a CLI and two MCP servers, and
+loaded into a browser tab.
 
 ## What's next
 
-More months (the parser and linker already read any BTS month file; the build command makes the September demo
-bundle today), the aircraft registry for same-model tail-swap
-what-ifs, and a forward view that flags a flight hours before departure when its aircraft is already running
-late.
+More months (the parser reads any BTS month file), the aircraft registry for same-model tail-swap what-ifs, and a
+forward view that warns travellers hours before departure when their aircraft is already running late.
 
 ## Built with
 
-Relate (Neo4j) 1.6.0: embedded graph store, Cypher 25, WASM, Python binding, CLI · Python (standard library) ·
-JavaScript (ES modules, no build step) · Model Context Protocol · Claude · BTS, FAA, IEM and Fintraffic open data
-
-## Links
-
-- **Repository:** https://github.com/Dharrnn/tailchain
-- **Demo video:** add the YouTube or Vimeo link after uploading `video/tailchain-demo.mp4`
+Relate (Neo4j) 1.6.0 · Cypher 25 · Relate WASM · Model Context Protocol · Claude · Python · JavaScript · BTS, FAA, IEM
+and Fintraffic open data
