@@ -1,4 +1,4 @@
-"""Live replay and watch (tailchain/live.py, replicate/07 §5, 13 "live"): the knock-on rule, blanking, events,
+"""Live replay and watch (tailchain/live.py, design notes 07 §5, 13 "live"): the knock-on rule, blanking, events,
 scoring, the baseline, the store guard, the in-memory replay's acceptance numbers (15 §6) and one end-to-end run of
 `tailchain replay` + `tailchain watch` through `relate serve --read-only=live` (about 10 s)."""
 import json

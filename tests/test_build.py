@@ -1,4 +1,4 @@
-"""tailchain/build.py: the pure rules of replicate/_raw/02-data.md section 4, 5 and 8 (no stores, no network)."""
+"""tailchain/build.py: the pure rules of design notes 02-data.md section 4, 5 and 8 (no stores, no network)."""
 import csv
 import datetime as dt
 import io

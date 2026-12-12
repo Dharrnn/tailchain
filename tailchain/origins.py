@@ -1,4 +1,4 @@
-"""Fan-out: origins of an airport-day, the worst root of a region (replicate/05 §11)."""
+"""Fan-out: origins of an airport-day, the worst root of a region (design notes 05 §11)."""
 from __future__ import annotations
 
 from tailchain import graph, mcp

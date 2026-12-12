@@ -1,4 +1,4 @@
-"""`tailchain fetch`: every raw source, downloaded politely and pinned by SHA-256 + bytes (replicate/02-data.md §1-§3).
+"""`tailchain fetch`: every raw source, downloaded politely and pinned by SHA-256 + bytes (design notes 02-data.md §1-§3).
 
 `data/sources.lock.json` is `{"schema": 1, "sources": {key: {url, file, bytes, sha256, fetched, licence}}}`.
 `fetch(months)` ensures each key's file exists and equals its lock entry; any difference is an IntegrityError, never a

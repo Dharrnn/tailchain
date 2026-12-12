@@ -1,4 +1,4 @@
-"""`tailchain ontology apply`: ontology/tailchain.yaml on a COPY of a store (replicate/03-graph-model.md §7).
+"""`tailchain ontology apply`: ontology/tailchain.yaml on a COPY of a store (design notes 03-graph-model.md §7).
 
 Relate 1.6's ontology preview (`relate.connect(path, preview="ontology")`): `db.ontology.set` stores the document,
 `db.ontology.apply` turns it into graph-type constraints. Enforced: keys, must_exist, property types, relationship

@@ -1,4 +1,4 @@
-"""BTS rows -> legs -> a Relate graph store (replicate/02-data.md §4-§8, 03-graph-model.md, 04-build-pipeline.md)."""
+"""BTS rows -> legs -> a Relate graph store (design notes 02-data.md §4-§8, 03-graph-model.md, 04-build-pipeline.md)."""
 from __future__ import annotations
 
 import csv

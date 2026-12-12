@@ -1,4 +1,4 @@
-"""The walk back along the aircraft and the two root rules (replicate/05-decision-logic.md, verbatim where given)."""
+"""The walk back along the aircraft and the two root rules (design notes 05-decision-logic.md, verbatim where given)."""
 from __future__ import annotations
 
 import datetime as dt

@@ -1,4 +1,4 @@
-"""ontology/tailchain.yaml and `tailchain ontology apply` (replicate/_raw/03-graph-model.md section 7 and 9)."""
+"""ontology/tailchain.yaml and `tailchain ontology apply` (design notes 03-graph-model.md section 7 and 9)."""
 import hashlib
 import re
 import tempfile

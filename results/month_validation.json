@@ -1309,7 +1309,7 @@
    "mismatch": []
   }
  },
- "source": "replicate/_raw/02-data.md section 9 (data/month_spec.json)",
+ "source": "data/month_spec.json",
  "totals": {
   "months": 9,
   "ok": true,

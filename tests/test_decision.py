@@ -1,5 +1,5 @@
 """graph.attribute / bts_rule_root / trace_end / mask_leg and mcp.decision_chain, per
-replicate/_raw/05-decision-logic.md section 8.  (a) real cases on bundles/demo.rl (read-only); (b) fixture cases on
+design notes 05-decision-logic.md section 8.  (a) real cases on bundles/demo.rl (read-only); (b) fixture cases on
 small in-memory paths whose schedules are derived from the real min-turn table so the slack is exactly what the
 case needs."""
 import datetime as dt

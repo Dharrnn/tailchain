@@ -1,4 +1,4 @@
-"""Your own graph: the private store `tailchain mcp --memory DIR` writes (replicate/03 §6, 07 §2).
+"""Your own graph: the private store `tailchain mcp --memory DIR` writes (design notes 03 §6, 07 §2).
 
 Every write opens the store writable, runs one transaction, commits and closes. A locked store (or two writers racing to
 create it) is retried every 10 ms for up to WAIT_S seconds."""

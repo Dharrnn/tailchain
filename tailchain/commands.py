@@ -1,4 +1,4 @@
-"""The subcommands after `why` (replicate/07 §1): blast, origins, worst-root, precedents, mcp."""
+"""The subcommands after `why` (design notes 07 §1): blast, origins, worst-root, precedents, mcp."""
 from __future__ import annotations
 
 import json
@@ -109,7 +109,7 @@ def register(sub, common):
 
 def cmd_claim(args):
     """One flight's claim file: a private .rl holding a Trip, the Decision with its chain and citations, the queries
-    behind it (SHA-256) and the US DOT commitment (replicate/03 §6, 11 §4)."""
+    behind it (SHA-256) and the US DOT commitment (design notes 03 §6, 11 §4)."""
     import hashlib
     from pathlib import Path
 

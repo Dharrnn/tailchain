@@ -1,4 +1,4 @@
-"""Live replay and watch (replicate/07 §5): `tailchain replay` commits a replayed day into a directory store step by
+"""Live replay and watch (design notes 07 §5): `tailchain replay` commits a replayed day into a directory store step by
 step; `tailchain watch` follows it through `relate serve --read-only=live` and prints knock-on alerts.
 
 The knock-on rule (knock_on), the blanking (known_at), the events (replay_events) and the step schedule (steps) are

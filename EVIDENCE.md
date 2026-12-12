@@ -81,7 +81,7 @@ PYTHONPATH=. .venv/bin/python -c "from tailchain.graph import open_store, run_te
 |---|---|---|---|
 | Whole-day late-inbound score | 3,729 legs, 83.5% right, median warning 193 min, 214 overdue | `replay --day 2026-09-21 ... --into stores/live/day` plus `watch --live stores/live/day --score` (about 3 min) | from committed artefact, not re-run: `results/live_alert_quality.json` |
 | Hero alert lead time | 3 h 28 min | same, or the quick hero run | from committed artefact, not re-run: `results/live_alert_quality.json` `alert_list` (the `[21:30Z]` line) |
-| Quick hero run alerts | 817 | `replay ... --start 2026-09-21T21:00 --end 2026-09-21T22:30` plus `watch --live stores/live/hero` | NOT CHECKED: no committed artefact, replay not run. The value matches the acceptance spec `replicate/_raw/15-acceptance.md` |
+| Quick hero run alerts | 817 | `replay ... --start 2026-09-21T21:00 --end 2026-09-21T22:30` plus `watch --live stores/live/hero` | NOT CHECKED: no committed artefact, replay not run. The value matches the acceptance spec `design notes 15-acceptance.md` |
 | Watcher on a finished replay | 742 | `watch` on a completed hero store | NOT CHECKED: no committed artefact or spec line found |
 
 ## Scale, generality and tests

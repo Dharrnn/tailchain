@@ -1,4 +1,4 @@
-"""Decision nodes: TailChain's own verdict for every late or cancelled leg (replicate/04-build-pipeline.md §4)."""
+"""Decision nodes: TailChain's own verdict for every late or cancelled leg (design notes 04-build-pipeline.md §4)."""
 from __future__ import annotations
 
 import datetime as dt

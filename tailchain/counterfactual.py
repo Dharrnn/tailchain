@@ -2,7 +2,7 @@
 
 The rotation of the root's aircraft (the root, then its later legs through the end of the next local date) is copied
 into an in-memory Relate store. Inside one explicit transaction the root's own-cause minutes are removed and the
-carry rule (replicate/_raw/05-decision-logic.md section 10: `carry`, `shift`) is stepped one NEXT_ON_TAIL hop at a time
+carry rule (design notes 05-decision-logic.md section 10: `carry`, `shift`) is stepped one NEXT_ON_TAIL hop at a time
 until nothing changes; the tallies are read; the transaction is rolled back and the store is checked to be as it was.
 `reference()` is the same rule in plain Python; both must agree exactly. The public store is never written.
 """

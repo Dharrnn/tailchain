@@ -4,7 +4,6 @@
 
 - **Status:** Live
 - **Last reviewed:** 2026-12-12
-- **Source:** index table of `replicate/06-queries.md`
 
 | File | Parameters | Purpose |
 |---|---|---|

@@ -374,7 +374,6 @@ example. Licences and attributions: [`DATA_LICENSES.md`](DATA_LICENSES.md).
 | `skills/tailchain/` | an agent skill for this project |
 | `vendor/` | the signed Relate 1.6.0 release pins |
 | `video/` | the demo film (HyperFrames source and the rendered MP4) |
-| `replicate/` | the design specification this code implements |
 | `docs/relate-issues/` | repro scripts for the Relate 1.6.0 bugs we hit |
 
 ## AI use

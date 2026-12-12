@@ -1,4 +1,4 @@
-"""data/sources.lock.json and tailchain/data.py (replicate/_raw/02-data.md section 1-3). No network."""
+"""data/sources.lock.json and tailchain/data.py (design notes 02-data.md section 1-3). No network."""
 import hashlib
 import json
 import tempfile

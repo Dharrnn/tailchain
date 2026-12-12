@@ -1,4 +1,4 @@
-"""python -m tailchain.cli, as a subprocess, against bundles/demo.rl (replicate/_raw/15-acceptance.md section 5)."""
+"""python -m tailchain.cli, as a subprocess, against bundles/demo.rl (design notes 15-acceptance.md section 5)."""
 import subprocess
 import sys
 import unittest

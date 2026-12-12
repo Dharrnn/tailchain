@@ -1,4 +1,4 @@
-"""Export bundles/demo.rl to web/data/demo.json(.gz) for the page (replicate/04-build-pipeline.md §5).
+"""Export bundles/demo.rl to web/data/demo.json(.gz) for the page (design notes 04-build-pipeline.md §5).
 
 The statements and column lists are verbatim from the spec. The original read the bundle through the Relate CLI
 (`relate --mode jsonl`); this reads it through the Python binding, read-only, with the same statements."""

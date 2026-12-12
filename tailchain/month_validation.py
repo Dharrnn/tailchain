@@ -1,4 +1,4 @@
-"""Spec vs ours for every month: the legs table and the marketing/banks columns of replicate/02-data.md §9.
+"""Spec vs ours for every month: the legs table and the marketing/banks columns of design notes 02-data.md §9.
 
 Computed straight from the raw BTS zips with build.read_legs / link_next_on_tail / load_marketing / hub_banks (no
 store is built). Registry, weather and FAA columns, and store bytes, are reported "not built".
@@ -107,7 +107,7 @@ def totals(result: dict, spec: dict) -> dict:
 
 def _write(result: dict, spec: dict) -> None:
     result["totals"] = totals(result, spec)
-    result["source"] = "replicate/_raw/02-data.md section 9 (data/month_spec.json)"
+    result["source"] = "data/month_spec.json"
     OUT_JSON.parent.mkdir(exist_ok=True)
     OUT_JSON.write_text(json.dumps(result, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     OUT_MD.parent.mkdir(exist_ok=True)
@@ -124,7 +124,7 @@ def render(result: dict, spec: dict) -> str:
     ms = result["months"]
     lab = dict(CHECKED + NOT_BUILT)
     out = ["# Month validation: spec vs ours", "", "<!-- Type: Reference -->", "",
-           "- **Status:** Live", "- **Source of the spec values:** `replicate/_raw/02-data.md` section 9, "
+           "- **Status:** Live", "- **Source of the spec values:** the per-month table "
            "pinned in `data/month_spec.json`", "- **Produced by:** `python -m tailchain.month_validation` "
            "(raw BTS zips through `build.read_legs`, `link_next_on_tail`, `load_marketing`, `hub_banks`)", "",
            "A check mark means our number equals the spec's. Registry, weather, FAA and store-bytes columns are "

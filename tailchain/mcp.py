@@ -1,4 +1,4 @@
-"""TailChain's answer to "why was it late?" and the MCP server (replicate/05 §7, 07 §2).
+"""TailChain's answer to "why was it late?" and the MCP server (design notes 05 §7, 07 §2).
 
 The decision chain below is verbatim from 05-decision-logic.md §7."""
 from __future__ import annotations
@@ -146,7 +146,7 @@ def _added(path, k):
     return out
 
 
-# ================================================================ the MCP server (replicate/07 §2)
+# ================================================================ the MCP server (design notes 07 §2)
 import json  # noqa: E402
 import re  # noqa: E402
 import sys  # noqa: E402

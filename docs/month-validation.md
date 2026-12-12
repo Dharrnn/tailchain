@@ -3,7 +3,7 @@
 <!-- Type: Reference -->
 
 - **Status:** Live
-- **Source of the spec values:** `replicate/_raw/02-data.md` section 9, pinned in `data/month_spec.json`
+- **Source of the spec values:** the per-month table pinned in `data/month_spec.json`
 - **Produced by:** `python -m tailchain.month_validation` (raw BTS zips through `build.read_legs`, `link_next_on_tail`, `load_marketing`, `hub_banks`)
 
 A check mark means our number equals the spec's. Registry, weather, FAA and store-bytes columns are "not built": no month store is built here, so they are shown with the spec value only.

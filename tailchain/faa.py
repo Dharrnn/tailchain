@@ -1,6 +1,6 @@
 """FAA ATCSCC ground stop / ground delay program data for the demo days.
 
-Implements replicate/_raw/02-data.md section 5 (ARTCC per airport) and
+Implements design notes 02-data.md section 5 (ARTCC per airport) and
 section 7 (crawl, parse, link_programs, resolve_scope, UNDER_ADVISORY,
 WAITED_DURING, faa_dims).  `python -m tailchain.faa` writes
 data/derived/faa_demo.json.

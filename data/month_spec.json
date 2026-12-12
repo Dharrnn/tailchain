@@ -259,7 +259,7 @@
    "weather_hours": 251987
   }
  },
- "source": "replicate/_raw/02-data.md section 9",
+ "source": "the per-month design table",
  "totals": {
   "cancelled": 108788,
   "diverted": 17752,

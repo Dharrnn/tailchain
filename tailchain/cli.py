@@ -1,4 +1,4 @@
-"""The `tailchain` command (replicate/07-cli-and-mcp.md §1)."""
+"""The `tailchain` command (design notes 07-cli-and-mcp.md §1)."""
 from __future__ import annotations
 
 import argparse

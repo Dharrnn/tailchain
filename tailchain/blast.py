@@ -1,4 +1,4 @@
-"""Blast radius of a regional disruption (replicate/07 §1 blast_text, §2 blast_radius)."""
+"""Blast radius of a regional disruption (design notes 07 §1 blast_text, §2 blast_radius)."""
 from __future__ import annotations
 
 from tailchain import graph
