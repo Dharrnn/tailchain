@@ -22,6 +22,8 @@ PYTHONPATH=. .venv/bin/python -c "from tailchain.graph import open_store, run_te
 | Late-aircraft minutes in the demo days | 654,733 min on 9,068 flights | `MATCH (l:Leg) WHERE NOT l.cancelled AND l.late_aircraft_min >= 15 RETURN count(l), sum(l.late_aircraft_min)` (the `queries/origins_population.cypher` filter over every airport and day) | re-run 2026-12-12 |
 | Shares of those minutes by verdict | 24% controllable, 36% not controllable, 40% untraceable | Same population joined to `(d:Decision)-[:ABOUT]->(l)`, grouped by `d.verdict` | re-run 2026-12-12: 156,793 / 236,866 / 261,074 min = 23.9% / 36.2% / 39.9% |
 | Three-hour delays filed as "late aircraft" traced to the airline's own delay | 182 | `MATCH (d:Decision {verdict:'controllable'})-[:ABOUT]->(l:Leg) WHERE d.hops >= 1 AND l.arr_delay >= 180 AND l.late_aircraft_min >= 15 RETURN count(l)` | re-run 2026-12-12: 182. Corrected the same day from 203, which counted 21 legs with under 15 late-aircraft minutes |
+| Nine months, late-aircraft minutes | 34,911,750 min on 512,727 flights; 29.4% / 30.4% / 40.3% | `./tailchain.sh build --month 2026-01` … `2026-09`, then `python -m tailchain.month_findings` → `results/month_findings.json` | built and run 2026-12-12 (about 5 min a month, 80 s for the findings) |
+| Nine months, three-hour delays traced to the airline's own delay | 10,819 | same, `three_hour_controllable` | built and run 2026-12-12 |
 | Demo date range | four real days, 19-22 Sep 2026 | `MATCH (l:Leg) RETURN l.date, count(*)`; `tailchain/demo.py` `DEMO_DATES` | re-run 2026-12-12: 16,938 / 20,517 / 20,119 / 17,873 legs for 19-22 Sep, plus 1 leg dated 23 Sep. Corrected the same day from "five days (19-23 Sep)" |
 | OH5376 answer | not_controllable, root OH5626 3 hops back, NAS 202 min | `./tailchain.sh why OH5376 --date 2026-09-21` | re-run 2026-12-12: output matches the README block |
 | DL1018 answer | controllable, root DL1279 2 hops back, carrier 392 min | `./tailchain.sh why DL1018 --date 2026-09-20` | re-run 2026-12-12 |
@@ -93,5 +95,5 @@ PYTHONPATH=. .venv/bin/python -c "from tailchain.graph import open_store, run_te
 | Generic engine parity | 75,448 / 75,448 | `generic/` engine | read from `generic/results/flights-parity.json` (`agree` 75,448, no mismatches) |
 | Finnish rail week | 8,748 runs, 7,072 links | `generic/` engine | read from `generic/results/finrail-2026-11-30.json` |
 | Ontology | 217 constraints; far-end plan 142,520 → 2 db hits | `./tailchain.sh ontology apply` | from committed artefact, not re-run: `tests/test_ontology.py` assertions |
-| Python tests | 184 | `PYTHONPATH=. .venv/bin/python -m unittest discover -s tests` | from committed artefact, not re-run: 184 `def test_` in `tests/*.py` |
+| Python tests | 191 | `PYTHONPATH=. .venv/bin/python -m unittest discover -s tests` | re-run 2026-12-12: `Ran 191 tests`, OK |
 | Node tests | 93 | `npm test` | from committed artefact, not re-run: 90 `test(` calls in `tests/web/` plus 3 from loops (3 widths, 2 flights) = 93 |

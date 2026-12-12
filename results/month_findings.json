@@ -1,0 +1,368 @@
+{
+  "query": {
+    "population": "MATCH (l:Leg) WHERE NOT l.cancelled AND l.late_aircraft_min >= 15\nRETURN count(l) AS flights, sum(l.late_aircraft_min) AS minutes",
+    "by_verdict": "MATCH (d:Decision)-[:ABOUT]->(l:Leg) WHERE NOT l.cancelled AND l.late_aircraft_min >= 15\nRETURN d.verdict AS verdict, count(l) AS flights, sum(l.late_aircraft_min) AS minutes",
+    "three_hour": "MATCH (d:Decision {verdict: 'controllable'})-[:ABOUT]->(l:Leg)\nWHERE d.hops >= 1 AND l.arr_delay >= 180 AND l.late_aircraft_min >= 15\nRETURN count(l) AS n"
+  },
+  "months": [
+    {
+      "store": "2026-01.rl",
+      "path": "stores/2026-01.rl",
+      "legs": 544002,
+      "decisions": 133109,
+      "late_aircraft": {
+        "flights": 39662,
+        "minutes": 2767239
+      },
+      "by_verdict": {
+        "controllable": {
+          "flights": 13309,
+          "minutes": 820602,
+          "share": 0.2965
+        },
+        "not_controllable": {
+          "flights": 13174,
+          "minutes": 764424,
+          "share": 0.2762
+        },
+        "untraceable": {
+          "flights": 13179,
+          "minutes": 1182213,
+          "share": 0.4272
+        }
+      },
+      "undecided": {
+        "flights": 0,
+        "minutes": 0
+      },
+      "three_hour_controllable": 833,
+      "decidable": 133109,
+      "complete": true,
+      "seconds": 8.25
+    },
+    {
+      "store": "2026-02.rl",
+      "path": "stores/2026-02.rl",
+      "legs": 515037,
+      "decisions": 110856,
+      "late_aircraft": {
+        "flights": 37351,
+        "minutes": 2474716
+      },
+      "by_verdict": {
+        "controllable": {
+          "flights": 13670,
+          "minutes": 803438,
+          "share": 0.3247
+        },
+        "not_controllable": {
+          "flights": 12066,
+          "minutes": 671464,
+          "share": 0.2713
+        },
+        "untraceable": {
+          "flights": 11615,
+          "minutes": 999814,
+          "share": 0.404
+        }
+      },
+      "undecided": {
+        "flights": 0,
+        "minutes": 0
+      },
+      "three_hour_controllable": 760,
+      "decidable": 110856,
+      "complete": true,
+      "seconds": 7.61
+    },
+    {
+      "store": "2026-03.rl",
+      "path": "stores/2026-03.rl",
+      "legs": 612101,
+      "decisions": 161797,
+      "late_aircraft": {
+        "flights": 60308,
+        "minutes": 4308374
+      },
+      "by_verdict": {
+        "controllable": {
+          "flights": 21065,
+          "minutes": 1328532,
+          "share": 0.3084
+        },
+        "not_controllable": {
+          "flights": 20022,
+          "minutes": 1270404,
+          "share": 0.2949
+        },
+        "untraceable": {
+          "flights": 19221,
+          "minutes": 1709438,
+          "share": 0.3968
+        }
+      },
+      "undecided": {
+        "flights": 0,
+        "minutes": 0
+      },
+      "three_hour_controllable": 1581,
+      "decidable": 161797,
+      "complete": true,
+      "seconds": 9.5
+    },
+    {
+      "store": "2026-04.rl",
+      "path": "stores/2026-04.rl",
+      "legs": 597919,
+      "decisions": 124819,
+      "late_aircraft": {
+        "flights": 49252,
+        "minutes": 3105438
+      },
+      "by_verdict": {
+        "controllable": {
+          "flights": 16933,
+          "minutes": 957506,
+          "share": 0.3083
+        },
+        "not_controllable": {
+          "flights": 16667,
+          "minutes": 870856,
+          "share": 0.2804
+        },
+        "untraceable": {
+          "flights": 15652,
+          "minutes": 1277076,
+          "share": 0.4112
+        }
+      },
+      "undecided": {
+        "flights": 0,
+        "minutes": 0
+      },
+      "three_hour_controllable": 824,
+      "decidable": 124819,
+      "complete": true,
+      "seconds": 8.62
+    },
+    {
+      "store": "2026-05.rl",
+      "path": "stores/2026-05.rl",
+      "legs": 611735,
+      "decisions": 135166,
+      "late_aircraft": {
+        "flights": 53942,
+        "minutes": 3411371
+      },
+      "by_verdict": {
+        "controllable": {
+          "flights": 19194,
+          "minutes": 1043454,
+          "share": 0.3059
+        },
+        "not_controllable": {
+          "flights": 18144,
+          "minutes": 985177,
+          "share": 0.2888
+        },
+        "untraceable": {
+          "flights": 16604,
+          "minutes": 1382740,
+          "share": 0.4053
+        }
+      },
+      "undecided": {
+        "flights": 0,
+        "minutes": 0
+      },
+      "three_hour_controllable": 929,
+      "decidable": 135166,
+      "complete": true,
+      "seconds": 8.98
+    },
+    {
+      "store": "2026-06.rl",
+      "path": "stores/2026-06.rl",
+      "legs": 607576,
+      "decisions": 163055,
+      "late_aircraft": {
+        "flights": 69071,
+        "minutes": 4640171
+      },
+      "by_verdict": {
+        "controllable": {
+          "flights": 24090,
+          "minutes": 1397205,
+          "share": 0.3011
+        },
+        "not_controllable": {
+          "flights": 23542,
+          "minutes": 1418752,
+          "share": 0.3058
+        },
+        "untraceable": {
+          "flights": 21439,
+          "minutes": 1824214,
+          "share": 0.3931
+        }
+      },
+      "undecided": {
+        "flights": 0,
+        "minutes": 0
+      },
+      "three_hour_controllable": 1453,
+      "decidable": 163055,
+      "complete": true,
+      "seconds": 9.4
+    },
+    {
+      "store": "2026-07.rl",
+      "path": "stores/2026-07.rl",
+      "legs": 631970,
+      "decisions": 189991,
+      "late_aircraft": {
+        "flights": 78942,
+        "minutes": 5591545
+      },
+      "by_verdict": {
+        "controllable": {
+          "flights": 26843,
+          "minutes": 1636289,
+          "share": 0.2926
+        },
+        "not_controllable": {
+          "flights": 26372,
+          "minutes": 1621976,
+          "share": 0.2901
+        },
+        "untraceable": {
+          "flights": 25727,
+          "minutes": 2333280,
+          "share": 0.4173
+        }
+      },
+      "undecided": {
+        "flights": 0,
+        "minutes": 0
+      },
+      "three_hour_controllable": 1958,
+      "decidable": 189991,
+      "complete": true,
+      "seconds": 10.16
+    },
+    {
+      "store": "2026-08.rl",
+      "path": "stores/2026-08.rl",
+      "legs": 608389,
+      "decisions": 170949,
+      "late_aircraft": {
+        "flights": 70415,
+        "minutes": 5021467
+      },
+      "by_verdict": {
+        "controllable": {
+          "flights": 21731,
+          "minutes": 1349373,
+          "share": 0.2687
+        },
+        "not_controllable": {
+          "flights": 26861,
+          "minutes": 1714242,
+          "share": 0.3414
+        },
+        "untraceable": {
+          "flights": 21823,
+          "minutes": 1957852,
+          "share": 0.3899
+        }
+      },
+      "undecided": {
+        "flights": 0,
+        "minutes": 0
+      },
+      "three_hour_controllable": 1641,
+      "decidable": 170949,
+      "complete": true,
+      "seconds": 9.23
+    },
+    {
+      "store": "2026-09.rl",
+      "path": "stores/2026-09.rl",
+      "legs": 570266,
+      "decisions": 133697,
+      "late_aircraft": {
+        "flights": 53784,
+        "minutes": 3591429
+      },
+      "by_verdict": {
+        "controllable": {
+          "flights": 16471,
+          "minutes": 914940,
+          "share": 0.2548
+        },
+        "not_controllable": {
+          "flights": 21451,
+          "minutes": 1282874,
+          "share": 0.3572
+        },
+        "untraceable": {
+          "flights": 15862,
+          "minutes": 1393615,
+          "share": 0.388
+        }
+      },
+      "undecided": {
+        "flights": 0,
+        "minutes": 0
+      },
+      "three_hour_controllable": 840,
+      "decidable": 133697,
+      "complete": true,
+      "seconds": 8.73
+    }
+  ],
+  "total": {
+    "stores": [
+      "2026-01.rl",
+      "2026-02.rl",
+      "2026-03.rl",
+      "2026-04.rl",
+      "2026-05.rl",
+      "2026-06.rl",
+      "2026-07.rl",
+      "2026-08.rl",
+      "2026-09.rl"
+    ],
+    "legs": 5298995,
+    "decisions": 1323439,
+    "late_aircraft": {
+      "flights": 512727,
+      "minutes": 34911750
+    },
+    "by_verdict": {
+      "controllable": {
+        "flights": 173306,
+        "minutes": 10251339,
+        "share": 0.2936
+      },
+      "not_controllable": {
+        "flights": 178299,
+        "minutes": 10600169,
+        "share": 0.3036
+      },
+      "untraceable": {
+        "flights": 161122,
+        "minutes": 14060242,
+        "share": 0.4027
+      }
+    },
+    "undecided": {
+      "flights": 0,
+      "minutes": 0
+    },
+    "three_hour_controllable": 10819,
+    "seconds": 80.48,
+    "excluded": []
+  },
+  "note": "total shares are recomputed from summed minutes"
+}

@@ -44,6 +44,13 @@ analysts auditing what "late aircraft" hides; airline schedulers looking at whic
 security**; for 40% the data cannot tell. **182 delays of three hours or more** filed as "late aircraft" trace back to the airline's own delay
 one or more flights earlier.
 
+**Over all nine months (Jan-Sep 2026, 5,298,995 legs)**, built as one Relate graph per month with
+`./tailchain.sh build --month 2026-01` (and so on): of the **34.9 M minutes** BTS filed as "late aircraft" on 512,727
+flights, TailChain traces **29.4% back to the airline's own delays** and **30.4% to air traffic, weather or
+security**; for 40.3% the data cannot tell. **10,819 delays of three hours or more** filed as "late aircraft" trace
+back to the airline's own delay. Per month: [`results/month_findings.json`](results/month_findings.json), from
+`python -m tailchain.month_findings`.
+
 ### Same official reason, opposite answers
 
 ```text
@@ -222,7 +229,8 @@ and read-only open time grows linearly with store size.
   snapshot has moved on since the lock (OurAirports, IEM) are reported as mismatches, never silently accepted.
   `PYTHONPATH=. .venv/bin/python -m tailchain.month_validation` then reproduces all 17 checked cells of the design's
   per-month table for every month (5,298,995 legs; [`docs/month-validation.md`](docs/month-validation.md)). The
-  committed graph holds the demo days; this release does not build whole-month stores or verdicts.
+  committed graph holds the demo days; the whole-month graphs build locally (`./tailchain.sh build --month 2026-01`,
+  about 5 minutes and 90-117 MB each) and are not committed.
 - **Is the carry rule right?** When it says an inbound aircraft passes 15+ minutes into the next flight, that flight
   leaves 15+ minutes late 93.4% of the time, against 58.0% for "the inbound was late" (F1 0.648 vs 0.584 over 66,435
   legs; descriptive, after the fact: [`docs/backtest.md`](docs/backtest.md)).
@@ -303,7 +311,7 @@ PYTHONPATH=. .venv/bin/python -m unittest discover -s tests
 npm test
 ```
 
-The Python suite has 184 tests (about 3 minutes). The node suite has 93 (about 40 s; 92 run on a fresh clone, see below; no `npm install` needed: it uses the vendored WASM); it holds
+The Python suite has 191 tests (about 3 minutes). The node suite has 93 (about 40 s; 92 run on a fresh clone, see below; no `npm install` needed: it uses the vendored WASM); it holds
 the browser's answers to the Python answers field by field. One rail test needs the raw Digitraffic week and skips
 without it.
 
@@ -346,8 +354,9 @@ example. Licences and attributions: [`DATA_LICENSES.md`](DATA_LICENSES.md).
 - **Data as flown:** BTS has no crew, maintenance or gate data, and an aircraft swap breaks the chain. Cause codes
   are reported by the airlines. A root is TailChain's inference from BTS minutes and the scheduled rotation: BTS does
   not name roots, and "BTS agrees" is a consistency check with the airlines' codes, not proof.
-- **Four days:** the committed graph covers 19-22 Sep 2026. The parser reads any BTS month; this build ships
-  September.
+- **Four days in the repo:** the committed graph covers 19-22 Sep 2026. The nine month graphs (about 1 GB) are built
+  locally, not committed. They hold no FAA programs or weather (collected for the September demo days only), and
+  each month is its own graph, so a delay carried from a month's last day into the next month is not followed.
 - **Not in this build:** the FAA aircraft registry (its server refuses scripted downloads), so there is no same-model
   tail-swap what-if; and no delay forecast model, so the MCP server does not offer `at_risk`.
 - **The data often cannot tell:** for 40% of the "late aircraft" minutes the trace ends at a leg BTS also codes late

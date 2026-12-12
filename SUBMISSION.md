@@ -54,6 +54,11 @@ What it found in four real days (19-22 Sep 2026): of the 654,733 minutes BTS fil
 24% back to the airline's own delays and 36% to air traffic, weather or security; for 40% the data cannot tell. 182
 delays of three hours or more filed as "late aircraft" trace back to the airline's own delay.
 
+Over all nine months (Jan-Sep 2026, 5,298,995 legs, one Relate graph per month): of 34.9 M "late aircraft" minutes on
+512,727 flights, TailChain traces 29.4% back to the airline's own delays and 30.4% to air traffic, weather or
+security; for 40.3% the data cannot tell. 10,819 delays of three hours or more filed as "late aircraft" trace back to
+the airline's own delay.
+
 ## Does the graph help agents? Measured
 
 On 24 late flights that BTS codes "late aircraft", scored against the independent BTS-codes rule (n = 24, one run each,
@@ -110,7 +115,7 @@ into the next flight, that flight leaves 15+ minutes late 93.4% of the time, aga
 - **Python (standard library + `relate-db` 1.6.0)** for the build, the walk, the CLI and the MCP server; **static ES
   modules** with vendored Relate WASM for the page (no build step); 83+ Cypher statements loaded by name by both.
 - **Trust:** `./judge.sh` verifies the Relate 1.6.0 release signature against Neo4j's key, installs from hash-pinned
-  wheels and passes its checks in 5-15 seconds on a fresh clone; CI runs it with 184 Python and 93 node tests,
+  wheels and passes its checks in 5-15 seconds on a fresh clone; CI runs it with 191 Python and 93 node tests,
   which hold the browser's answers to the Python answers word for word.
 - **Every month verified:** all 18 BTS files for January-September match their pinned SHA-256s, and each month
   reproduces the design's per-month counts (5,298,995 legs); the committed graph holds the demo days.
@@ -125,7 +130,8 @@ inbound was on time, TailChain says the data cannot tell instead of guessing.
 
 Known limitations, stated in the README too:
 
-- **Four days of data.** The parser reads any BTS month, but the committed graph covers only 19-22 Sep 2026.
+- **Four days in the repo.** The committed graph covers 19-22 Sep 2026; the nine month graphs build locally and hold
+  no FAA programs or weather, and each month is its own graph.
 - **The data often cannot tell.** For 40% of "late aircraft" minutes the trace ends at a leg BTS also codes late
   aircraft.
 - **A flight's own minutes don't root the walk while it also carries 15+ late-aircraft minutes.** AA2976 has 511

@@ -158,8 +158,12 @@ def cmd_why(args):
 
 
 def cmd_build(args):
-    if args.month != "2026-09" or not args.demo:
-        raise SystemExit("build: this rebuild builds the demo bundle only: tailchain build --month 2026-09 --demo")
+    if not args.demo:
+        from tailchain import months
+        months.build_month(args.month)
+        return 0
+    if args.month != "2026-09":
+        raise SystemExit("build: the demo bundle is September only: tailchain build --month 2026-09 --demo")
     from tailchain import demo
     demo.main(str(DEMO))
     print(f"built {_rel(DEMO)}")
