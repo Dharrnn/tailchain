@@ -222,7 +222,7 @@ and read-only open time grows linearly with store size.
   snapshot has moved on since the lock (OurAirports, IEM) are reported as mismatches, never silently accepted.
   `PYTHONPATH=. .venv/bin/python -m tailchain.month_validation` then reproduces all 17 checked cells of the design's
   per-month table for every month (5,298,995 legs; [`docs/month-validation.md`](docs/month-validation.md)). The
-  committed graph holds the demo days; month stores build locally.
+  committed graph holds the demo days; this release does not build whole-month stores or verdicts.
 - **Is the carry rule right?** When it says an inbound aircraft passes 15+ minutes into the next flight, that flight
   leaves 15+ minutes late 93.4% of the time, against 58.0% for "the inbound was late" (F1 0.648 vs 0.584 over 66,435
   legs; descriptive, after the fact: [`docs/backtest.md`](docs/backtest.md)).
