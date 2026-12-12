@@ -136,6 +136,24 @@ Decided before why:2026-09-21:OH:5376:DCA (not_controllable): 126 rooted at RDU 
 | `relate clone` | compacts the bundle after the build; turns one flight's claim into its own `.rl` file |
 | Signed releases | `judge.sh` verifies the 1.6.0 release signature before installing anything |
 
+### Relate 1.6.0 bugs we hit
+
+Building TailChain ran into three Relate 1.6.0 bugs. Each reproduces today with a script in
+[`docs/relate-issues/`](docs/relate-issues/); none is filed upstream yet, and we found no existing report.
+
+1. **`relate extension check .` panics** (also `./`, `..`): exit 101 at `registry.rs:385`; an absolute path exits 2
+   cleanly. [`cli/1_extension_check_panic.sh`](docs/relate-issues/cli/1_extension_check_panic.sh)
+2. **The planner ignores the index `relate import` creates.** On 400k nodes the online `import_Leg_leg_id` RANGE index
+   goes unused: a lookup by id scans (790,000 db hits, 272 ms); the same index behind a key constraint
+   (`--graph-type`) seeks (2 db hits, 0.09 ms). [`perf/`](docs/relate-issues/perf/)
+3. **WASM: an over-reported OPFS write kills the instance.** If `FileSystemSyncAccessHandle.write()` returns more than
+   it was given, Relate panics at `opfs/slot.rs:138` and every later call, `free()` and a reopen fail. The page's
+   `guardSyncWrites` turns it into a recoverable storage error. [`wasm/`](docs/relate-issues/wasm/)
+
+The same folder records what we checked and ruled out: a writable open no longer rewrites a 1.6.0 store
+([relatedb/relate#1567](https://github.com/relatedb/relate/issues/1567)), two creators get a clean "storage locked",
+and read-only open time grows linearly with store size.
+
 ### Beyond the answer: ledger, what-if, search, backtest
 
 - **The Judgment Ledger** (`tailchain ledger`, `tailchain mcp --ledger DIR`). 5,149 Decisions are flagged
@@ -365,5 +383,6 @@ example. Licences and attributions: [`DATA_LICENSES.md`](DATA_LICENSES.md).
 | `vendor/` | the signed Relate 1.6.0 release pins |
 | `video/` | the demo film (HyperFrames source and the rendered MP4) |
 | `replicate/` | the design specification this code implements |
+| `docs/relate-issues/` | repro scripts for the Relate 1.6.0 bugs we hit |
 
 TailChain's own code is MIT-licensed. Relate is Apache-2.0 (Neo4j).

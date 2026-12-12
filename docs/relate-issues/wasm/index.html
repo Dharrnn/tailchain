@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>relate opfs write() repro</title>
+<pre id="out"></pre>
+<script type="module">
+const q = new URLSearchParams(location.search);
+const guard = q.get('guard') === '1', plus1 = q.get('plus1') === '1';
+const w = new Worker('./worker.js', { type: 'module' });
+const out = document.getElementById('out');
+w.onmessage = ({ data }) => { if (data.log) out.textContent += data.log + '\n'; if (data.done) document.title = 'DONE'; };
+w.onerror = (e) => { out.textContent += `worker error: ${e.message}\n`; document.title = 'DONE'; };
+w.postMessage({ guard, plus1 });
+</script>

@@ -1,0 +1,99 @@
+browser: Chromium 159.0.8154.6
+
+===== UNGUARDED, write() returns 2^32 - 8 =====
+[console.log] mode=UNGUARDED
+[console.log] opened opfs://repro-u-<timestamp> (writes during open: 2)
+[console.log] autocommit CREATE (:N {i:0}) -> OK {"columns":["ok"],"columnTypes":["INTEGER"],"rows":[{"ok":1}],"stats":{"nodes_created":1,"nodes_deleted":0,"relationships_created":0,"relationships_deleted":0,"properties_set":1,"labels_added":1,"labe
+[console.log] [shim] armed
+[console.log] begin -> OK 
+[console.log] CREATE (:N {i:1}) -> OK {"columns":[],"columnTypes":[],"rows":[],"stats":{"nodes_created":1,"nodes_deleted":0,"relationships_created":0,"relationships_deleted":0,"properties_set":1,"labels_added":1,"labels_removed":0,"indexe
+[console.log] CREATE (:N {i:2}) -> OK {"columns":[],"columnTypes":[],"rows":[],"stats":{"nodes_created":1,"nodes_deleted":0,"relationships_created":0,"relationships_deleted":0,"properties_set":1,"labels_added":1,"labels_removed":0,"indexe
+[console.log] CREATE (:N {i:3}) -> OK {"columns":[],"columnTypes":[],"rows":[],"stats":{"nodes_created":1,"nodes_deleted":0,"relationships_created":0,"relationships_deleted":0,"properties_set":1,"labels_added":1,"labels_removed":0,"indexe
+[console.log] CREATE (:N {i:4}) -> OK {"columns":[],"columnTypes":[],"rows":[],"stats":{"nodes_created":1,"nodes_deleted":0,"relationships_created":0,"relationships_deleted":0,"properties_set":1,"labels_added":1,"labels_removed":0,"indexe
+[console.log] CREATE (:N {i:5}) -> OK {"columns":[],"columnTypes":[],"rows":[],"stats":{"nodes_created":1,"nodes_deleted":0,"relationships_created":0,"relationships_deleted":0,"properties_set":1,"labels_added":1,"labels_removed":0,"indexe
+[console.log] [shim] write #6 of 4 bytes at 126: real=4, returning 4294967288
+[console.error] panicked at surfaces/relate-wasm/src/opfs/slot.rs:138:23:
+range start index 4294967288 out of range for slice of length 4
+
+Stack:
+
+Error
+    at __wbg_new_bb74001155cb8ca8 (http://localhost:<port>/relate.js:414:25)
+    at http://localhost:<port>/relate_bg.wasm:wasm-function[20407]:0x706ed3
+    at http://localhost:<port>/relate_bg.wasm:wasm-function[3975]:0x4bde0b
+    at http://localhost:<port>/relate_bg.wasm:wasm-function[13140]:0x685f56
+    at http://localhost:<port>/relate_bg.wasm:wasm-function[2893]:0x450103
+    at http://localhost:<port>/relate_bg.wasm:wasm-function[14109]:0x6a7878
+    at http://localhost:<port>/relate_bg.wasm:wasm-function[1676]:0x37cf9c
+    at http://localhost:<port>/relate_bg.wasm:wasm-function[1945]:0x3a3505
+    at http://localhost:<port>/relate_bg.wasm:wasm-function[143]:0x11e6e9
+    at http://localhost:<port>/relate_bg.wasm:wasm-function[377]:0x200170
+
+
+[console.log] commit -> THREW RuntimeError: unreachable | isWasmTrap=true
+[console.log] [shim] fired=true
+[console.log] MATCH count after -> THREW Error: recursive use of an object detected which would lead to unsafe aliasing in rust | isWasmTrap=true
+[console.log] autocommit CREATE (:N {i:99}) -> THREW Error: recursive use of an object detected which would lead to unsafe aliasing in rust | isWasmTrap=true
+[console.log] MATCH count again -> THREW Error: recursive use of an object detected which would lead to unsafe aliasing in rust | isWasmTrap=true
+[console.log] db.free() -> THREW Error: attempted to take ownership of Rust value while it was borrowed | isWasmTrap=false
+[console.log] reopen -> THREW Error: storage locked: opfs://repro-u-<timestamp> | isWasmTrap=false
+
+===== GUARDED (guardSyncWrites), write() returns 2^32 - 8 =====
+[console.log] mode=GUARDED
+[console.log] opened opfs://repro-g-<timestamp> (writes during open: 2)
+[console.log] autocommit CREATE (:N {i:0}) -> OK {"columns":["ok"],"columnTypes":["INTEGER"],"rows":[{"ok":1}],"stats":{"nodes_created":1,"nodes_deleted":0,"relationships_created":0,"relationships_deleted":0,"properties_set":1,"labels_added":1,"labe
+[console.log] [shim] armed
+[console.log] begin -> OK 
+[console.log] CREATE (:N {i:1}) -> OK {"columns":[],"columnTypes":[],"rows":[],"stats":{"nodes_created":1,"nodes_deleted":0,"relationships_created":0,"relationships_deleted":0,"properties_set":1,"labels_added":1,"labels_removed":0,"indexe
+[console.log] CREATE (:N {i:2}) -> OK {"columns":[],"columnTypes":[],"rows":[],"stats":{"nodes_created":1,"nodes_deleted":0,"relationships_created":0,"relationships_deleted":0,"properties_set":1,"labels_added":1,"labels_removed":0,"indexe
+[console.log] CREATE (:N {i:3}) -> OK {"columns":[],"columnTypes":[],"rows":[],"stats":{"nodes_created":1,"nodes_deleted":0,"relationships_created":0,"relationships_deleted":0,"properties_set":1,"labels_added":1,"labels_removed":0,"indexe
+[console.log] CREATE (:N {i:4}) -> OK {"columns":[],"columnTypes":[],"rows":[],"stats":{"nodes_created":1,"nodes_deleted":0,"relationships_created":0,"relationships_deleted":0,"properties_set":1,"labels_added":1,"labels_removed":0,"indexe
+[console.log] CREATE (:N {i:5}) -> OK {"columns":[],"columnTypes":[],"rows":[],"stats":{"nodes_created":1,"nodes_deleted":0,"relationships_created":0,"relationships_deleted":0,"properties_set":1,"labels_added":1,"labels_removed":0,"indexe
+[console.log] [shim] write #6 of 4 bytes at 126: real=4, returning 4294967288
+[console.log] commit -> THREW Error: storage error: uncertain WAL outcome after safe LSN 1 / timestamp 1 (storage error: Browser storage refused a write (write() returned 4294967288 for 4 bytes): quota or memory exhausted); close and reopen | isWasmTrap=false
+[console.log] [shim] fired=true
+[console.log] MATCH count after -> OK {"columns":[],"rows":[],"stats":{},"error":"storage error: uncertain WAL outcome after safe LSN 1 / timestamp 1; close and reopen"}
+[console.log] autocommit CREATE (:N {i:99}) -> OK {"columns":[],"rows":[],"stats":{},"error":"storage error: uncertain WAL outcome after safe LSN 1 / timestamp 1; close and reopen"}
+[console.log] MATCH count again -> OK {"columns":[],"rows":[],"stats":{},"error":"storage error: uncertain WAL outcome after safe LSN 1 / timestamp 1; close and reopen"}
+[console.log] db.free() -> OK 
+[console.log] reopen -> OK
+[console.log] MATCH count after reopen -> OK {"columns":["i"],"columnTypes":["INTEGER"],"rows":[{"i":0}],"stats":{"nodes_created":0,"nodes_deleted":0,"relationships_created":0,"relationships_deleted":0,"properties_set":0,"labels_added":0,"labels
+
+===== UNGUARDED, write() returns byteLength + 1 =====
+[console.log] mode=UNGUARDED
+[console.log] opened opfs://repro-u-<timestamp> (writes during open: 2)
+[console.log] autocommit CREATE (:N {i:0}) -> OK {"columns":["ok"],"columnTypes":["INTEGER"],"rows":[{"ok":1}],"stats":{"nodes_created":1,"nodes_deleted":0,"relationships_created":0,"relationships_deleted":0,"properties_set":1,"labels_added":1,"labe
+[console.log] [shim] armed
+[console.log] begin -> OK 
+[console.log] CREATE (:N {i:1}) -> OK {"columns":[],"columnTypes":[],"rows":[],"stats":{"nodes_created":1,"nodes_deleted":0,"relationships_created":0,"relationships_deleted":0,"properties_set":1,"labels_added":1,"labels_removed":0,"indexe
+[console.log] CREATE (:N {i:2}) -> OK {"columns":[],"columnTypes":[],"rows":[],"stats":{"nodes_created":1,"nodes_deleted":0,"relationships_created":0,"relationships_deleted":0,"properties_set":1,"labels_added":1,"labels_removed":0,"indexe
+[console.log] CREATE (:N {i:3}) -> OK {"columns":[],"columnTypes":[],"rows":[],"stats":{"nodes_created":1,"nodes_deleted":0,"relationships_created":0,"relationships_deleted":0,"properties_set":1,"labels_added":1,"labels_removed":0,"indexe
+[console.log] CREATE (:N {i:4}) -> OK {"columns":[],"columnTypes":[],"rows":[],"stats":{"nodes_created":1,"nodes_deleted":0,"relationships_created":0,"relationships_deleted":0,"properties_set":1,"labels_added":1,"labels_removed":0,"indexe
+[console.log] CREATE (:N {i:5}) -> OK {"columns":[],"columnTypes":[],"rows":[],"stats":{"nodes_created":1,"nodes_deleted":0,"relationships_created":0,"relationships_deleted":0,"properties_set":1,"labels_added":1,"labels_removed":0,"indexe
+[console.log] [shim] write #6 of 4 bytes at 126: real=4, returning 5
+[console.error] panicked at surfaces/relate-wasm/src/opfs/slot.rs:138:23:
+range start index 5 out of range for slice of length 4
+
+Stack:
+
+Error
+    at __wbg_new_bb74001155cb8ca8 (http://localhost:<port>/relate.js:414:25)
+    at http://localhost:<port>/relate_bg.wasm:wasm-function[20407]:0x706ed3
+    at http://localhost:<port>/relate_bg.wasm:wasm-function[3975]:0x4bde0b
+    at http://localhost:<port>/relate_bg.wasm:wasm-function[13140]:0x685f56
+    at http://localhost:<port>/relate_bg.wasm:wasm-function[2893]:0x450103
+    at http://localhost:<port>/relate_bg.wasm:wasm-function[14109]:0x6a7878
+    at http://localhost:<port>/relate_bg.wasm:wasm-function[1676]:0x37cf9c
+    at http://localhost:<port>/relate_bg.wasm:wasm-function[1945]:0x3a3505
+    at http://localhost:<port>/relate_bg.wasm:wasm-function[143]:0x11e6e9
+    at http://localhost:<port>/relate_bg.wasm:wasm-function[377]:0x200170
+
+
+[console.log] commit -> THREW RuntimeError: unreachable | isWasmTrap=true
+[console.log] [shim] fired=true
+[console.log] MATCH count after -> THREW Error: recursive use of an object detected which would lead to unsafe aliasing in rust | isWasmTrap=true
+[console.log] autocommit CREATE (:N {i:99}) -> THREW Error: recursive use of an object detected which would lead to unsafe aliasing in rust | isWasmTrap=true
+[console.log] MATCH count again -> THREW Error: recursive use of an object detected which would lead to unsafe aliasing in rust | isWasmTrap=true
+[console.log] db.free() -> THREW Error: attempted to take ownership of Rust value while it was borrowed | isWasmTrap=false
+[console.log] reopen -> THREW Error: storage locked: opfs://repro-u-<timestamp> | isWasmTrap=false
+./repro.sh: line 10: 61786 Terminated: 15          ( cd "$WORK" && exec python3 -m http.server "$PORT" --bind 127.0.0.1 > /dev/null 2>&1 )
