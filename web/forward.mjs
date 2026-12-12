@@ -69,7 +69,7 @@ function paint(quiet) {
   const cards = [
     ['fwd', 'This plane’s next flights', fwdNum],
     ['bank', 'Connections it made impossible at the hub', bankNum],
-    ['day', 'Watch a whole day', 'every US flight, 19-23 Sep'],
+    ['day', 'Watch a whole day', 'every US flight, 19-22 Sep'],
   ];
   host.innerHTML = `<div class="nx-head"><h2 id="next-h">What happens next?</h2>
       <p>The same aircraft, forward from where the delay started: the flights it could reach, and the hub connections those flights made impossible.</p></div>
@@ -207,7 +207,7 @@ function dayPanel() {
   const card = (h, p, href, btn) => `<article class="col nx-link"><h3>${esc(h)}</h3><p class="tx">${esc(p)}</p><p><a class="btn quiet" href="${href}">${esc(btn)}</a></p></article>`;
   return `<div class="dir-head"><h2 id="nx-h">Watch a whole day</h2><p>The same graph, every flight at once: replay the knock-on through a day, or count what a closed airport reaches.</p></div>
     <div class="cols nx-cols reveal nx-links">
-      ${card('Event replay', 'Every knock-on flight in the US, 19-23 Sep, on a map: drag the time or press Play and watch it grow through the day.', '#hood-replay', 'Open the event replay')}
+      ${card('Event replay', 'Every knock-on flight in the US, 19-22 Sep, on a map: drag the time or press Play and watch it grow through the day.', '#hood-replay', 'Open the event replay')}
       ${card('Blast radius', 'Pick an airport and a radius: the cancelled departures inside it, then the flights those planes reach 1 to 4 flights later.', '#hood-blast', 'Open the blast radius')}
       ${card('The same engine on trains', 'The same rules, unchanged, on today’s Finnish commuter trains, live.', 'rail/', 'Open live trains')}
     </div>`;
