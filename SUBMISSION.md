@@ -156,3 +156,10 @@ forward view that warns travellers hours before departure when their aircraft is
 
 Relate (Neo4j) 1.6.0 · Cypher 25 · Relate WASM · Model Context Protocol · Claude · Python · JavaScript · BTS, FAA, IEM
 and Fintraffic open data
+
+## AI use
+
+TailChain was built with significant AI assistance. Claude Code (Anthropic's Claude Opus, with Claude Sonnet for some
+sub-tasks) wrote most of the code, tests, documentation and the demo video's source under Dharrnn's direction. The
+video's voice is a local text-to-speech model (Kokoro). At runtime, Claude Sonnet is the agent in the agent
+evaluation and the Judgment Ledger; the core walk, verdicts and page use no model.

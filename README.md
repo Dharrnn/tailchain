@@ -377,4 +377,11 @@ example. Licences and attributions: [`DATA_LICENSES.md`](DATA_LICENSES.md).
 | `replicate/` | the design specification this code implements |
 | `docs/relate-issues/` | repro scripts for the Relate 1.6.0 bugs we hit |
 
+## AI use
+
+TailChain was built with significant AI assistance. Claude Code (Anthropic's Claude Opus, with Claude Sonnet for some
+sub-tasks) wrote most of the code, tests, documentation and the demo video's source under Dharrnn's direction. The
+video's voice is a local text-to-speech model (Kokoro). At runtime, Claude Sonnet is the agent in the agent
+evaluation and the Judgment Ledger; the core walk, verdicts and page use no model.
+
 TailChain's own code is MIT-licensed. Relate is Apache-2.0 (Neo4j).
