@@ -21,7 +21,7 @@ tells you, or your AI agent, whose delay it really was.
 
 - **Live demo (no install):** https://dharrnn.github.io/tailchain/
 - **Repository:** https://github.com/Dharrnn/tailchain
-- **Demo video:** add the YouTube or Vimeo link after uploading `video/tailchain-demo.mp4` (under 2 minutes)
+- **Demo video (1:55):** https://youtu.be/xMwxKQWxHQ4
 
 ## Inspiration
 

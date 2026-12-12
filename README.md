@@ -17,7 +17,7 @@ and tells you, or your AI agent, whose delay it really was.
 
 ![Two flights, the same official reason, opposite answers](video/poster.png)
 
-**Demo video (1:55):** [`video/tailchain-demo.mp4`](video/tailchain-demo.mp4).
+**Demo video (1:55):** https://youtu.be/xMwxKQWxHQ4 (also in the repo: [`video/tailchain-demo.mp4`](video/tailchain-demo.mp4)).
 
 - **Status:** Live (Relate by Neo4j Hackathon 2026, theme "Context, connected")
 - **Last reviewed:** 2026-12-12
