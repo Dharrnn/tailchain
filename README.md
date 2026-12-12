@@ -14,6 +14,8 @@ and tells you, or your AI agent, whose delay it really was.
    `./tailchain.sh why OH5376 --date 2026-09-21`.
 3. **Watch agents use it:** `claude --mcp-config demo/mcp.json`, or read the real runs in
    [`demo/agent-runs/`](demo/agent-runs/) and the Judgment Ledger in [`demo/ledger-runs/`](demo/ledger-runs/).
+4. **Go deeper:** [`JUDGE.md`](JUDGE.md) walks through the commands with their real output;
+   [`EVIDENCE.md`](EVIDENCE.md) maps every headline number to the command or file that reproduces it.
 
 ![Two flights, the same official reason, opposite answers](video/poster.png)
 
@@ -37,10 +39,10 @@ airline's** (air traffic, weather or security: `not_controllable`), or **the dat
 **Who it is for:** travellers and the AI agents acting for them ("was it the airline's fault?"); journalists and
 analysts auditing what "late aircraft" hides; airline schedulers looking at which turns pass delay on.
 
-**What it found** in five real days (19-23 Sep 2026): of the **654,733 minutes** BTS filed as "late aircraft" on
+**What it found** in four real days (19-22 Sep 2026): of the **654,733 minutes** BTS filed as "late aircraft" on
 9,068 flights, TailChain traces **24% back to the airline's own delays** and **36% to air traffic, weather or
-security**; for 40% the data cannot tell. **203 delays of three hours or more** trace back to the airline's own delay
-one or more flights earlier, behind a "late aircraft" label.
+security**; for 40% the data cannot tell. **182 delays of three hours or more** filed as "late aircraft" trace back to the airline's own delay
+one or more flights earlier.
 
 ### Same official reason, opposite answers
 
@@ -98,7 +100,7 @@ graph LR
 
 | In `bundles/demo.rl` | Count |
 |---|---|
-| `:Leg` (every reported US flight leg, 19-23 Sep 2026) | 75,448 |
+| `:Leg` (every reported US flight leg, 19-22 Sep 2026, plus one dated 23 Sep) | 75,448 |
 | `NEXT_ON_TAIL` (the same aircraft's next leg) | 67,072 |
 | `:Aircraft`, `:Airport`, `:Carrier`, `:Bank` (hub connection waves) | 5,224 · 349 · 12 · 4,304 |
 | `:Advisory` (FAA ground stops and delay programs), `UNDER_ADVISORY`, `WAITED_DURING` | 199 · 4,935 · 1,862 |
@@ -121,7 +123,7 @@ Decided before why:2026-09-21:OH:5376:DCA (not_controllable): 126 rooted at RDU 
 |---|---|
 | `.rl` single-file store, read-only opens | `bundles/demo.rl`, opened by the CLI, both MCP servers and `judge.sh` |
 | Cypher, variable-length paths | the walk back along `NEXT_ON_TAIL` (`queries/why_late.cypher`) |
-| Cypher 25 quantified path pattern | the same root as one statement with a per-hop slack test (`queries/why_root_qpp.cypher`); it agrees with the walk on 8,218 of the 8,699 Decisions rooted one or more flights back (all 481 others are cancelled flights, which that statement does not cover) |
+| Cypher 25 quantified path pattern | the same root as one statement with a per-hop slack test (`queries/why_root_qpp.cypher`); it agrees with the walk on 8,218 of the 8,699 Decisions rooted one or more flights back (the 481 others involve cancellations, which that statement does not cover: 419 are cancelled flights and 62 are rooted at a cancelled leg) |
 | Point index, `point.distance` | `blast`: cancellations within a radius and the flights they reach 1-4 hops later |
 | WASM in a worker | the page answers live in your browser and shows each query's PROFILE time |
 | `classify`, statement timeout | the page's Cypher box runs only reads |
@@ -203,7 +205,7 @@ and read-only open time grows linearly with store size.
   Decision and, where agents judged it, their Judgments), "Decided before" (TailChain's precedents), "Judged by agents"
   (the Judgment Ledger's verdicts, rationales and cited legs, e.g. AA2976 on 21 Sep), for an airline's own delay the
   commitments US DOT's dashboard lists for the airline that sold it (quoted, never "owed"), the forward panel and the hub-bank card ("35 departures it could
-  not connect to at Washington and Philadelphia"), a blast-radius map and a 19-23 Sep event replay under "Under the
+  not connect to at Washington and Philadelphia"), a blast-radius map and a 19-22 Sep event replay under "Under the
   hood", and **Your trips**: a private Relate store in your browser (OPFS) with Undo and a claim export. The demo graph
   is kept in OPFS, so a return visit opens it read-only without a download.
 - **Delays like this one: vector search** (`./tailchain.sh similar OH5376 --date 2026-09-21`, MCP `similar_delays`).
@@ -339,22 +341,12 @@ example. Licences and attributions: [`DATA_LICENSES.md`](DATA_LICENSES.md).
   `Resource`, `Location`), it agrees with the flight walk on 75,448 of 75,448 legs and runs unchanged on a week of
   Finnish commuter trains (8,748 runs, 7,072 links) from Fintraffic's open API.
 
-## How it maps to the judging criteria
-
-| Criterion (points) | Where to see it |
-|---|---|
-| Relate and connected context (30) | the walk and the QPP on `NEXT_ON_TAIL`; FAA programs, weather and hub banks linked to each leg; the judgment ledger and `precedents`; the page running Relate WASM; two MCP servers on one file |
-| Functionality and completeness (25) | CLI, MCP server and page give the same answer word for word; `judge.sh`; 184 Python and 93 node tests |
-| Usefulness (20) | same official reason, opposite answers; 203 three-hour delays behind "late aircraft" traced to the airline's own delay; a traveller can ask by ticket number; an agent with only the raw graph answers 18/24, with the stored verdicts 24/24, vs 13/24 from the flight's own record |
-| Documentation and reproducibility (15) | this README; every answer ends with a `verify` command; signed pins; real data with licences |
-| Creativity (10) | delay blame as a graph walk; the same Cypher on Finnish trains; agents citing earlier judgments |
-
 ## Limits
 
 - **Data as flown:** BTS has no crew, maintenance or gate data, and an aircraft swap breaks the chain. Cause codes
   are reported by the airlines. A root is TailChain's inference from BTS minutes and the scheduled rotation: BTS does
   not name roots, and "BTS agrees" is a consistency check with the airlines' codes, not proof.
-- **Five days:** the committed graph covers 19-23 Sep 2026. The parser reads any BTS month; this build ships
+- **Four days:** the committed graph covers 19-22 Sep 2026. The parser reads any BTS month; this build ships
   September.
 - **Not in this build:** the FAA aircraft registry (its server refuses scripted downloads), so there is no same-model
   tail-swap what-if; and no delay forecast model, so the MCP server does not offer `at_risk`.

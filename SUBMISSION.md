@@ -50,9 +50,9 @@ Same official reason, opposite answers:
 
 Ask by the number on your ticket: AA5376 resolves through `MARKETED_BY` to the flight PSA Airlines operated as OH5376.
 
-What it found in five real days (19-23 Sep 2026): of the 654,733 minutes BTS filed as "late aircraft", TailChain traces
-24% back to the airline's own delays and 36% to air traffic, weather or security; for 40% the data cannot tell. 203
-delays of three hours or more trace back to the airline's own delay behind a "late aircraft" label.
+What it found in four real days (19-22 Sep 2026): of the 654,733 minutes BTS filed as "late aircraft", TailChain traces
+24% back to the airline's own delays and 36% to air traffic, weather or security; for 40% the data cannot tell. 182
+delays of three hours or more filed as "late aircraft" trace back to the airline's own delay.
 
 ## Does the graph help agents? Measured
 
@@ -125,7 +125,7 @@ inbound was on time, TailChain says the data cannot tell instead of guessing.
 
 Known limitations, stated in the README too:
 
-- **Five days of data.** The parser reads any BTS month, but the committed graph covers only 19-23 Sep 2026.
+- **Four days of data.** The parser reads any BTS month, but the committed graph covers only 19-22 Sep 2026.
 - **The data often cannot tell.** For 40% of "late aircraft" minutes the trace ends at a leg BTS also codes late
   aircraft.
 - **A flight's own minutes don't root the walk while it also carries 15+ late-aircraft minutes.** AA2976 has 511

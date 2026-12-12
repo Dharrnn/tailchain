@@ -215,7 +215,7 @@ async function lookup(raw, date, opts = {}) {
     stateBox('That is not a flight number.', 'Type the airline’s two-character code and the number, for example OH5376 or DL1018.');
   } else if (r.kind === 'none') {
     stateBox(`No flight ${r.carrier ?? ''}${r.flight} on ${dayMonth(date)} in this graph.`,
-      `This graph holds every US flight BTS reports with leg dates 19-23 Sep 2026, and no airline flew or sold ${esc(`${r.carrier ?? ''}${r.flight}`)} on ${esc(dayLabel(date))}. Check the number, or try one of these.`, suggestions());
+      `This graph holds every US flight BTS reports with leg dates 19-22 Sep 2026, and no airline flew or sold ${esc(`${r.carrier ?? ''}${r.flight}`)} on ${esc(dayLabel(date))}. Check the number, or try one of these.`, suggestions());
   } else if (r.kind === 'many') {
     const head = r.marketed ? `${r.carrier}${r.flight} is sold on ${countWord(r.found.length)} flights other airlines operate on ${dayLabel(date)}. Which one?`
       : r.carrier ? `${r.carrier}${r.flight} flew ${countWord(r.found.length)} legs on ${dayLabel(date)}. Which one?`
